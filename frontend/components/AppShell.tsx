@@ -231,7 +231,7 @@ export default function AppShell({
           <div className="border-t border-border/70 p-3">
             <DropdownMenu.Root>
               <DropdownMenu.Trigger className="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left outline-none transition-colors hover:bg-black/[0.04] focus-visible:ring-2 focus-visible:ring-accent">
-                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">
+                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-foreground">
                   {(user.full_name || user.email).trim().charAt(0).toUpperCase()}
                 </span>
                 <span className="min-w-0 flex-1">
