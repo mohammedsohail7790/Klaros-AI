@@ -10,6 +10,9 @@ import { BuildCta } from "@/components/marketing/BuildCta";
 const LINKS = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#product", label: "What's inside" },
+  { href: "/receptionist", label: "Receptionist" },
+  { href: "/automation", label: "Automation" },
+  { href: "/consultancy", label: "Consultancy" },
   { href: "/pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
 ];
