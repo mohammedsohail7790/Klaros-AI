@@ -23,7 +23,12 @@ export type ServiceBlock =
   | { kind: "steps"; id?: string; eyebrow?: string; title: string; intro?: string; items: { title: string; body: string }[] }
   | { kind: "list"; id?: string; eyebrow?: string; title: string; intro?: string; items: string[]; note?: string }
   | { kind: "example"; id?: string; eyebrow?: string; title: string; intro?: string; lines: { who: "caller" | "agent" | "event"; text: string }[] }
-  | { kind: "faq"; id?: string; title: string; items: { q: string; a: string }[] };
+  | { kind: "faq"; id?: string; title: string; items: { q: string; a: string }[] }
+  | { kind: "stats"; id?: string; items: { value: string; label: string }[] }
+  | { kind: "ticks"; id?: string; items: string[] }
+  | { kind: "pricing"; id?: string; eyebrow?: string; title: string; intro?: string; plans: { name: string; price: string; detail: string; features: string[]; badge?: string; cta: ServiceCta }[] }
+  | { kind: "table"; id?: string; eyebrow?: string; title: string; intro?: string; head: string[]; rows: string[][] }
+  | { kind: "quotes"; id?: string; eyebrow?: string; title: string; items: { quote: string; name: string; role: string }[] };
 
 export interface ServicePageProps {
   eyebrow: string;
@@ -125,6 +130,100 @@ function Block({ block }: { block: ServiceBlock }) {
               )}
             </ul>
           </div>
+        </>
+      );
+    case "stats":
+      return (
+        <ul className="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
+          {block.items.map((x) => (
+            <li key={x.label}>
+              <span className="block font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">{x.value}</span>
+              <span className="mt-1 block text-[15px] text-muted">{x.label}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    case "ticks":
+      return (
+        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-muted">
+          {block.items.map((t) => (
+            <li key={t} className="flex items-center gap-1.5">
+              <Check className="h-4 w-4 text-accent" strokeWidth={2.25} aria-hidden="true" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      );
+    case "pricing":
+      return (
+        <>
+          <Heading eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {block.plans.map((p) => (
+              <div key={p.name} className="flex flex-col rounded-3xl bg-surface p-7 shadow-card">
+                {p.badge && <span className="mb-3 w-fit rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-hover">{p.badge}</span>}
+                <h3 className="font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
+                <p className="mt-2 font-display text-4xl font-semibold tracking-tight">{p.price}</p>
+                <p className="mt-1 text-[15px] text-muted">{p.detail}</p>
+                <ul className="mt-5 space-y-2">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-[16px]">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-accent" strokeWidth={2.25} aria-hidden="true" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={p.cta.href} className={`${buttonPrimary} mt-7 w-full`}>
+                  {p.cta.label}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </>
+      );
+    case "table":
+      return (
+        <>
+          <Heading eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
+          <div className="mt-10 overflow-x-auto rounded-3xl bg-surface p-2 shadow-card">
+            <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
+              <thead>
+                <tr>
+                  {block.head.map((h, i) => (
+                    <th key={h} scope="col" className={`px-4 py-3 font-semibold ${i === 1 ? "text-accent-hover" : "text-muted-foreground"}`}>
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((r) => (
+                  <tr key={r[0]} className="border-t border-border">
+                    {r.map((c, i) => (
+                      <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "font-medium text-foreground" : "text-muted"}`}>
+                        {c}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      );
+    case "quotes":
+      return (
+        <>
+          <Heading eyebrow={block.eyebrow} title={block.title} />
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {block.items.map((q) => (
+              <li key={q.name} className="flex flex-col rounded-3xl bg-surface p-6 shadow-card">
+                <p className="text-[16px] leading-relaxed text-foreground">&ldquo;{q.quote}&rdquo;</p>
+                <p className="mt-auto pt-5 text-sm font-semibold">{q.name}</p>
+                <p className="text-sm text-muted">{q.role}</p>
+              </li>
+            ))}
+          </ul>
         </>
       );
     case "faq":
