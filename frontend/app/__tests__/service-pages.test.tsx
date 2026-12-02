@@ -18,10 +18,10 @@ const PAGES = [
 const FORBIDDEN = /Halla|Call IQ|calliq|UAE|GCC|Gulf|Arabic|AED/i;
 
 describe("Klaros service pages", () => {
-  it.each(PAGES)("%s has its heading and a link to /contact", (_n, Page, heading) => {
+  it.each(PAGES)("%s has its heading and a way to get started", (_n, Page, heading) => {
     const { container } = render(<Page />);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-    expect([...container.querySelectorAll("a")].some((a) => a.getAttribute("href") === "/contact")).toBe(true);
+    expect([...container.querySelectorAll("a")].some((a) => /^\/contact$|calliqlabs\.com\/signup/.test(a.getAttribute("href") ?? ""))).toBe(true);
   });
 
   it.each(PAGES)("%s has no old brand or Gulf wording", (_n, Page) => {

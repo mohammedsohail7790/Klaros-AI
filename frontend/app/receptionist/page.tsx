@@ -23,7 +23,7 @@ const PAGE: ServicePageProps = {
   "ctas": [
     {
       "label": "Get My AI Receptionist",
-      "href": "/contact"
+      "href": "https://www.calliqlabs.com/signup"
     },
     {
       "label": "See How It Works",
@@ -229,7 +229,7 @@ const PAGE: ServicePageProps = {
           ],
           "cta": {
             "label": "Start Free Trial",
-            "href": "/contact"
+            "href": "https://www.calliqlabs.com/signup"
           }
         },
         {
@@ -247,7 +247,7 @@ const PAGE: ServicePageProps = {
           ],
           "cta": {
             "label": "Start Free Trial",
-            "href": "/contact"
+            "href": "https://www.calliqlabs.com/signup"
           }
         }
       ]
@@ -434,7 +434,7 @@ const PAGE: ServicePageProps = {
     "body": "Set up in 15 minutes. 14-day free trial. No credit card. No risk. One call can pay for months.",
     "cta": {
       "label": "Get My AI Receptionist",
-      "href": "/contact"
+      "href": "https://www.calliqlabs.com/signup"
     },
     "secondary": {
       "label": "View Pricing",
