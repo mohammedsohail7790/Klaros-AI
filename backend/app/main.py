@@ -7,6 +7,7 @@ import structlog
 from app.services.consent_gate import ConsentRequiredError
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from app.core import webhook_observability
 from app.core.public_cors import PublicCORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -246,6 +247,7 @@ async def _request_id_middleware(request: Request, call_next):
     structlog.contextvars.bind_contextvars(request_id=request_id)
     try:
         response = await call_next(request)
+        webhook_observability.record(request, response)  # non-2xx Halla webhook responses only; metadata, never payloads
     finally:
         structlog.contextvars.unbind_contextvars("request_id")
     response.headers["X-Request-Id"] = request_id
