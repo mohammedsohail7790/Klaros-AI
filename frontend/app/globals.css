@@ -177,7 +177,7 @@ select:not([multiple]):not([size]):disabled {
      same "hover adds a colored glow" language as the Halla AI family's
      own primary buttons, not just a flat color swap. */
   .klaros-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-all duration-200 ease-out hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-all duration-200 ease-out hover:bg-accent/85 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .klaros-btn-secondary {
