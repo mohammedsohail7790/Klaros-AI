@@ -2,25 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Gold is for fills, rules and icons. As text on the paper it is too light (about 2.3:1), so text uses the darker gold,
+   which is what MedLuxe does with --gold-text. Inside .klaros-dark both tokens are the bright gold. */
+.text-accent { color: rgb(var(--color-accent-hover)); }
+
 :root {
   /* Type: the system UI face first (San Francisco on Apple devices, the platform UI font elsewhere), Geist as the web fallback. */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", var(--font-geist-mono), Menlo, monospace;
   /* Klaros design tokens (space-separated RGB so Tailwind opacity modifiers keep working).
-     Quiet, high-contrast neutrals, one clear blue accent, generous whitespace. */
-  --color-background: 255 255 255;
-  --color-surface: 255 255 255;
-  --color-surface-muted: 245 245 247;
-  --color-border: 229 229 234;
-  --color-border-strong: 210 210 215;
-  --color-foreground: 29 29 31;
-  --color-muted: 99 99 104;
-  --color-muted-foreground: 110 110 115;
-  --color-accent: 0 102 204;
-  --color-accent-hover: 0 85 170;
-  --color-accent-foreground: 255 255 255;
-  --color-accent-soft: 235 244 253;
-  --color-accent-2: 29 29 31;
+     Colors are MedLuxe Travel's editorial palette (css/styles.css): cream paper #FAF9F6, ink #121417, one gold
+     accent #C5A059 with a darker gold for text #8A6A22, hairline rules at 14% ink. Same values, one brand look. */
+  --color-background: 250 249 246;       /* --bg  #FAF9F6 */
+  --color-surface: 255 255 255;          /* --panel #FFFFFF */
+  --color-surface-muted: 241 240 237;    /* ink at 4% on the paper */
+  --color-border: 218 217 215;           /* --line rgba(18,20,23,.14) on the paper */
+  --color-border-strong: 185 185 184;    /* the same rule at 28% */
+  --color-foreground: 18 20 23;          /* --ink #121417 */
+  --color-muted: 61 61 58;               /* --ink-2 #3D3D3A */
+  --color-muted-foreground: 107 106 102; /* --ink-3 #6B6A66 */
+  --color-accent: 197 160 89;            /* --accent #C5A059 */
+  --color-accent-hover: 138 106 34;      /* --gold-text #8A6A22 (gold that is safe for text) */
+  --color-accent-foreground: 18 20 23;   /* --accent-ink #121417 */
+  --color-accent-soft: 243 237 224;      /* the gold at 14% on the paper */
+  --color-accent-2: 18 20 23;            /* ink */
+  --color-focus: 31 79 209;              /* --focus #1F4FD1 */
   --color-success: 21 128 84;
   --color-warning: 180 98 8;
   --color-danger: 200 48 48;
@@ -29,17 +35,18 @@
 
 /* A dark band: re-points the tokens for everything inside it, so any component reads correctly on black. */
 .klaros-dark {
-  --color-background: 0 0 0;
-  --color-surface: 28 28 30;
-  --color-surface-muted: 44 44 46;
-  --color-border: 58 58 60;
-  --color-border-strong: 72 72 74;
-  --color-foreground: 245 245 247;
-  --color-muted: 174 174 178;
-  --color-muted-foreground: 152 152 157;
-  --color-accent: 41 151 255;
-  --color-accent-hover: 94 178 255;
-  --color-accent-soft: 16 40 66;
+  /* MedLuxe's dark band: --dark-bg #121417, --dark-ink #FAF9F6, bright gold #EBCB85. */
+  --color-background: 18 20 23;
+  --color-surface: 29 32 36;
+  --color-surface-muted: 38 41 45;
+  --color-border: 50 52 55;
+  --color-border-strong: 83 85 87;
+  --color-foreground: 250 249 246;
+  --color-muted: 185 185 184;
+  --color-muted-foreground: 150 149 145;
+  --color-accent: 235 203 133;
+  --color-accent-hover: 235 203 133;
+  --color-accent-soft: 43 40 32;
   background-color: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
 }
@@ -47,7 +54,7 @@
 
 /* Keyboard users always get a visible focus indicator; pointer users do not. */
 :where(a, button, summary, [role="button"], input, textarea, select):focus-visible {
-  outline: 2px solid rgb(var(--color-accent-hover));
+  outline: 2px solid rgb(var(--color-focus));
   outline-offset: 2px;
 }
 
@@ -174,7 +181,7 @@ select:not([multiple]):not([size]):disabled {
   }
 
   .klaros-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-transparent px-5 py-2 text-sm font-medium text-accent transition-all duration-200 ease-out hover:bg-accent-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-transparent px-5 py-2 text-sm font-medium text-accent-hover transition-all duration-200 ease-out hover:bg-accent-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .klaros-table-wrap {

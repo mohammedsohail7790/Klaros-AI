@@ -50,12 +50,12 @@ describe("Legal pages", () => {
     render(<PrivacyPage />);
     expect(screen.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeInTheDocument();
     expect(screen.getByText(/never sends a person's identifiable details to a clinic/i)).toBeInTheDocument();
-    expect(screen.getByText(/OpenAI/)).toBeInTheDocument();
+    expect(screen.getAllByText(/OpenAI/).length).toBeGreaterThan(0);
   });
 
   it("the terms say Klaros is not a healthcare provider and is not for emergencies", () => {
     render(<TermsPage />);
-    expect(screen.getByRole("heading", { level: 1, name: "Terms of Service" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Terms of Use" })).toBeInTheDocument();
     expect(screen.getByText(/not a healthcare provider/i)).toBeInTheDocument();
   });
 });

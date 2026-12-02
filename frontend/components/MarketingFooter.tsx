@@ -29,14 +29,20 @@ export default function MarketingFooter() {
           <Link href="/#faq" className="transition-colors hover:text-foreground">
             FAQ
           </Link>
+          <Link href="/about" className="transition-colors hover:text-foreground">
+            About
+          </Link>
           <Link href="/contact" className="transition-colors hover:text-foreground">
             Contact
+          </Link>
+          <Link href="/security" className="transition-colors hover:text-foreground">
+            Security
           </Link>
           <Link href="/privacy" className="transition-colors hover:text-foreground">
             Privacy
           </Link>
           <Link href="/terms" className="transition-colors hover:text-foreground">
-            Terms
+            Terms of Use
           </Link>
           <Link href="/login" className="transition-colors hover:text-foreground">
             Sign in

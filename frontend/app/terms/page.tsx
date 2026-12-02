@@ -2,89 +2,103 @@ import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: "Terms of Use",
   description: "The agreement that applies when you use Klaros AI.",
 };
 
 const SECTIONS: LegalSection[] = [
   {
-    heading: "Agreement",
+    heading: "Who we are and what these terms cover",
     body: [
-      "These terms are an agreement between you (and the business you represent) and Klaros AI (\"Klaros\"). By creating an account or using Klaros you accept them. If you use Klaros on behalf of a business, you confirm you are allowed to bind it.",
+      "Klaros AI is the brand of Clean Room LLC, doing business as Vertex Connect, a company registered in the State of North Carolina, USA (\"Klaros AI\", \"we\", \"us\"). These Terms govern your use of this site and our services. By creating an account or using them, you agree to these Terms on behalf of yourself and your business, and confirm you are allowed to bind it.",
     ],
   },
   {
-    heading: "The service",
+    heading: "Our services",
     body: [
-      "Klaros is software that helps a business plan, set up and operate itself: customer and lead management, provider and referral tracking, consent records, tasks, finance tracking, a website builder, marketing tools and AI assistance. Features marked as planned or not connected are not part of the service until they are available.",
+      "Klaros AI offers:",
     ],
-  },
-  {
-    heading: "Your account",
-    body: [
-      "Give accurate information, keep your password private, and tell us promptly if you think your account was accessed without permission. You are responsible for what happens under your account, including what people you invite do.",
-    ],
-  },
-  {
-    heading: "What you are responsible for",
-    body: ["Klaros is a tool. The business using it remains responsible for how it runs. In particular you are responsible for:"],
     bullets: [
-      "Having the legal right and the person's permission to record, use and contact the people whose details you put in Klaros, and honouring withdrawal of that permission.",
-      "Following the laws and professional rules that apply to your business, including advertising, privacy, consumer and, where relevant, health-related rules in the places you operate.",
-      "Checking any clinic, provider, price, claim or document before relying on or publishing it. Klaros records the checks you make; it does not certify a provider.",
-      "Reviewing anything drafted by AI before it is sent, published or relied on.",
+      "Klaros platform: software that helps a business plan, set up and operate itself, including customer and lead management, consent records, tasks, finance tracking, a website builder, marketing tools and AI assistance. Features marked as planned or not connected are not part of the service until they are available.",
+      "AI Receptionist: voice and chat agents that answer, qualify and route inbound enquiries.",
+      "AI Business Automation: custom workflows and integrations across your CRM, calendar, messaging and internal tools.",
+      "AI Consultancy: audits, roadmaps, fixed-scope implementation, ongoing partnership and team training.",
     ],
   },
   {
-    heading: "Not medical, legal or financial advice",
+    heading: "Eligibility and accounts",
     body: [
-      "Klaros is not a healthcare provider, does not give medical advice and must not be used for emergencies. AI output can be wrong or incomplete. Nothing in Klaros is legal, tax or financial advice.",
+      "The services are for businesses and professionals aged 18 or over. You confirm you have authority to bind your company. Give accurate information, keep your password private, and tell us promptly if you think your account was accessed without permission. You are responsible for your credentials and all activity under your account, including what people you invite do.",
     ],
   },
   {
-    heading: "Acceptable use",
-    body: ["You agree not to:"],
+    heading: "Service-specific terms",
+    body: [
+    ],
     bullets: [
-      "Use Klaros to break the law, to deceive people, or to send unsolicited or deceptive messages.",
-      "Upload data you have no right to use, or contact people who have not agreed or who have withdrawn agreement.",
-      "Attempt to access another workspace's data, probe or disrupt the service, or reverse engineer it.",
-      "Use Klaros to make guarantees about medical outcomes or to impersonate a clinic or professional.",
+      "AI Receptionist: the agent identifies itself as an AI assistant and must never be presented as human. It is not an emergency line; route emergencies to a person or emergency services. Call handling depends on telephony and messaging networks outside our control.",
+      "AI Business Automation: we build to the scope agreed in writing. You authorize the connections listed in that scope and remain responsible for your own licenses with those providers. Changes by third-party platforms may require extra work or fees.",
+      "AI Consultancy: each engagement has a written scope with deliverables, timeline and price. The Opportunity Audit is a paid diagnostic with no obligation to proceed. Implementation is fixed price and fixed timeline; scope changes are agreed in writing first. Klaros AI Partner is a monthly retainer. Team Training is delivered on agreed dates. Timelines depend on timely access and decisions from your team.",
     ],
   },
   {
-    heading: "Plans, trial and payment",
+    heading: "AI outputs and advice",
     body: [
-      "New workspaces start with a 14-day free trial. Paid plans are billed through our payment provider at the price shown when you subscribe, and renew until cancelled. You can cancel at any time and the plan then ends at the close of the paid period. Taxes may apply. We may change prices with advance notice before your next renewal.",
+      "AI systems can make mistakes. You are responsible for supervising how AI is used in your business and for reviewing anything drafted by AI before it is sent, published or relied on. Klaros is not a healthcare provider, does not give medical advice and must not be used for emergencies. Nothing we provide, including consultancy findings, is legal, medical, tax, financial or regulatory advice.",
     ],
   },
   {
-    heading: "Your data",
+    heading: "Your responsibilities",
     body: [
-      "You own the data you put into Klaros. You give us permission to host and process it only to provide the service, as described in our Privacy Policy. You can export or delete your data, and on closure we handle it as the Privacy Policy describes.",
+    ],
+    bullets: [
+      "Use the services lawfully, in line with the data protection, telecom, advertising and consumer laws that apply to you and your customers, including health-related rules where relevant.",
+      "Give all notices and obtain all consents required, including for call recording and messaging, and honor withdrawal of that permission.",
+      "Have the legal right and the person's permission to record, use and contact the people whose details you put into Klaros.",
+      "Check any clinic, provider, price, claim or document before relying on or publishing it. Klaros records the checks you make; it does not certify a provider.",
+      "Do not use the services for fraud, spam, impersonation, unlawful surveillance, deceptive messages or harmful content, do not attempt to access another workspace's data or disrupt the service, and do not reverse engineer or resell them.",
     ],
   },
   {
-    heading: "Availability and changes",
+    heading: "Fees and payment",
     body: [
-      "We work to keep Klaros available but do not promise it will be uninterrupted or error free. We may improve, change or retire features, giving reasonable notice when a change materially affects you.",
+      "New workspaces start with a 14-day free trial. Displayed prices are in US dollars and exclude applicable sales tax, which is added at checkout where required. Payments are processed by Stripe. Subscriptions renew until cancelled; you can cancel anytime, effective at the end of the billing period, and we may change prices with advance notice before your next renewal. Refunds are handled as described here, including a 7-day refund on your first payment. Consultancy engagements are also subject to the payment terms in their written scope.",
     ],
   },
   {
-    heading: "Ending the agreement",
+    heading: "Ownership and your data",
     body: [
-      "You may stop using Klaros at any time. We may suspend or end access if these terms are broken, if required by law, or if use puts people or the service at risk. Sections that by their nature should continue (for example data, liability and payment) survive ending.",
+      "You keep all rights to your data and content, and you can export or delete it. You give us permission to host and process it only to provide the services, as described in our Privacy Policy. Once paid in full, you own the custom deliverables we create for you. We keep ownership of our pre-existing products, including the Klaros platform, AI Receptionist and AI Business Automation, and of our general methods and know-how, and license them to you as part of the services you buy.",
     ],
   },
   {
-    heading: "Disclaimer and liability",
+    heading: "Confidentiality, support and providers",
     body: [
-      "Klaros is provided \"as is\". To the extent the law allows, we exclude implied warranties, and we are not liable for indirect or consequential loss, lost profits, or decisions made on AI output or on a provider's information. Where liability cannot be excluded, it is limited to the amount you paid for Klaros in the twelve months before the claim. Nothing here limits liability that cannot lawfully be limited.",
+      "Each party will protect the other's non-public business information and use it only for the services. Support is available 9am to 5pm Eastern Time, Monday to Friday. The services rely on third-party providers for telephony, messaging, speech, language models, payments and hosting; we are not responsible for their outages outside our reasonable control.",
     ],
   },
   {
-    heading: "Changes to these terms and contact",
+    heading: "Disclaimers and liability",
     body: [
-      "We will post updated terms on this page and change the date above; continuing to use Klaros after a change means you accept it. Questions can be sent through our contact page.",
+      "The services are provided \"as is\" and \"as available\". To the fullest extent permitted by law, we are not liable for indirect or consequential loss, including lost profits or leads, and our total liability for any claim is limited to the fees you paid for the relevant service in the 12 months before the claim. Nothing here limits liability that cannot be limited by law.",
+    ],
+  },
+  {
+    heading: "Suspension and termination",
+    body: [
+      "You may stop using the services at any time. We may suspend or end access for breach of these Terms, security or legal risk, or non-payment. After termination, your data is available for export on request for a reasonable period, then deleted as described in our Privacy Policy. Sections that by their nature should continue (for example data, liability and payment) survive ending.",
+    ],
+  },
+  {
+    heading: "Governing law",
+    body: [
+      "These Terms are governed by the laws of the State of North Carolina, USA. The parties will first try to resolve any dispute in good faith; unresolved disputes are subject to the courts of North Carolina unless a written agreement says otherwise.",
+    ],
+  },
+  {
+    heading: "Changes and contact",
+    body: [
+      "We may update these Terms; material changes are posted here with a new date. Continued use means you accept them. Questions can be sent through our contact page.",
     ],
   },
 ];
@@ -92,9 +106,9 @@ const SECTIONS: LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalPage
-      title="Terms of Service"
-      updated="12 October 2026"
-      intro="Please read these terms. They are written to be clear about what Klaros does, what it does not do, and what each side is responsible for."
+      title="Terms of Use"
+      updated="December 2, 2026"
+      intro="The short version: these terms cover all Klaros AI services. Cancel anytime, with a 7-day refund on your first payment."
       sections={SECTIONS}
     />
   );

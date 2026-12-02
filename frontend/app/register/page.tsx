@@ -102,7 +102,7 @@ export default function RegisterPage() {
         <p className="text-xs text-muted-foreground">
           By creating an account you agree to the{" "}
           <Link href="/terms" className="underline">
-            Terms of Service
+            Terms of Use
           </Link>{" "}
           and the{" "}
           <Link href="/privacy" className="underline">
