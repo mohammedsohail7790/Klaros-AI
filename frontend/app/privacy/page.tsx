@@ -8,30 +8,37 @@ export const metadata: Metadata = {
 
 const SECTIONS: LegalSection[] = [
   {
-    heading: "Who this covers",
+    heading: "Who we are and our role",
     body: [
-      "Klaros AI (\"Klaros\", \"we\") is a business operating system. This policy covers two groups of people: the owners and team members who sign in to Klaros, and the people whose details those businesses record in Klaros, such as customers, leads and patients.",
+      "Klaros AI is the brand of Clean Room LLC, doing business as Vertex Connect, a company registered in the State of North Carolina, USA (\"Klaros AI\", \"we\", \"us\"). For website visitors, enquiries and our customers' account details, we are the controller. For data we process on behalf of clients (such as callers' details, customer messages, leads, patient enquiries and CRM records), the client is the controller and we act as processor, on their instructions.",
       "Halla AI is a separate voice and conversation platform that can send enquiries to Klaros. Halla publishes its own policy for the calls it handles.",
     ],
   },
   {
     heading: "What we collect",
-    body: ["We collect only what is needed to run the service:"],
+    body: [
+      "We collect only what each service needs:",
+    ],
     bullets: [
-      "Account details: your name, email address and a one-way hash of your password (we never store the password itself).",
-      "Workspace data you or your team enter or import: for example customers, leads, patient enquiries, providers, tasks, quotes, invoices and notes.",
-      "Enquiries that arrive from connected channels such as a website form or Halla AI, including the consent choices the person made.",
+      "Website: name, work email, phone, company, role, form and fit-check answers, plus technical data such as IP address and device.",
+      "Account and workspace: your name, email address and a one-way hash of your password, plus the customers, leads, tasks, quotes, invoices and notes you or your team enter or import.",
+      "AI Receptionist: caller numbers, call audio, transcripts and summaries, chat messages, and details callers provide.",
+      "AI Business Automation: data from systems you connect (CRM, calendar, email, spreadsheets), limited to what the workflow needs, and workflow logs.",
+      "AI Consultancy: information shared in diagnostic calls, the audit questionnaire and workshops, plus documents and system access you grant.",
       "Activity and audit records: what was done, by whom and when, so that every automated or AI action can be reviewed.",
-      "Messages you send us through the contact form.",
-      "Billing details are handled by our payment provider; we do not store card numbers.",
-      "Basic technical data such as IP address and browser type, used for security and abuse prevention.",
+      "Billing: billing contact and transaction details. Payments are handled by Stripe; we do not store full card numbers.",
     ],
   },
   {
-    heading: "Our role: processor for your business data",
+    heading: "How we use data",
     body: [
-      "For the customer, lead and patient information a business puts into Klaros, that business decides why and how it is used. Klaros processes it on the business's behalf and only to provide the service. For account and billing data about the people who sign in, Klaros decides the purpose.",
-      "If you are a person whose details a business holds in Klaros and you want to see, correct or delete them, please contact that business first. We will help it respond.",
+      "To deliver, support and improve the services; respond to enquiries and run audits and engagements; bill and prevent fraud; protect our systems; and meet legal obligations. We send service updates and, where permitted, marketing you can opt out of. We do not sell personal data.",
+    ],
+  },
+  {
+    heading: "AI processing",
+    body: [
+      "Our services use AI models to transcribe speech, understand requests and generate responses. Callers and message senders are told they are dealing with an AI assistant, and requests needing human judgment can be handed to a person you nominate. We log interactions so you can review and correct them.",
     ],
   },
   {
@@ -45,44 +52,45 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Who we share data with",
     body: [
-      "We do not sell personal data. We use a small number of service providers to run Klaros, each bound to protect the data and use it only for that purpose:",
+      "We do not sell personal data. We share it only with providers needed to run the services, each bound by confidentiality and data protection commitments and allowed to use it only for that purpose:",
     ],
     bullets: [
       "Hosting and infrastructure: Vercel (web app), Render (application servers) and our managed database provider.",
-      "AI processing: OpenAI, for features such as drafting, summarising and the voice assistant, only when those features are used.",
-      "Payments: Stripe, for subscriptions.",
+      "AI processing: OpenAI, for features such as drafting, summarizing, speech and the voice assistant, only when those features are used.",
+      "Payments: Stripe, for subscriptions and invoices.",
       "Email and messaging: SendGrid for email and Twilio for voice and text, when enabled.",
       "Professional advisers or authorities when the law requires it.",
     ],
   },
   {
-    heading: "How long we keep data",
+    heading: "Where data is stored and processed",
     body: [
-      "Workspace data is kept while the workspace is active so that the business can use it. When a workspace is closed we delete or anonymise its data within a reasonable period, except where the law requires us to keep a record. A person's personal data in a patient enquiry can be erased on request; a minimal, non-identifying history is kept so that consent and audit records stay intact.",
+      "By default, your data is stored and processed on standard cloud infrastructure and by OpenAI, in the United States. Where a provider we use processes data elsewhere, we rely on contractual safeguards and the transfer mechanisms allowed by applicable law. A sub-processor list is available on request.",
     ],
   },
   {
-    heading: "How we protect it",
+    heading: "Retention and call recording",
     body: [
-      "Data is encrypted in transit. Passwords are hashed. Each workspace's data is separated from every other workspace's at the database level. Access is limited by role, sign-in sessions can be revoked, and actions taken by people and by AI are recorded in an audit log. No system is perfectly secure, and we will tell affected customers promptly if a breach affects their data.",
+      "We keep data only as long as needed for its purpose, the term of your agreement, or as the law requires. Workspace data is kept while the workspace is active; when a workspace is closed we delete or anonymize its data within a reasonable period, except where the law requires us to keep a record. Recordings, transcripts and messages follow the retention period configured for your account.",
+      "Clients decide whether calls are recorded and are responsible for giving callers any notice and obtaining any consent required in their state or country; we can configure opening announcements to help. A person's personal data in a patient enquiry can be erased on request; a minimal, non-identifying history is kept so that consent and audit records stay intact.",
     ],
   },
   {
-    heading: "Your choices and rights",
+    heading: "Your rights",
     body: [
-      "Depending on where you live, you may have the right to access, correct, delete or export your personal data, to object to or restrict some uses, and to complain to your local data-protection authority. To exercise a right over your own account data, contact us using the contact page. You can change your password at any time and sign out of every device by changing it.",
+      "Depending on where you live, including under US state privacy laws such as California's, you may access, correct, delete or export your personal data, object to or restrict certain processing, and withdraw consent. Contact us through our contact page for data we hold as controller; if your data sits in a client's systems, we will refer your request to that client. We aim to respond within 30 days.",
     ],
   },
   {
-    heading: "Cookies and local storage",
+    heading: "Cookies, children and security",
     body: [
-      "Klaros uses browser storage only to keep you signed in and to remember interface preferences. We do not use advertising cookies.",
+      "Klaros uses browser storage only to keep you signed in and to remember interface preferences. We do not use advertising cookies. Our services are not directed to anyone under 18. We protect data with the measures described on our Security page.",
     ],
   },
   {
     heading: "Changes and contact",
     body: [
-      "We will post any change to this policy on this page and update the date above. Questions or requests can be sent through our contact page.",
+      "We will post updates here with a new date. Privacy requests and questions can be sent through our contact page. Klaros AI is operated by Clean Room LLC, doing business as Vertex Connect.",
     ],
   },
 ];
@@ -91,8 +99,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="12 October 2026"
-      intro="This policy explains in plain language what Klaros AI does with information, who sees it, and the controls you have."
+      updated="December 2, 2026"
+      intro="The short version: we collect only what each service needs, tell callers they are speaking with an AI, and never sell your data. By default your data is processed in the United States."
       sections={SECTIONS}
     />
   );

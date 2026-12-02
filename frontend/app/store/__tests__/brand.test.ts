@@ -64,7 +64,7 @@ describe("Clean Room palette", () => {
   });
 
   it("is scoped to the store, so the rest of Klaros keeps its own look", () => {
-    expect(css.slice(0, css.indexOf(".cleanroom-theme {"))).toContain("--color-accent: 0 102 204;");
+    expect(css.slice(0, css.indexOf(".cleanroom-theme {"))).toContain("--color-accent: 197 160 89;");
     expect(theme.match(/^\S.*\{$/gm)?.every((sel) => sel.startsWith(".cleanroom-theme") || sel.startsWith("@keyframes") || sel.startsWith("@media"))).toBe(true);
   });
 });
