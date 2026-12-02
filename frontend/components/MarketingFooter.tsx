@@ -10,14 +10,6 @@ export default function MarketingFooter() {
           <p className="mt-3 text-xs text-muted-foreground">
             © {new Date().getFullYear()} Klaros AI. Build and operate your business with AI.
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Part of the Halla AI family:{" "}
-            <a href="https://hallaai.com/consultancy" target="_blank" rel="noopener" className="underline hover:text-foreground">Consultancy</a>
-            {" · "}
-            <a href="https://hallaai.com/home" target="_blank" rel="noopener" className="underline hover:text-foreground">AI Receptionist</a>
-            {" · "}
-            <span>AI Intelligence (Klaros)</span>
-          </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-muted">
           <Link href="/#how-it-works" className="transition-colors hover:text-foreground">

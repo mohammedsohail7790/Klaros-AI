@@ -1,4 +1,5 @@
 import base64
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from httpx import AsyncClient
@@ -77,9 +78,11 @@ async def test_exceptions_listing_over_http(client: AsyncClient) -> None:
         "/api/v1/jobs", json={"title": "J", "customer_id": customer.json()["customer"]["id"]}, headers=headers
     )
     job_id = job.json()["job"]["id"]
+    # Always in the future, whatever day the suite runs: a fixed date makes the job "overdue" once that day passes, and the listing then has two exceptions.
+    start = (datetime.now(UTC) + timedelta(days=7)).replace(minute=0, second=0, microsecond=0)
     await client.post(
         f"/api/v1/jobs/{job_id}/schedule",
-        json={"start_time": "2026-12-02T09:00:00+00:00", "end_time": "2026-12-02T10:00:00+00:00"},
+        json={"start_time": start.isoformat(), "end_time": (start + timedelta(hours=1)).isoformat()},
         headers=headers,
     )
 
