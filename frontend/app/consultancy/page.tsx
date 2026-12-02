@@ -3,155 +3,131 @@ import ServicePage, { type ServicePageProps } from "@/components/marketing/Servi
 
 export const metadata: Metadata = {
   title: "AI Consultancy | Klaros AI",
-  description: "An implementation partner for small businesses, building connected systems for operations, client acquisition, and brand visibility.",
+  description: "End-to-end AI systems and implementation for US businesses: an AI receptionist, automation that connects your workflows and CRM, and a roadmap that sets the order.",
 };
 
 export default function ConsultancyPage() {
   return <ServicePage {...PAGE} />;
 }
 
+const BOOK = { label: "Book a Call", href: "/contact" };
+const FIT = { label: "Take 3 Min Fit Check", href: "/contact" };
+
 const PAGE: ServicePageProps = {
-  "eyebrow": "Klaros AI Consultancy",
-  "title": "We Don't Sell AI. We Install It.",
-  "lead": "An implementation partner for small businesses — building connected systems for operations, client acquisition, and brand visibility. One direct point of contact, backed by a full AI engineering team.",
-  "ctas": [
+  eyebrow: "Klaros AI · End-to-End AI Systems & Implementation",
+  title: "We design, build and run the AI systems your business depends on.",
+  lead: "An AI receptionist that answers every call, automation that connects your workflows and CRM, and a roadmap that sets the order. Priced up front. Yours to keep.",
+  chips: ["Fixed price", "Fixed timeline", "In writing"],
+  ctas: [BOOK, FIT],
+  blocks: [
     {
-      "label": "Book a Diagnostic Call",
-      "href": "/contact"
-    },
-    {
-      "label": "See the AI Receptionist",
-      "href": "/receptionist"
-    }
-  ],
-  "chips": [
-    "No slide decks",
-    "Production in weeks",
-    "Outcome-obsessed"
-  ],
-  "blocks": [
-    {
-      "kind": "stats",
-      "items": [
-        {
-          "value": "20",
-          "label": "hrs/week reclaimed"
-        },
-        {
-          "value": "3",
-          "label": "systems connected"
-        }
-      ]
-    },
-    {
-      "kind": "cards",
-      "columns": 2,
-      "eyebrow": "Why it matters",
-      "title": "Most small businesses are running on manual work they don't have to do",
-      "items": [
-        {
-          "title": "The gap",
-          "body": "Every hour spent on repeat admin, unanswered leads, or a dormant social page is an hour that isn't going toward the work that actually grows the business. That's the gap the consultancy closes — with systems that stay running after we leave."
-        }
-      ]
-    },
-    {
-      "kind": "cards",
-      "eyebrow": "What We Build",
-      "title": "Three systems. One connected operating layer.",
-      "intro": "Each engagement is scoped around your business, but most of our work falls into three connected areas.",
-      "items": [
-        {
-          "tag": "Efficiency",
-          "title": "Operations Automation",
-          "body": "We find the manual, repeatable work eating your team's time and hand it to AI — including your call handling with Klaros AI. Workflow & process automation · Document & data handling · AI receptionist & scheduling · Internal reporting & dashboards",
-          "href": "/automation",
-          "linkLabel": "Explore Operations"
-        },
-        {
-          "tag": "Revenue",
-          "title": "Client Acquisition & Growth",
-          "body": "We build systems that find, qualify, and follow up with new customers — automatically, within seconds. AI lead generation & qualification · Instant lead follow-up systems · Sales outreach automation · CRM & pipeline integration"
-        },
-        {
-          "tag": "Visibility",
-          "title": "AI-Powered Brand & Social",
-          "body": "We use AI to keep your business consistently visible, without it becoming another job on your plate. AI-assisted content & posting · Social media growth systems · Review & reputation management · On-brand messaging at scale"
-        }
-      ]
-    },
-    {
-      "kind": "steps",
-      "eyebrow": "How We Work",
-      "title": "Every engagement starts the same way",
-      "intro": "Map the real workflow. Build production systems. Measure outcomes — not activity.",
-      "items": [
-        {
-          "title": "Diagnostic call",
-          "body": "We trace where time and revenue leak — no jargon, no 40-slide deck. You leave with a clear priority list."
-        },
-        {
-          "title": "Map, then build",
-          "body": "Our AI engineer maps your actual operations and builds a working system in production — not a demo environment."
-        },
-        {
-          "title": "One owner, full team",
-          "body": "You work directly with one point of contact from scoping to delivery. A dedicated AI team builds behind the scenes."
-        },
-        {
-          "title": "Measure & tune",
-          "body": "Success is hours saved, leads generated, and revenue booked. If a system isn't delivering, we fix it or kill it."
-        }
-      ]
-    },
-    {
-      "kind": "table",
-      "eyebrow": "Why Klaros AI Consultancy",
-      "title": "The alternative to slide decks and disconnected tools",
-      "head": [
-        "What you need",
-        "Klaros AI Consultancy",
-        "Doing it yourself",
-        "Traditional agency"
+      kind: "cards",
+      columns: 2,
+      eyebrow: "At a glance",
+      title: "Who it is for, how it starts, what you keep.",
+      items: [
+        { title: "Who is it for", body: "Owner-led businesses in the USA" },
+        { title: "How it starts", body: "A 3 minute fit check, then a fixed-price audit and a roadmap you own" },
+        { title: "What we build", body: "Custom software, internal workflows, pipeline engines" },
+        { title: "What you keep", body: "Everything. Code, data, accounts, documentation" },
       ],
-      "rows": [
-        [
-          "Connected systems, not one-off tools",
-          "One layer across ops, sales & social",
-          "Disconnected apps, manual glue work",
-          "Often siloed by department"
-        ],
-        [
-          "Time to see it working",
-          "Weeks, in production",
-          "Ongoing trial and error",
-          "Months of discovery phases"
-        ],
-        [
-          "Who you talk to",
-          "One direct point of contact, backed by a full AI team",
-          "You, on top of everything else",
-          "Account manager, junior team"
-        ],
-        [
-          "Ongoing cost if it doesn't work",
-          "No retainers for systems that don't deliver",
-          "Your time, indefinitely",
-          "Often locked into contracts"
-        ]
-      ]
-    }
-  ],
-  "closing": {
-    "title": "Let's map out where AI can move the needle in your business",
-    "body": "Book a diagnostic call. No slide deck, no jargon — just a clear look at where you're losing time and revenue, and what we'd build first.",
-    "cta": {
-      "label": "Book Your Diagnostic Call",
-      "href": "/contact"
     },
-    "secondary": {
-      "label": "See the AI Receptionist",
-      "href": "/receptionist"
-    }
-  }
+    {
+      kind: "cards",
+      eyebrow: "One partner · three ways to start",
+      title: "Start with the system that fixes your biggest bottleneck.",
+      items: [
+        { tag: "01", title: "AI Consultancy", body: "Strategy, Roadmaps & Audits. A fixed-price audit and a prioritised roadmap you own, whether we build it or not." },
+        { tag: "02", title: "AI Automation", body: "Back-End Workflow & CRM Engines. Connects your CRM, accounting and operations so every record is entered once and every follow-up runs on its own.", href: "/automation", linkLabel: "See AI Automation" },
+        { tag: "03", title: "AI Receptionist", body: "24/7 Voice Agents. Answers every call in English and Spanish, books appointments and routes urgent cases to your team. Live in 15 minutes.", href: "/receptionist", linkLabel: "See the AI Receptionist" },
+      ],
+    },
+    {
+      kind: "stats",
+      items: [
+        { value: "10 days", label: "To build one automation" },
+        { value: "15 min", label: "Receptionist, to go live" },
+        { value: "3 min", label: "Fit check to a direct answer" },
+        { value: "1 week", label: "Opportunity Audit and roadmap" },
+      ],
+    },
+    {
+      kind: "steps",
+      eyebrow: "How it works",
+      title: "Four steps. Each one has the price on the table.",
+      items: [
+        { title: "The fit check", body: "Answer a few questions about your business. In three minutes you get a direct answer on where AI pays back first." },
+        { title: "The Opportunity Audit", body: "We study how you actually run. You get a prioritised roadmap with a payoff estimate and a fixed build price for each item, or a straight \"not worth it\". The roadmap is yours." },
+        { title: "The build", body: "We build what the roadmap says, at the price and timeline agreed in writing. An automation takes about 10 days. The AI Receptionist goes live in 15 minutes." },
+        { title: "Run and support", body: "After launch we monitor, fix and make small changes so it keeps working as your business changes. The monthly support fee is agreed before the build starts." },
+      ],
+    },
+    {
+      kind: "table",
+      eyebrow: "Pricing",
+      title: "Fixed price. Fixed timeline. In writing.",
+      head: ["Service", "What you get", "Timeline", "Price"],
+      rows: [
+        ["Fit check", "A short questionnaire and a direct answer on where AI pays back first.", "3 minutes", "Free, no obligation"],
+        ["Opportunity Audit", "A prioritised roadmap with payoff estimates and a fixed build price for every line. Yours to keep.", "About 1 week", "Fixed price, agreed in writing"],
+        ["Automation build", "One workflow built on our proven core, customised to how you run, connected to your tools and handed over.", "About 10 days", "Per automation, one-time"],
+        ["AI Receptionist", "Answers every call in English and Spanish, books appointments and routes urgent cases.", "Live in 15 minutes", "From $39 per month"],
+        ["Monthly support: Standard", "Bug fixes are free for the first 30 days. After that, up to 4 hours a month of monitoring, fixes and small changes.", "From month 2", "Agreed before the build"],
+        ["Monthly support: Extended", "Everything in Standard, with up to 6 hours a month for busier workflows.", "From month 2", "Agreed before the build"],
+      ],
+    },
+    {
+      kind: "list",
+      eyebrow: "Who is it for",
+      title: "Built for owner-led businesses where one lost lead hurts.",
+      intro: "You are an owner-led business selling high-ticket services. One lead is worth thousands, so a slow reply or a forgotten follow-up is expensive.",
+      items: [
+        "Real estate brokerages & developers",
+        "Law & accounting firms",
+        "Insurance & mortgage brokers",
+        "Construction & MEP contractors",
+        "Logistics & freight",
+        "Recruitment & staffing",
+        "Property & facilities management",
+        "Automotive & equipment dealers",
+      ],
+      note: "Not for you if you want a six-month transformation programme, a steering committee or a 40-slide deck.",
+    },
+    {
+      kind: "faq",
+      title: "Common questions about Klaros AI.",
+      items: [
+        {
+          q: "What services does Klaros AI provide?",
+          a: "Klaros AI provides three core pillars of artificial intelligence implementation for small and medium businesses: (1) AI Consultancy: strategic digital transformation, operations optimisation, and custom AI systems; (2) AI Receptionist: a 24/7 voice front-desk agent that answers calls, books appointments, and captures leads; (3) AI Business Automation: end-to-end backend integrations, including automated CRM logging, invoicing workflows, and calendar synchronisation.",
+        },
+        {
+          q: "What is involved in Klaros AI's consultancy engagements?",
+          a: "Our consultancy practice audits how your operations run today. We design custom AI roadmaps, build proprietary automation pipelines, and integrate secure LLM systems tailored to your data and compliance needs. The Opportunity Audit takes about 1 week at a fixed price. The larger customised builds that follow take 2 to 6 weeks depending on scope.",
+        },
+        {
+          q: "How does the Klaros AI Receptionist handle calls?",
+          a: "It answers inbound phone calls instantly, 24/7/365, with zero hold music and no human agents. It automatically detects the caller's language and switches between English and Spanish.",
+        },
+        {
+          q: "Does the AI receptionist book appointments directly?",
+          a: "Yes. It checks your real-time availability and schedules, reschedules, or cancels appointments directly in Google Calendar, Outlook, or Calendly.",
+        },
+        {
+          q: "What systems can Klaros AI automate and connect to?",
+          a: "Klaros AI connects directly to HubSpot and your calendar systems, and to Salesforce, Pipedrive and other CRMs through Zapier. For custom workflows, it links to 5,000+ apps via Zapier and custom webhooks to handle automated invoicing, lead scoring, and team notifications. An AI Business Automation build is delivered in about 10 days.",
+        },
+        {
+          q: "Where is my data kept?",
+          a: "Klaros AI is built for businesses in the United States, and your data is stored in the United States. See our Privacy Policy and Security page for details.",
+        },
+      ],
+    },
+  ],
+  closing: {
+    title: "Not sure which system comes first?",
+    body: "Answer a few questions about your business. In three minutes you get a direct answer on where AI pays back first: the receptionist, the automation layer or a full audit.",
+    cta: FIT,
+    secondary: { label: "Send us a message", href: "/contact" },
+  },
 };

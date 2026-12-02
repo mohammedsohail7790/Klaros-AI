@@ -11,7 +11,7 @@ import ConsultancyPage from "@/app/consultancy/page";
 const PAGES = [
   ["Receptionist", ReceptionistPage, "Your Business Deserves an AI That Never Sleeps"],
   ["Automation", AutomationPage, "Your Team Shouldn't Run on Copy-Paste"],
-  ["Consultancy", ConsultancyPage, "We Don't Sell AI. We Install It."],
+  ["Consultancy", ConsultancyPage, "We design, build and run the AI systems your business depends on."],
 ] as const;
 
 /** These pages are the US Call IQ / Halla copy rebranded: no leftover old brand names, no Gulf wording. */
