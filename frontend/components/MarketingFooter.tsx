@@ -15,6 +15,15 @@ export default function MarketingFooter() {
           <Link href="/#how-it-works" className="transition-colors hover:text-foreground">
             How it works
           </Link>
+          <Link href="/receptionist" className="transition-colors hover:text-foreground">
+            Receptionist
+          </Link>
+          <Link href="/automation" className="transition-colors hover:text-foreground">
+            Automation
+          </Link>
+          <Link href="/consultancy" className="transition-colors hover:text-foreground">
+            Consultancy
+          </Link>
           <Link href="/pricing" className="transition-colors hover:text-foreground">
             Pricing
           </Link>

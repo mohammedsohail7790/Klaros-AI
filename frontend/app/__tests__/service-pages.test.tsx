@@ -1,0 +1,31 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/components/MarketingHeader", () => ({ default: () => <header /> }));
+vi.mock("@/components/MarketingFooter", () => ({ default: () => <footer /> }));
+vi.mock("@/components/GradientBackdrop", () => ({ default: () => null }));
+import ReceptionistPage from "@/app/receptionist/page";
+import AutomationPage from "@/app/automation/page";
+import ConsultancyPage from "@/app/consultancy/page";
+
+const PAGES = [
+  ["Receptionist", ReceptionistPage, "Your Business Deserves an AI That Never Sleeps"],
+  ["Automation", AutomationPage, "Your Team Shouldn't Run on Copy-Paste"],
+  ["Consultancy", ConsultancyPage, "We design, build and run the AI systems your business depends on."],
+] as const;
+
+/** These pages are the US Call IQ / Halla copy rebranded: no leftover old brand names, no Gulf wording. */
+const FORBIDDEN = /Halla|Call IQ|calliq|UAE|GCC|Gulf|Arabic|AED/i;
+
+describe("Klaros service pages", () => {
+  it.each(PAGES)("%s has its heading and a way to get started", (_n, Page, heading) => {
+    const { container } = render(<Page />);
+    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+    expect([...container.querySelectorAll("a")].some((a) => /^\/contact$|calliqlabs\.com\/signup/.test(a.getAttribute("href") ?? ""))).toBe(true);
+  });
+
+  it.each(PAGES)("%s has no old brand or Gulf wording", (_n, Page) => {
+    const { container } = render(<Page />);
+    expect(container.textContent).not.toMatch(FORBIDDEN);
+  });
+});

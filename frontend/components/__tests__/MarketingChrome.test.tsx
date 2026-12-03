@@ -21,7 +21,7 @@ describe("site header and footer", () => {
 
   it("the header still shows the Klaros navigation", () => {
     render(<MarketingHeader />);
-    for (const name of ["How it works", "Pricing", "FAQ", "Sign in"]) {
+    for (const name of ["How it works", "Receptionist", "Automation", "Consultancy", "Pricing", "FAQ", "Sign in"]) {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     }
   });
