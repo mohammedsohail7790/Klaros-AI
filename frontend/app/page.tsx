@@ -61,8 +61,8 @@ const CAPABILITIES = [
   },
   {
     icon: Bot,
-    title: "AI workforce, with Halla",
-    body: "Halla AI is our separate voice and conversation platform for inbound and outbound calls, qualification and booking. Klaros receives its enquiries together with the caller's consent choices and turns them into leads and tasks for your team. The connection is in pilot: it is switched on per business, and nothing flows until you turn it on.",
+    title: "AI workforce",
+    body: "AI agents for inbound enquiries, qualification and booking. Klaros turns each enquiry, together with the caller's consent choices, into leads and tasks for your team. The voice connection is in pilot: it is switched on per business, and nothing flows until you turn it on.",
   },
   {
     icon: Workflow,
@@ -91,7 +91,7 @@ const FAQS = [
   },
   {
     q: "Is the AI workforce included?",
-    a: "Halla AI is a separate product with its own voice and calling platform. Klaros receives its enquiries with the caller's consent choices and shows the workforce on your Business Map. The connection is in pilot and is switched on per business, so until you turn it on Klaros shows it as not connected.",
+    a: "Klaros shows the AI workforce on your Business Map and turns its enquiries into leads and tasks, with the caller's consent choices. The voice connection is in pilot and is switched on per business, so until you turn it on Klaros shows it as not connected.",
   },
   {
     q: "What kinds of business can I build?",

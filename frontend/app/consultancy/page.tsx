@@ -69,11 +69,10 @@ const PAGE: ServicePageProps = {
       head: ["Service", "What you get", "Timeline", "Price"],
       rows: [
         ["Fit check", "A short questionnaire and a direct answer on where AI pays back first.", "3 minutes", "Free, no obligation"],
-        ["Opportunity Audit", "A prioritised roadmap with payoff estimates and a fixed build price for every line. Yours to keep.", "About 1 week", "Fixed price, agreed in writing"],
-        ["Automation build", "One workflow built on our proven core, customised to how you run, connected to your tools and handed over.", "About 10 days", "Per automation, one-time"],
+        ["Opportunity Audit", "A prioritised roadmap with payoff estimates and a fixed build price for every line. Yours to keep.", "About 1 week", "$1,500 fixed"],
+        ["Automation build", "One workflow built on our proven core, customised to how you run, connected to your tools and handed over.", "About 10 days", "$3,000 to $20,000 per build, one-time, by scope"],
         ["AI Receptionist", "Answers every call in English and Spanish, books appointments and routes urgent cases.", "Live in 15 minutes", "From $39 per month"],
-        ["Monthly support: Standard", "Bug fixes are free for the first 30 days. After that, up to 4 hours a month of monitoring, fixes and small changes.", "From month 2", "Agreed before the build"],
-        ["Monthly support: Extended", "Everything in Standard, with up to 6 hours a month for busier workflows.", "From month 2", "Agreed before the build"],
+        ["Monthly support", "Bug fixes are free for the first 30 days. After that, monitoring, fixes and small changes so it keeps working as your business changes.", "From month 2", "$1,500 per month"],
       ],
     },
     {
@@ -103,7 +102,7 @@ const PAGE: ServicePageProps = {
         },
         {
           q: "What is involved in Klaros AI's consultancy engagements?",
-          a: "Our consultancy practice audits how your operations run today. We design custom AI roadmaps, build proprietary automation pipelines, and integrate secure LLM systems tailored to your data and compliance needs. The Opportunity Audit takes about 1 week at a fixed price. The larger customised builds that follow take 2 to 6 weeks depending on scope.",
+          a: "Our consultancy practice audits how your operations run today. We design custom AI roadmaps, build proprietary automation pipelines, and integrate secure LLM systems tailored to your data and compliance needs. The Opportunity Audit takes about 1 week at a fixed price of $1,500. The customised builds that follow take 2 to 6 weeks depending on scope, from $3,000 to $20,000.",
         },
         {
           q: "How does the Klaros AI Receptionist handle calls?",
@@ -115,7 +114,7 @@ const PAGE: ServicePageProps = {
         },
         {
           q: "What systems can Klaros AI automate and connect to?",
-          a: "Klaros AI connects directly to HubSpot and your calendar systems, and to Salesforce, Pipedrive and other CRMs through Zapier. For custom workflows, it links to 5,000+ apps via Zapier and custom webhooks to handle automated invoicing, lead scoring, and team notifications. An AI Business Automation build is delivered in about 10 days.",
+          a: "Klaros AI connects directly to HubSpot and your calendar systems, and to Salesforce, Pipedrive and other CRMs through Zapier. For custom workflows, it links to 5,000+ apps via Zapier and custom webhooks to handle automated invoicing, lead scoring, and team notifications. An AI Business Automation build is delivered in about 10 days, from $3,000 to $20,000 depending on scope.",
         },
         {
           q: "Where is my data kept?",

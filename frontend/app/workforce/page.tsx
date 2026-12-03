@@ -141,10 +141,6 @@ export default function WorkforcePage() {
                       : `${ops.ai.interactions} conversation${ops.ai.interactions === 1 ? "" : "s"} recorded · ${ops.ai.qualified} qualified · ${ops.ai.escalated} escalated to a person.`}
                   </p>
                 )}
-                <a href="https://hallaai.com" target="_blank" rel="noopener noreferrer" className="klaros-btn-secondary mt-4 inline-flex items-center gap-1.5 text-sm">
-                  About Halla AI <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
               </div>
             </section>
 

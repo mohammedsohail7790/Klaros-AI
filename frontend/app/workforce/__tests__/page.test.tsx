@@ -70,7 +70,7 @@ describe("AI workforce page", () => {
     expect(screen.getByText(/connection itself isn.t built yet/)).toBeInTheDocument();
     expect(screen.queryByText("Connected")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /connect|deploy|configure|sign in|activate|test/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /About Halla AI/ })).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    expect(screen.queryByRole("link", { name: /About Halla AI/ })).toBeNull();
   });
 
   it("separates Klaros (the business) from Halla (the interaction layer)", async () => {
