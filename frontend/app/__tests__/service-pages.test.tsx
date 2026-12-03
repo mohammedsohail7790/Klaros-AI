@@ -15,13 +15,19 @@ const PAGES = [
 ] as const;
 
 /** These pages are the US Call IQ / Halla copy rebranded: no leftover old brand names, no Gulf wording. */
-const FORBIDDEN = /Halla|Call IQ|calliq|UAE|GCC|Gulf|Arabic|AED/i;
+const FORBIDDEN = /Halla|Call IQ|calliq|UAE|GCC|Gulf|Arabic|AED|HIPAA/i;
 
 describe("Klaros service pages", () => {
   it.each(PAGES)("%s has its heading and a way to get started", (_n, Page, heading) => {
     const { container } = render(<Page />);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
     expect([...container.querySelectorAll("a")].some((a) => /^\/contact$|calliqlabs\.com\/signup/.test(a.getAttribute("href") ?? ""))).toBe(true);
+  });
+
+  it.each(PAGES)("%s links nowhere outside Klaros (no hallaai or calliq links)", (_n, Page) => {
+    const { container } = render(<Page />);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs.filter((h) => /^https?:/.test(h) || /halla|calliq/i.test(h))).toEqual([]);
   });
 
   it.each(PAGES)("%s has no old brand or Gulf wording", (_n, Page) => {

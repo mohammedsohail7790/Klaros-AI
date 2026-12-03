@@ -11,7 +11,6 @@ const SECTIONS: LegalSection[] = [
     heading: "Who we are and our role",
     body: [
       "Klaros AI is the brand of Clean Room LLC, doing business as Vertex Connect, a company registered in the State of North Carolina, USA (\"Klaros AI\", \"we\", \"us\"). For website visitors, enquiries and our customers' account details, we are the controller. For data we process on behalf of clients (such as callers' details, customer messages, leads, patient enquiries and CRM records), the client is the controller and we act as processor, on their instructions.",
-      "Halla AI is a separate voice and conversation platform that can send enquiries to Klaros. Halla publishes its own policy for the calls it handles.",
     ],
   },
   {
