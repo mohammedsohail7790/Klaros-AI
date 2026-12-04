@@ -67,7 +67,7 @@ const draftOverview = (over: Record<string, unknown> = {}) => {
     ...over,
   });
 };
-const board = (rows: unknown[] = [{ id: "l1", name: "Layla Hassan", status: "QUALIFIED", source: "WEB", created_at: new Date().toISOString(), priority: "MEDIUM", assigned_to: null, country: "IN", service: "Dental implants", next_action: { text: "Review provider matches", route: "/leads/l1" }, ai_state: "NOT_CONNECTED", ai_label: "Halla not connected" }]) => ({ leads: rows, total: rows.length, limit: 20, offset: 0 });
+const board = (rows: unknown[] = [{ id: "l1", name: "Layla Hassan", status: "QUALIFIED", source: "WEB", created_at: new Date().toISOString(), priority: "MEDIUM", assigned_to: null, country: "IN", service: "Dental implants", next_action: { text: "Review provider matches", route: "/leads/l1" }, ai_state: "NOT_CONNECTED", ai_label: "Klaros Voice not connected" }]) => ({ leads: rows, total: rows.length, limit: 20, offset: 0 });
 
 describe("Business Home — the command center", () => {
   beforeEach(() => {
@@ -109,7 +109,7 @@ describe("Business Home — the command center", () => {
     const rows = within(list).getAllByRole("listitem").map((li) => li.textContent);
     expect(rows[0]).toMatch(/1 workflow run failed/);
     expect(rows[1]).toMatch(/2 new leads waiting/);
-    expect(rows.join(" ")).toMatch(/Halla needs to be integrated/);
+    expect(rows.join(" ")).toMatch(/Klaros Voice needs to be integrated/);
     expect(rows.join(" ")).toMatch(/Google Calendar isn.t connected/);
     expect(within(list).getAllByRole("link").every((a) => a.getAttribute("href"))).toBe(true);
   });
@@ -168,11 +168,11 @@ describe("Business Home — the command center", () => {
   it("recent activity is a timeline of what actually happened", async () => {
     getBuilderOverviewMock.mockResolvedValue(launched());
     getBusinessOperationsMock.mockResolvedValue(
-      opsFixture({ activity: [{ at: new Date().toISOString(), kind: "ai", text: "Halla qualified the lead: Omar (simulated)", route: "/leads/l1" }, { at: new Date().toISOString(), kind: "lead", text: "Lead received: Omar", route: "/leads/l1" }] })
+      opsFixture({ activity: [{ at: new Date().toISOString(), kind: "ai", text: "Klaros Voice qualified the lead: Omar (simulated)", route: "/leads/l1" }, { at: new Date().toISOString(), kind: "lead", text: "Lead received: Omar", route: "/leads/l1" }] })
     );
     render(<BusinessHomePage />);
     const tl = await screen.findByRole("list", { name: "Recent activity" });
-    expect(tl).toHaveTextContent("Halla qualified the lead: Omar (simulated)");
+    expect(tl).toHaveTextContent("Klaros Voice qualified the lead: Omar (simulated)");
     expect(tl).toHaveTextContent("Lead received: Omar");
   });
 
@@ -224,7 +224,7 @@ describe("Business Home — launch readiness and the controlled Launch action", 
     for (const g of ["Business", "Architecture", "Website", "Integrations", "AI workforce", "Workflows", "Data"]) {
       expect(within(panel).getByText(g)).toBeInTheDocument();
     }
-    expect(within(panel).getByText("Requires Halla integration")).toBeInTheDocument();
+    expect(within(panel).getByText("Requires Klaros Voice integration")).toBeInTheDocument();
     expect(screen.getByText(/Setting up|Not launched yet/)).toBeInTheDocument();
     expect(screen.queryByText("Your business is live.")).not.toBeInTheDocument();
   });

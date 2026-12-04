@@ -6,7 +6,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: pushMock, replace:
 
 import { BuildCta } from "@/components/marketing/BuildCta";
 import { HeroIdeaForm } from "@/components/marketing/HeroIdeaForm";
-import Home from "@/app/page";
+import Home from "@/app/build/page";
 
 describe("marketing → application flow", () => {
   beforeEach(() => {

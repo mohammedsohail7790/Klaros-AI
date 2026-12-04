@@ -31,7 +31,7 @@ beforeEach(() => { getBoard.mockReset(); createMock.mockReset(); modeMock.mockRe
 
 describe("Leads — the operating workspace", () => {
   it("shows status, priority, country, next action, AI interaction and assignee for each lead", async () => {
-    getBoard.mockResolvedValue(board([row(), row({ id: "x2", name: "Sara Khan", status: "NEW", priority: "LOW", assigned_to: null, country: null, service: null, next_action: null, ai_state: "NOT_CONNECTED", ai_label: "Halla not connected" })]));
+    getBoard.mockResolvedValue(board([row(), row({ id: "x2", name: "Sara Khan", status: "NEW", priority: "LOW", assigned_to: null, country: null, service: null, next_action: null, ai_state: "NOT_CONNECTED", ai_label: "Klaros Voice not connected" })]));
     render(<Page />);
     const table = await screen.findByRole("table");
     for (const h of ["Lead", "Status", "Priority", "Country", "Next action", "AI interaction", "Assigned", "Received"]) {
@@ -48,7 +48,7 @@ describe("Leads — the operating workspace", () => {
     const sara = within(table).getByRole("link", { name: "Sara Khan" }).closest("tr")!;
     expect(sara).toHaveTextContent("Nothing to do");
     expect(sara).toHaveTextContent("Unassigned");
-    expect(sara).toHaveTextContent("Halla not connected");
+    expect(sara).toHaveTextContent("Klaros Voice not connected");
     expect(sara).toHaveTextContent("—"); // no country → a dash, not "null"
   });
 
