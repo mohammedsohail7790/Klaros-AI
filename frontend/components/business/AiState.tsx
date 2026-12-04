@@ -5,10 +5,10 @@ import { cn } from "@/lib/cn";
 // The label and tone for every AI-interaction state, fixed in one place so no screen can
 // soften or embellish what the backend derived ("Qualified" only for a recorded qualification).
 export const AI_STATE_META: Record<InteractionState, { label: string; tone: string; icon: typeof Bot }> = {
-  NOT_CONNECTED: { label: "Halla not connected", tone: "border-border-strong text-muted", icon: CircleDashed },
-  CONFIGURATION_REQUIRED: { label: "Halla needs configuration", tone: "border-warning/30 bg-warning/[0.09] text-warning", icon: CircleDashed },
-  WAITING_FOR_HALLA: { label: "Waiting for Halla", tone: "border-border-strong bg-surface-muted text-muted", icon: Hourglass },
-  IN_PROGRESS: { label: "Halla is talking to the customer", tone: "border-accent/40 bg-accent-soft text-accent-hover", icon: MessageCircle },
+  NOT_CONNECTED: { label: "Klaros Voice not connected", tone: "border-border-strong text-muted", icon: CircleDashed },
+  CONFIGURATION_REQUIRED: { label: "Klaros Voice needs configuration", tone: "border-warning/30 bg-warning/[0.09] text-warning", icon: CircleDashed },
+  WAITING_FOR_HALLA: { label: "Waiting for Klaros Voice", tone: "border-border-strong bg-surface-muted text-muted", icon: Hourglass },
+  IN_PROGRESS: { label: "Klaros Voice is talking to the customer", tone: "border-accent/40 bg-accent-soft text-accent-hover", icon: MessageCircle },
   QUALIFICATION_PENDING: { label: "Qualification pending", tone: "border-border-strong bg-surface-muted text-muted", icon: Hourglass },
   QUALIFIED: { label: "Qualified", tone: "border-success/25 bg-success/[0.08] text-success", icon: CheckCircle2 },
   ESCALATED: { label: "Escalated to a person", tone: "border-warning/30 bg-warning/[0.09] text-warning", icon: UserRound },

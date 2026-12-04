@@ -29,16 +29,16 @@ vi.mock("@/lib/useAuth", () => ({
 import WorkforcePage from "@/app/workforce/page";
 
 const members = [
-  { key: "receptionist", name: "AI Receptionist", purpose: "Answers incoming enquiries.", status: "AVAILABLE_THROUGH_HALLA", status_label: "Available through Halla", capabilities: ["Incoming calls", "Lead qualification"] },
-  { key: "followup", name: "AI Follow-up Agent", purpose: "Follows up with leads.", status: "AVAILABLE_THROUGH_HALLA", status_label: "Available through Halla", capabilities: ["Outbound communication"] },
-  { key: "scheduling", name: "AI Scheduling Agent", purpose: "Runs the booking conversation.", status: "AVAILABLE_THROUGH_HALLA", status_label: "Available through Halla", capabilities: ["Appointment booking"] },
+  { key: "receptionist", name: "AI Receptionist", purpose: "Answers incoming enquiries.", status: "AVAILABLE_THROUGH_HALLA", status_label: "Available through Klaros Voice", capabilities: ["Incoming calls", "Lead qualification"] },
+  { key: "followup", name: "AI Follow-up Agent", purpose: "Follows up with leads.", status: "AVAILABLE_THROUGH_HALLA", status_label: "Available through Klaros Voice", capabilities: ["Outbound communication"] },
+  { key: "scheduling", name: "AI Scheduling Agent", purpose: "Runs the booking conversation.", status: "AVAILABLE_THROUGH_HALLA", status_label: "Available through Klaros Voice", capabilities: ["Appointment booking"] },
 ];
 const steps = [
-  { key: "connect", label: "Connect Halla", state: "BLOCKED", detail: "Integration required — the Halla adapter has not been built." },
-  { key: "agent", label: "Select and configure an agent", state: "BLOCKED", detail: "Needs a connected Halla account first." },
+  { key: "connect", label: "Connect Klaros Voice", state: "BLOCKED", detail: "Integration required — the Klaros Voice adapter has not been built." },
+  { key: "agent", label: "Select and configure an agent", state: "BLOCKED", detail: "Needs a connected Klaros Voice account first." },
   { key: "context", label: "Define business context", state: "READY", detail: "Prepared by Klaros from your business — review it below." },
-  { key: "test", label: "Test", state: "BLOCKED", detail: "Needs a connected Halla account first." },
-  { key: "activate", label: "Activate", state: "BLOCKED", detail: "Needs a connected Halla account first." },
+  { key: "test", label: "Test", state: "BLOCKED", detail: "Needs a connected Klaros Voice account first." },
+  { key: "activate", label: "Activate", state: "BLOCKED", detail: "Needs a connected Klaros Voice account first." },
 ];
 const setup = (over: Record<string, unknown> = {}, status: Record<string, unknown> = {}) => ({
   status: { provider: "halla", status: "NOT_CONNECTED", adapter_implemented: false, mode: "none", message: "No AI workforce is connected.", agent_id: null, ...status },
@@ -65,38 +65,38 @@ describe("AI workforce page", () => {
   it("explains Integration required and offers no control that cannot work", async () => {
     getWorkforceSetupMock.mockResolvedValue(setup());
     render(<WorkforcePage />);
-    expect(await screen.findByText("Connect Halla to enable AI workforce capabilities.")).toBeInTheDocument();
+    expect(await screen.findByText("Connect Klaros Voice to enable AI workforce capabilities.")).toBeInTheDocument();
     expect(screen.getAllByText("Integration required").length).toBeGreaterThan(1);
     expect(screen.getByText(/connection itself isn.t built yet/)).toBeInTheDocument();
     expect(screen.queryByText("Connected")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /connect|deploy|configure|sign in|activate|test/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /About Halla AI/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /About Klaros Voice/ })).toBeNull();
   });
 
-  it("separates Klaros (the business) from Halla (the interaction layer)", async () => {
+  it("separates Klaros (the business) from Klaros Voice (the interaction layer)", async () => {
     getWorkforceSetupMock.mockResolvedValue(setup());
     render(<WorkforcePage />);
     expect(await screen.findByText(/Klaros — the business/)).toBeInTheDocument();
-    expect(screen.getByText(/Halla AI — the interaction layer/)).toBeInTheDocument();
+    expect(screen.getByText(/Klaros Voice — the interaction layer/)).toBeInTheDocument();
     expect(screen.getByText(/A separate platform that speaks with customers/)).toBeInTheDocument();
   });
 
-  it("shows the three workforce members as Available through Halla — none active", async () => {
+  it("shows the three workforce members as Available through Klaros Voice — none active", async () => {
     getWorkforceSetupMock.mockResolvedValue(setup());
     render(<WorkforcePage />);
     const list = (await screen.findByRole("heading", { name: "Workforce members" })).closest("section")!;
-    expect(within(list).getAllByText("Available through Halla")).toHaveLength(3);
+    expect(within(list).getAllByText("Available through Klaros Voice")).toHaveLength(3);
     expect(within(list).getByText("AI Receptionist")).toBeInTheDocument();
     expect(within(list).queryByText("Active")).not.toBeInTheDocument();
   });
 
-  it("locks the steps that need Halla and prepares the Klaros side", async () => {
+  it("locks the steps that need Klaros Voice and prepares the Klaros side", async () => {
     getWorkforceSetupMock.mockResolvedValue(setup());
     render(<WorkforcePage />);
     const section = (await screen.findByRole("heading", { name: "Set up your AI workforce" })).closest("section")!;
     expect(within(section).getAllByText("Locked").length).toBe(4);
     expect(within(section).getByText("Prepared")).toBeInTheDocument();
-    expect(within(section).getAllByText("Needs a connected Halla account first.").length).toBe(3);
+    expect(within(section).getAllByText("Needs a connected Klaros Voice account first.").length).toBe(3);
   });
 
   it("previews the business context, qualification and escalation rules Klaros prepared", async () => {
@@ -110,7 +110,7 @@ describe("AI workforce page", () => {
   });
 
   it("labels the development simulator as not live and still never says Connected", async () => {
-    getWorkforceSetupMock.mockResolvedValue(setup({ dev_simulator: true }, { mode: "development", message: "Development simulator — not a live Halla connection." }));
+    getWorkforceSetupMock.mockResolvedValue(setup({ dev_simulator: true }, { mode: "development", message: "Development simulator — not a live Klaros Voice connection." }));
     render(<WorkforcePage />);
     expect(await screen.findByText("Development simulator — not live")).toBeInTheDocument();
     expect(screen.queryByText("Connected")).not.toBeInTheDocument();
@@ -165,7 +165,7 @@ describe("AI workforce page", () => {
   });
 });
 
-describe("AI workforce — Klaros agents next to the Halla boundary", () => {
+describe("AI workforce — Klaros agents next to the Klaros Voice boundary", () => {
   it("shows each Klaros agent in plain language with its real permissions and history", async () => {
     getWorkforceSetupMock.mockResolvedValue(setup());
     getOpsMock.mockResolvedValue(
@@ -188,24 +188,24 @@ describe("AI workforce — Klaros agents next to the Halla boundary", () => {
 });
 
 
-describe("AI workforce — real Halla adapter enabled", () => {
+describe("AI workforce — real Klaros Voice adapter enabled", () => {
   const live = (status: string, halla: Record<string, unknown> = {}) =>
-    setup({ halla: { halla_tenant_id: null, has_credential: false, has_signing_secret: false, last_verified_at: null, last_error: null, webhook_url: "https://klaros.test/api/v1/webhooks/halla/t", ...halla } }, { status, adapter_implemented: true, mode: "live", message: "Halla message" });
+    setup({ halla: { halla_tenant_id: null, has_credential: false, has_signing_secret: false, last_verified_at: null, last_error: null, webhook_url: "https://klaros.test/api/v1/webhooks/halla/t", ...halla } }, { status, adapter_implemented: true, mode: "live", message: "Klaros Voice message" });
 
   it("shows the connect form (not the 'integration required' notice) and never claims Connected before it is true", async () => {
     getWorkforceSetupMock.mockResolvedValue(live("NOT_CONNECTED"));
     render(<WorkforcePage />);
-    expect(await screen.findByRole("form", { name: "Connect Halla" })).toBeInTheDocument();
+    expect(await screen.findByRole("form", { name: "Connect Klaros Voice" })).toBeInTheDocument();
     expect(screen.queryByText(/connection itself isn.t built yet/)).not.toBeInTheDocument();
     expect(screen.queryByText("Connected")).not.toBeInTheDocument();
     expect(screen.getAllByText("Not connected").length).toBeGreaterThan(0);
   });
 
   it("labels a failing connection as an error, with the backend's own message", async () => {
-    getWorkforceSetupMock.mockResolvedValue(live("ERROR", { has_credential: true, halla_tenant_id: "ht", last_error: "Halla rejected the credential" }));
+    getWorkforceSetupMock.mockResolvedValue(live("ERROR", { has_credential: true, halla_tenant_id: "ht", last_error: "Klaros Voice rejected the credential" }));
     render(<WorkforcePage />);
     expect(await screen.findByText("Connection error")).toBeInTheDocument();
-    expect(screen.getByText("Halla rejected the credential")).toBeInTheDocument();
+    expect(screen.getByText("Klaros Voice rejected the credential")).toBeInTheDocument();
     expect(screen.queryByText("Connected")).not.toBeInTheDocument();
   });
 

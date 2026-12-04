@@ -35,7 +35,7 @@ describe("workforceLabel — the real adapter's states", () => {
   });
   it("turns a connection error into an action, not a silent state", () => {
     const o = ov({ workforce: live("ERROR") });
-    expect(buildActionCenter(o, op()).find((a) => a.id === "workforce")?.text).toBe("The connection to Halla needs attention");
+    expect(buildActionCenter(o, op()).find((a) => a.id === "workforce")?.text).toBe("The connection to Klaros Voice needs attention");
   });
 });
 
@@ -54,7 +54,7 @@ describe("buildActionCenter", () => {
     expect(items[0]).toMatchObject({ id: "failed-runs", severity: "danger" });
     expect(items[1]).toMatchObject({ id: "new-leads", severity: "warning" });
   });
-  it("adds Halla, disconnected integrations and a missing workflow from real state", () => {
+  it("adds Klaros Voice, disconnected integrations and a missing workflow from real state", () => {
     const ids = buildActionCenter(ov(), op({ starter_workflow_exists: false, workflows: [] })).map((a) => a.id);
     expect(ids).toEqual(expect.arrayContaining(["workforce", "connect-Google Calendar", "no-workflow"]));
     const halla = buildActionCenter(ov(), op()).find((a) => a.id === "workforce")!;
@@ -121,7 +121,7 @@ describe("buildLaunchRows", () => {
     expect(rows.architecture.value).toBe("Generated");
     expect(rows.website.value).toBe("Published");
     expect(rows.integrations.value).toBe("1/2 connected");
-    expect(rows.workforce).toMatchObject({ value: "Requires Halla integration", state: "INTEGRATION_REQUIRED", blocking: false });
+    expect(rows.workforce).toMatchObject({ value: "Requires Klaros Voice integration", state: "INTEGRATION_REQUIRED", blocking: false });
     expect(rows.workflows.value).toBe("1 configured");
     expect(rows.data).toMatchObject({ value: "1 to add", state: "NOT_READY", blocking: true });
   });

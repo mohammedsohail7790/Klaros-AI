@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * AI Workforce — the Klaros side of the AI workforce platform (Halla AI).
+ * AI Workforce — the Klaros side of the AI workforce platform (Klaros Voice).
  *
- * Halla is a SEPARATE platform that provides the interaction layer: voice, calls,
+ * Klaros Voice is a SEPARATE platform that provides the interaction layer: voice, calls,
  * conversations, qualification, booking, support. Klaros supplies the business context and
  * rules, and records what comes back. This page reports exactly what the integration boundary
  * says — "Connected" appears only when the adapter itself reports it — and shows no control
@@ -97,13 +97,13 @@ export default function WorkforcePage() {
         {setup && status && (
           <>
             {/* WHO DOES WHAT */}
-            <section aria-label="Klaros and Halla" className="mb-6 grid gap-3 sm:grid-cols-2">
+            <section aria-label="Klaros and Klaros Voice" className="mb-6 grid gap-3 sm:grid-cols-2">
               <div className="klaros-card p-4">
                 <p className="klaros-label">Klaros — the business</p>
                 <p className="mt-1 text-sm text-foreground">Knows your business, customers, leads and rules. Decides what happens next and records everything.</p>
               </div>
               <div className="klaros-card p-4">
-                <p className="klaros-label">Halla AI — the interaction layer</p>
+                <p className="klaros-label">Klaros Voice — the interaction layer</p>
                 <p className="mt-1 text-sm text-foreground">A separate platform that speaks with customers: voice, calls, conversations, qualification, booking and support.</p>
               </div>
             </section>
@@ -118,19 +118,19 @@ export default function WorkforcePage() {
                   <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted">External platform</span>
                   {status.mode === "development" && <span className="rounded-full border border-border-strong px-2 py-0.5 text-xs text-muted">Development simulator — not live</span>}
                 </div>
-                <p className="mt-2 text-sm text-foreground">{connected ? "Your AI workforce is connected." : "Connect Halla to enable AI workforce capabilities."}</p>
+                <p className="mt-2 text-sm text-foreground">{connected ? "Your AI workforce is connected." : "Connect Klaros Voice to enable AI workforce capabilities."}</p>
                 <p className="mt-1 text-sm text-muted">{status.message}</p>
                 {!status.adapter_implemented && (
                   <div className="mt-4 rounded-xl border border-border-strong bg-surface-muted p-4 text-sm">
                     <p className="font-medium text-foreground">Integration required</p>
                     <p className="mt-1 text-muted">
-                      Halla AI is a separate product with its own voice and calling stack. Klaros has defined how the two will connect, but the
+                      Klaros Voice is a separate product with its own voice and calling stack. Klaros has defined how the two will connect, but the
                       connection itself isn&apos;t built yet — so there is nothing to sign in to or configure here today.
                     </p>
                   </div>
                 )}
                 <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
-                  <div><dt className="klaros-label">Halla connection</dt><dd className="text-foreground">{wl?.label}</dd></div>
+                  <div><dt className="klaros-label">Klaros Voice connection</dt><dd className="text-foreground">{wl?.label}</dd></div>
                   <div><dt className="klaros-label">Agent</dt><dd className="text-foreground">{status.agent_id ? "Deployed" : "None deployed"}</dd></div>
                   <div><dt className="klaros-label">Channels</dt><dd className="text-foreground">{setup.channels.length ? setup.channels.join(", ") : "None configured"}</dd></div>
                 </dl>
@@ -144,7 +144,7 @@ export default function WorkforcePage() {
               </div>
             </section>
 
-            {/* CONNECT (only where the real Halla adapter is enabled) */}
+            {/* CONNECT (only where the real Klaros Voice adapter is enabled) */}
             <HallaConnectionPanel token={token} setup={setup} onChanged={load} />
 
             {/* PHONE NUMBER (a number for the AI receptionist, and the business's own hand-off number) */}
@@ -153,7 +153,7 @@ export default function WorkforcePage() {
             {/* WORKFORCE MEMBERS */}
             <section aria-labelledby="wf-members" className="mb-8">
               <h2 id="wf-members" className="klaros-label mb-1">Workforce members</h2>
-              <p className="mb-3 text-xs text-muted">What each AI team member does once Halla is connected and configured. None is active until then.</p>
+              <p className="mb-3 text-xs text-muted">What each AI team member does once Klaros Voice is connected and configured. None is active until then.</p>
               <ul className="grid gap-3 md:grid-cols-3">
                 {setup.members.map((m) => {
                   const Icon = MEMBER_ICON[m.key] ?? Bot;
@@ -175,7 +175,7 @@ export default function WorkforcePage() {
             {/* SETUP */}
             <section aria-labelledby="wf-setup" className="mb-8">
               <h2 id="wf-setup" className="mb-1 font-display text-[1.5rem] font-semibold tracking-[-0.02em] text-foreground">Set up your AI workforce</h2>
-              <p className="mb-3 text-xs text-muted">Klaros prepares the business side now. The steps that need Halla stay locked until it is connected.</p>
+              <p className="mb-3 text-xs text-muted">Klaros prepares the business side now. The steps that need Klaros Voice stay locked until it is connected.</p>
               <ol className="klaros-card divide-y divide-border">
                 {setup.steps.map((st, i) => (
                   <li key={st.key} className="flex items-start gap-3 px-4 py-3">
@@ -193,7 +193,7 @@ export default function WorkforcePage() {
 
               <div className="mt-4 space-y-2">
                 <details className="klaros-card p-4" open>
-                  <summary className="cursor-pointer text-sm font-medium text-foreground">Business context Klaros will send to Halla</summary>
+                  <summary className="cursor-pointer text-sm font-medium text-foreground">Business context Klaros will send to Klaros Voice</summary>
                   <dl className="mt-3 grid gap-4 text-sm sm:grid-cols-2">
                     <div><dt className="klaros-label">Business</dt><dd className="text-foreground">{setup.context.business_name ?? "—"}{setup.context.industry ? ` · ${setup.context.industry}` : ""}</dd></div>
                     <div><dt className="klaros-label">Customers</dt><dd className="text-foreground">{setup.context.customers ?? "—"}</dd></div>
@@ -203,12 +203,12 @@ export default function WorkforcePage() {
                 </details>
                 <details className="klaros-card p-4">
                   <summary className="cursor-pointer text-sm font-medium text-foreground">Qualification rules</summary>
-                  <p className="mb-2 mt-3 text-xs text-muted">What Halla would ask every customer before handing the lead to Klaros.</p>
+                  <p className="mb-2 mt-3 text-xs text-muted">What Klaros Voice would ask every customer before handing the lead to Klaros.</p>
                   <List items={setup.context.qualification_fields} empty="None." />
                 </details>
                 <details className="klaros-card p-4">
                   <summary className="cursor-pointer text-sm font-medium text-foreground">Escalation rules</summary>
-                  <p className="mb-2 mt-3 text-xs text-muted">Situations where Halla hands the conversation to a person.</p>
+                  <p className="mb-2 mt-3 text-xs text-muted">Situations where Klaros Voice hands the conversation to a person.</p>
                   <List items={setup.context.escalation_triggers} empty="None." />
                 </details>
                 <details className="klaros-card p-4">
@@ -232,7 +232,7 @@ export default function WorkforcePage() {
 
             <section aria-labelledby="wf-agents" className="mb-8">
               <h2 id="wf-agents" className="klaros-label mb-1">Agents working inside Klaros</h2>
-              <p className="mb-3 text-xs text-muted">These are Klaros's own agents — separate from Halla. Each can only use the tools it has been given, and every action is logged.</p>
+              <p className="mb-3 text-xs text-muted">These are Klaros's own agents — separate from Klaros Voice. Each can only use the tools it has been given, and every action is logged.</p>
               {!ops ? (
                 <p className="text-sm text-muted">Loading agents…</p>
               ) : ops.agents.length === 0 ? (
