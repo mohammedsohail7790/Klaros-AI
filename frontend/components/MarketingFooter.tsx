@@ -12,9 +12,6 @@ export default function MarketingFooter() {
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-muted">
-          <Link href="/#how-it-works" className="transition-colors hover:text-foreground">
-            How it works
-          </Link>
           <Link href="/receptionist" className="transition-colors hover:text-foreground">
             Receptionist
           </Link>
@@ -24,11 +21,11 @@ export default function MarketingFooter() {
           <Link href="/consultancy" className="transition-colors hover:text-foreground">
             Consultancy
           </Link>
+          <Link href="/build" className="transition-colors hover:text-foreground">
+            Business Builder
+          </Link>
           <Link href="/pricing" className="transition-colors hover:text-foreground">
             Pricing
-          </Link>
-          <Link href="/#faq" className="transition-colors hover:text-foreground">
-            FAQ
           </Link>
           <Link href="/about" className="transition-colors hover:text-foreground">
             About
