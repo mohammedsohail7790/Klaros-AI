@@ -24,7 +24,7 @@ function marketingRobots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/pricing", "/privacy", "/terms", "/contact", "/store"],
+        allow: ["/", "/privacy", "/terms", "/contact", "/store"],
         disallow: [
           "/store/cart",
           "/store/checkout",

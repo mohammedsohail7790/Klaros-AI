@@ -6,7 +6,6 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: pushMock, replace:
 
 import { BuildCta } from "@/components/marketing/BuildCta";
 import { HeroIdeaForm } from "@/components/marketing/HeroIdeaForm";
-import Home from "@/app/build/page";
 
 describe("marketing → application flow", () => {
   beforeEach(() => {
@@ -38,21 +37,4 @@ describe("marketing → application flow", () => {
     expect(pushMock).toHaveBeenCalledWith("/business");
   });
 
-  it("the landing page states the product, has both CTAs, and every in-page link has a target", () => {
-    const { container } = render(<Home />);
-    expect(screen.getAllByText(/your business with AI\./).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Build My Business/).length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "See How It Works" })).toHaveAttribute("href", "#how-it-works");
-    for (const a of container.querySelectorAll('a[href^="#"]')) {
-      const id = a.getAttribute("href")!.slice(1);
-      expect(container.querySelector(`[id="${id}"]`), `anchor #${id}`).not.toBeNull();
-    }
-    // No fabricated statistics.
-    expect(container.textContent).not.toMatch(/\b\d+%|24\/7|\d+\+ customers/);
-  });
-
-  it("is honest that the Halla connection is a pilot and parts of ecommerce are not live", () => {
-    render(<Home />);
-    expect(screen.getAllByText(/in pilot|isn't live yet|not built|still being built|are still planned/i).length).toBeGreaterThan(0);
-  });
 });

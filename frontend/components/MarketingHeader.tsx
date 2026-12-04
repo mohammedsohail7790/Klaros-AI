@@ -5,14 +5,12 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { BuildCta } from "@/components/marketing/BuildCta";
 
 const LINKS = [
   { href: "/receptionist", label: "Receptionist" },
   { href: "/automation", label: "Automation" },
   { href: "/consultancy", label: "Consultancy" },
-  { href: "/build", label: "Business Builder" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/#pricing", label: "Pricing" },
   { href: "/about", label: "About" },
 ];
 
@@ -46,7 +44,7 @@ export default function MarketingHeader() {
           <Link href="/login" className="text-[13px] text-muted transition-colors duration-200 hover:text-foreground">
             Sign in
           </Link>
-          <BuildCta size="md">Build My Business</BuildCta>
+          <Link href="/contact" className="klaros-btn-primary inline-flex items-center justify-center">Book a Call</Link>
         </div>
         <button
           type="button"
@@ -77,9 +75,7 @@ export default function MarketingHeader() {
               <Link href="/login" onClick={() => setMenuOpen(false)} className="border-b border-border/70 py-3">
                 Sign in
               </Link>
-              <BuildCta size="md" className="mt-5 w-full">
-                Build My Business
-              </BuildCta>
+              <Link href="/contact" onClick={() => setMenuOpen(false)} className="klaros-btn-primary mt-5 inline-flex w-full items-center justify-center">Book a Call</Link>
             </div>
           </motion.nav>
         )}

@@ -43,7 +43,7 @@ describe("Klaros landing page", () => {
     const { container } = render(<HomePage />);
     expect(screen.getByRole("heading", { level: 1, name: "We design, build and run the AI systems your business depends on." })).toBeInTheDocument();
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
-    for (const h of ["/receptionist", "/automation", "/consultancy", "/build", "/contact"]) expect(hrefs).toContain(h);
+    for (const h of ["/receptionist", "/automation", "/consultancy", "/contact"]) expect(hrefs).toContain(h);
     expect(hrefs.filter((h) => /^https?:/.test(h) || /halla|calliq/i.test(h))).toEqual([]);
     expect(container.textContent).not.toMatch(FORBIDDEN);
     expect(container.textContent).toMatch(/\$1,500/);
