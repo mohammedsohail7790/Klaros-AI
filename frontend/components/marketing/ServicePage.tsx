@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, Check, Plus } from "lucide-react";
-import GradientBackdrop from "@/components/GradientBackdrop";
 import MarketingHeader from "@/components/MarketingHeader";
 import MarketingFooter from "@/components/MarketingFooter";
 import { Reveal } from "@/components/marketing/motion";
@@ -250,11 +249,12 @@ function Block({ block }: { block: ServiceBlock }) {
 
 /** One layout for the service pages (receptionist, automation, consultancy): hero, content blocks, and a closing call to action. */
 export default function ServicePage({ eyebrow, title, lead, chips, ctas, blocks, closing }: ServicePageProps) {
+  // Halla's rhythm: dark hero, then light and dark bands in turn. The closing band takes whichever shade the last block did not.
+  const closingDark = (blocks.length - 1) % 2 === 0;
   return (
-    <main className="min-h-screen overflow-x-hidden">
-      <GradientBackdrop />
-      <MarketingHeader />
-      <section className="px-6 pb-16 pt-16 sm:pb-24 sm:pt-24">
+    <main className="klaros-serif min-h-screen overflow-x-hidden">
+      <MarketingHeader solid />
+      <section className="klaros-dark bg-background px-6 pb-16 pt-16 text-foreground sm:pb-24 sm:pt-24">
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">{eyebrow}</p>
           <h1 className="mt-3 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-6xl lg:text-7xl">{title}</h1>
@@ -280,13 +280,13 @@ export default function ServicePage({ eyebrow, title, lead, chips, ctas, blocks,
         </div>
       </section>
       {blocks.map((b, i) => (
-        <section key={b.id ?? `${b.kind}-${i}`} id={b.id} className={`scroll-mt-16 px-6 py-16 sm:py-24 ${i % 2 === 0 ? "bg-surface-muted" : ""}`}>
+        <section key={b.id ?? `${b.kind}-${i}`} id={b.id} className={`scroll-mt-16 bg-background px-6 py-16 text-foreground sm:py-24 ${i % 2 === 0 ? "" : "klaros-dark"}`}>
           <div className={b.kind === "faq" ? "" : "mx-auto max-w-5xl"}>
             <Block block={b} />
           </div>
         </section>
       ))}
-      <section className="px-6 py-24 text-center sm:py-32">
+      <section className={`bg-background px-6 py-24 text-center text-foreground sm:py-32 ${closingDark ? "klaros-dark" : ""}`}>
         <Reveal>
           <h2 className="mx-auto max-w-3xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">{closing.title}</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-snug text-muted">{closing.body}</p>

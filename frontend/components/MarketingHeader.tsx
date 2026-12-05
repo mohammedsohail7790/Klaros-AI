@@ -14,7 +14,7 @@ const LINKS = [
   { href: "/about", label: "About" },
 ];
 
-export default function MarketingHeader() {
+export default function MarketingHeader({ solid = false }: { solid?: boolean } = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -28,7 +28,7 @@ export default function MarketingHeader() {
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-[background-color,border-color,backdrop-filter] duration-500 ease-apple ${
-        scrolled || menuOpen ? "border-b border-border/70 bg-background/75 backdrop-blur-2xl backdrop-saturate-150" : "border-b border-transparent bg-transparent"
+        solid || scrolled || menuOpen ? "border-b border-border/70 bg-background/90 backdrop-blur-2xl backdrop-saturate-150" : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-5 sm:h-14">
