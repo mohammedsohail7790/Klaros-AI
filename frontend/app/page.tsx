@@ -47,7 +47,7 @@ const PAGE: ServicePageProps = {
       title: "Four steps. Each one has the price on the table.",
       items: [
         { title: "The fit check", body: "Answer a few questions about your business. In three minutes you get a direct answer on where AI pays back first." },
-        { title: "The Opportunity Audit", body: "We study how you actually run. You get a prioritised roadmap with a payoff estimate and a fixed build price for each item. The roadmap is yours." },
+        { title: "The Opportunity Audit", body: "We study how you actually run. Once you have answered our questionnaire, we conduct the audit. If we need more detail to complete it, we will ask you for a short virtual meeting. You get a prioritised roadmap with a payoff estimate and a fixed build price for each item. The roadmap is yours." },
         { title: "The build", body: "We build what the roadmap says, at the price and timeline agreed in writing. An automation takes about 10 days. The AI Receptionist goes live in 15 minutes." },
         { title: "Run and support", body: "After launch we monitor, fix and make small changes so it keeps working as your business changes." },
       ],
