@@ -8,8 +8,9 @@ export default function MarketingFooter() {
         <div>
           <Logo />
           <p className="mt-3 text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Klaros AI. Build and operate your business with AI.
+            © {new Date().getFullYear()} Klaros AI – End-to-End AI Systems &amp; Implementation Agency. All rights reserved.
           </p>
+          <p className="mt-1 text-xs text-muted-foreground">Powered by Clean Room LLC (dba Vertex Connect)</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-muted">
           <Link href="/receptionist" className="transition-colors hover:text-foreground">
@@ -21,10 +22,7 @@ export default function MarketingFooter() {
           <Link href="/consultancy" className="transition-colors hover:text-foreground">
             Consultancy
           </Link>
-          <Link href="/build" className="transition-colors hover:text-foreground">
-            Business Builder
-          </Link>
-          <Link href="/pricing" className="transition-colors hover:text-foreground">
+          <Link href="/#pricing" className="transition-colors hover:text-foreground">
             Pricing
           </Link>
           <Link href="/about" className="transition-colors hover:text-foreground">

@@ -67,14 +67,6 @@ const PAGE: ServicePageProps = {
       ],
     },
     {
-      kind: "cards",
-      columns: 2,
-      eyebrow: "Klaros Business Builder",
-      title: "Starting a business from an idea?",
-      intro: "Describe what you want to build. Klaros works out what your business needs, then helps you build and operate it.",
-      items: [{ title: "Build My Business", body: "Idea, discovery, blueprint, requirements and a Business Map, in one place.", href: "/build", linkLabel: "Open the Business Builder" }],
-    },
-    {
       kind: "list",
       eyebrow: "Who is it for",
       title: "Built for owner-led businesses where one lost lead hurts.",

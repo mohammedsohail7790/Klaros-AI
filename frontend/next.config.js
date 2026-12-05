@@ -18,6 +18,8 @@ const nextConfig = {
   // Pages that only duplicated another page. They stay out of the navigation and send anyone with an old link to the page that replaced them.
   async redirects() {
     return [
+      { source: "/build", destination: "/", permanent: true },
+      { source: "/pricing", destination: "/#pricing", permanent: true },
       { source: "/dashboard", destination: "/business/home", permanent: false },
       { source: "/business/analytics", destination: "/business/home", permanent: false },
       { source: "/business/workflows", destination: "/automations", permanent: false },
