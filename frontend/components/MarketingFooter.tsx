@@ -25,6 +25,9 @@ export default function MarketingFooter() {
           <Link href="/industries" className="transition-colors hover:text-foreground">
             Industries
           </Link>
+          <Link href="/blog" className="transition-colors hover:text-foreground">
+            Blog
+          </Link>
           <Link href="/receptionist/faq" className="transition-colors hover:text-foreground">
             FAQ
           </Link>
