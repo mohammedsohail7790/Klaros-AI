@@ -49,3 +49,37 @@ describe("Klaros landing page", () => {
     expect(container.textContent).toMatch(/\$1,500/);
   });
 });
+
+import FeaturesPage from "@/app/receptionist/features/page";
+import HowItWorksPage from "@/app/receptionist/how-it-works/page";
+import CompliancePage from "@/app/receptionist/compliance/page";
+import IntegrationsPage from "@/app/receptionist/integrations/page";
+import ForwardingPage from "@/app/receptionist/forwarding/page";
+import RoiPage from "@/app/receptionist/roi/page";
+import FaqPage from "@/app/receptionist/faq/page";
+import AiVsHumanPage from "@/app/receptionist/ai-vs-human/page";
+
+const SUB_PAGES = [
+  ["Features", FeaturesPage],
+  ["How it works", HowItWorksPage],
+  ["Compliance", CompliancePage],
+  ["Integrations", IntegrationsPage],
+  ["Forwarding", ForwardingPage],
+  ["ROI", RoiPage],
+  ["FAQ", FaqPage],
+  ["AI vs human", AiVsHumanPage],
+] as const;
+
+/** HIPAA is allowed on the compliance page only, as a warning to clinics, never as a claim. */
+const SUB_FORBIDDEN = /Halla|Call IQ|calliq|UAE|GCC|Gulf|Arabic|AED|\bSAR\b|\be&|\bstc\b|Mobily|\bZain\b/i;
+
+describe("Klaros receptionist sub-pages", () => {
+  it.each(SUB_PAGES)("%s has a heading, a way to get started, and no old brand or Gulf wording", (_n, Page) => {
+    const { container } = render(<Page />);
+    expect(screen.getAllByRole("heading", { level: 1 }).length).toBe(1);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs).toContain("/contact");
+    expect(hrefs.filter((h) => /^https?:/.test(h) || /halla|calliq/i.test(h))).toEqual([]);
+    expect(container.textContent).not.toMatch(SUB_FORBIDDEN);
+  });
+});

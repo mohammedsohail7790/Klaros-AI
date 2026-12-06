@@ -16,6 +16,12 @@ export default function MarketingFooter() {
           <Link href="/receptionist" className="transition-colors hover:text-foreground">
             Receptionist
           </Link>
+          <Link href="/receptionist/features" className="transition-colors hover:text-foreground">
+            Features
+          </Link>
+          <Link href="/receptionist/faq" className="transition-colors hover:text-foreground">
+            FAQ
+          </Link>
           <Link href="/automation" className="transition-colors hover:text-foreground">
             Automation
           </Link>
