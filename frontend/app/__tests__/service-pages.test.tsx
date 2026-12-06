@@ -83,3 +83,37 @@ describe("Klaros receptionist sub-pages", () => {
     expect(container.textContent).not.toMatch(SUB_FORBIDDEN);
   });
 });
+
+import SolutionsPage from "@/app/solutions/page";
+import AnsweringPage from "@/app/solutions/answering/page";
+import SchedulingPage from "@/app/solutions/scheduling/page";
+import MessagesPage from "@/app/solutions/messages/page";
+import RoutingPage from "@/app/solutions/routing/page";
+import MultilingualPage from "@/app/solutions/multilingual/page";
+import AfterHoursPage from "@/app/solutions/afterhours/page";
+import ScreeningPage from "@/app/solutions/screening/page";
+import LeadsPage from "@/app/solutions/leads/page";
+
+const SOLUTION_PAGES = [
+  ["Solutions", SolutionsPage],
+  ["Answering", AnsweringPage],
+  ["Scheduling", SchedulingPage],
+  ["Messages", MessagesPage],
+  ["Routing", RoutingPage],
+  ["Multilingual", MultilingualPage],
+  ["After hours", AfterHoursPage],
+  ["Screening", ScreeningPage],
+  ["Leads", LeadsPage],
+] as const;
+
+describe("Klaros solution pages", () => {
+  it.each(SOLUTION_PAGES)("%s has a heading, a way to get started, and no old brand or Gulf wording", (_n, Page) => {
+    const { container } = render(<Page />);
+    expect(screen.getAllByRole("heading", { level: 1 }).length).toBe(1);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs).toContain("/contact");
+    expect(hrefs.filter((h) => /^https?:/.test(h) || /halla|calliq/i.test(h))).toEqual([]);
+    expect(container.textContent).not.toMatch(SUB_FORBIDDEN);
+    expect(container.textContent).not.toMatch(/[\u0600-\u06FF]/);
+  });
+});
