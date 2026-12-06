@@ -117,3 +117,37 @@ describe("Klaros solution pages", () => {
     expect(container.textContent).not.toMatch(/[\u0600-\u06FF]/);
   });
 });
+
+import IndustriesPage from "@/app/industries/page";
+import IndClinics from "@/app/industries/clinics/page";
+import IndLegal from "@/app/industries/legal/page";
+import IndInsurance from "@/app/industries/insurance/page";
+import IndRealtors from "@/app/industries/realtors/page";
+import IndEducation from "@/app/industries/education/page";
+import IndHospitality from "@/app/industries/hospitality/page";
+import IndAutomotive from "@/app/industries/automotive/page";
+import IndHvac from "@/app/industries/hvac/page";
+
+const INDUSTRY_PAGES = [
+  ["Industries", IndustriesPage],
+  ["clinics", IndClinics],
+  ["legal", IndLegal],
+  ["insurance", IndInsurance],
+  ["realtors", IndRealtors],
+  ["education", IndEducation],
+  ["hospitality", IndHospitality],
+  ["automotive", IndAutomotive],
+  ["hvac", IndHvac],
+] as const;
+
+describe("Klaros industry pages", () => {
+  it.each(INDUSTRY_PAGES)("%s has a heading, a way to get started, and no old brand or Gulf wording", (_n, Page) => {
+    const { container } = render(<Page />);
+    expect(screen.getAllByRole("heading", { level: 1 }).length).toBe(1);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs).toContain("/contact");
+    expect(hrefs.filter((h) => /^https?:/.test(h) || /halla|calliq/i.test(h))).toEqual([]);
+    expect(container.textContent).not.toMatch(SUB_FORBIDDEN);
+    expect(container.textContent).not.toMatch(/[\u0600-\u06FF]|Dubai|Saudi|Emirat|free zone|Riyadh|Abu Dhabi/i);
+  });
+});
