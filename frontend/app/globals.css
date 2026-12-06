@@ -253,6 +253,13 @@ select:not([multiple]):not([size]):disabled {
    (actions, basket badge, deal tags), Charcoal #1A201C (text, the top bar), Sage Mist #E2E9E1 (tiles, fills, dividers). No other hue is introduced. The only extra
    tones are Charcoal at 70% (secondary text, #5E615D on cream) and Charcoal at 16% (hairlines), which are the same colour at lower strength. Hover states dim the
    button instead of using a new colour. Text on apricot is charcoal, never white (5.75:1 against 2.88:1). */
+/* Service pages follow the Halla look: serif headings, with dark and light bands. */
+.klaros-serif h1, .klaros-serif h2, .klaros-serif h3, .klaros-serif .font-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
 .cleanroom-theme {
   --color-background: 251 249 245;
   --color-surface: 251 249 245;
@@ -301,3 +308,4 @@ select:not([multiple]):not([size]):disabled {
 .cleanroom-theme .cr-hero > *:nth-child(3) { animation-delay: 0.24s; }
 .cleanroom-theme .cr-settle { animation: cr-settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .cleanroom-theme .cr-bump, .cleanroom-theme .cr-fade, .cleanroom-theme .cr-hero > *, .cleanroom-theme .cr-settle, .cleanroom-theme .cr-slide-in { animation: none; } .cleanroom-theme .cr-press { transition: none; } }
+
