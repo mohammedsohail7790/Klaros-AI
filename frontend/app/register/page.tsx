@@ -13,8 +13,8 @@ import AuthLayout from "@/components/auth/AuthLayout";
 
 const STEPS = [
   "Create your account — 14 days free, no card",
-  "Tell Klaros what you're building",
-  "Review your Blueprint and build",
+  "Tell Klaros about your business",
+  "Connect your tools and go live",
 ];
 
 export default function RegisterPage() {
@@ -50,7 +50,7 @@ export default function RegisterPage() {
       headline="Set up your workspace in a couple of minutes."
       points={STEPS}
       title="Create your account"
-      subtitle="Next, you'll tell Klaros what you're building."
+      subtitle="Next, you'll tell Klaros about your business."
       footer={
         <>
           Already have a workspace?{" "}
