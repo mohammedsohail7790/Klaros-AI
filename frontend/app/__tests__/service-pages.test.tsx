@@ -180,3 +180,38 @@ describe("Klaros blog and comparison pages", () => {
     expect(container.textContent).not.toMatch(/[\u0600-\u06FF]|Dubai|Saudi|Emirat|free zone|Riyadh|Abu Dhabi|Federal Decree/i);
   });
 });
+
+import OppAudit from "@/app/opportunity-audit/page";
+import FitCheck from "@/app/fit-check/page";
+import ConsultSignup from "@/app/consult-signup/page";
+
+vi.mock("@/lib/api", () => ({ sendContactMessage: vi.fn() }));
+
+describe("Klaros consultancy lead pages", () => {
+  it.each([
+    ["opportunity-audit", OppAudit],
+    ["fit-check", FitCheck],
+    ["consult-signup", ConsultSignup],
+  ] as const)("%s has one heading, only Klaros links, USD and no old brand or Gulf wording", (_n, Page) => {
+    const { container } = render(<Page />);
+    expect(screen.getAllByRole("heading", { level: 1 }).length).toBe(1);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs.filter((h) => /^https?:/.test(h) || /halla|calliq/i.test(h))).toEqual([]);
+    expect(container.textContent).not.toMatch(SUB_FORBIDDEN);
+    expect(container.textContent).not.toMatch(/[؀-ۿ]|Dubai|Saudi|Emirat|free zone|Riyadh|Abu Dhabi|dirham|WhatsApp/i);
+  });
+
+  it("the audit page says the meeting is optional and shows $1,500", () => {
+    const { container } = render(<OppAudit />);
+    expect(container.textContent).toMatch(/\$1,500/);
+    expect(container.textContent).toMatch(/not mandatory/i);
+  });
+
+  it("the fit check and call forms need a name, an email and consent before they send", () => {
+    for (const Page of [FitCheck, ConsultSignup]) {
+      const { unmount } = render(<Page />);
+      expect(screen.getByRole("button", { name: /send my answers|book a call/i })).toBeDisabled();
+      unmount();
+    }
+  });
+});
