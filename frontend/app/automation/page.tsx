@@ -16,8 +16,8 @@ const PAGE: ServicePageProps = {
   "lead": "Every hour spent re-typing the same data into three different tools is an hour your team isn't spending on customers. We map your operations and hand the repeatable parts to AI.",
   "ctas": [
     {
-      "label": "Book a Diagnostic Call",
-      "href": "/contact"
+      "label": "Book a Call",
+      "href": "/consult-signup"
     },
     {
       "label": "See the AI Receptionist",
@@ -108,6 +108,25 @@ const PAGE: ServicePageProps = {
     {
       "kind": "cards",
       "columns": 2,
+      "eyebrow": "Two ways to automate",
+      "title": "Start with what is ready, or build what is yours",
+      "intro": "Most businesses need one of two things. The diagnostic call tells us which, so you never pay for more than you need.",
+      "items": [
+        {
+          "tag": "01",
+          "title": "Ready-made automation",
+          "body": "Automations we have already built, about 80% ready out of the box. We add roughly 20% of light customisation for your tools and your way of working. The quickest way to start."
+        },
+        {
+          "tag": "02",
+          "title": "Custom AI automation",
+          "body": "A larger build designed around your own processes and systems, when nothing off the shelf fits. Our AI engineer maps your operations first, then builds it."
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "columns": 2,
       "eyebrow": "In Practice",
       "title": "A connected workflow, built once",
       "items": [
@@ -122,8 +141,8 @@ const PAGE: ServicePageProps = {
     "title": "Let's map out where your operations are leaking time",
     "body": "Book a diagnostic call. We'll look at your actual workflows and tell you what we'd automate first.",
     "cta": {
-      "label": "Book Your Diagnostic Call",
-      "href": "/contact"
+      "label": "Book a Call",
+      "href": "/consult-signup"
     },
     "secondary": {
       "label": "See the AI Receptionist",

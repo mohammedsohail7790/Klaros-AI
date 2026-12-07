@@ -11,7 +11,7 @@ import ConsultancyPage from "@/app/consultancy/page";
 const PAGES = [
   ["Receptionist", ReceptionistPage, "Your Business Deserves an AI That Never Sleeps"],
   ["Automation", AutomationPage, "Your Team Shouldn't Run on Copy-Paste"],
-  ["Consultancy", ConsultancyPage, "We design, build and run the AI systems your business depends on."],
+  ["Consultancy", ConsultancyPage, "Custom software & AI automation for small and mid-sized businesses."],
 ] as const;
 
 /** These pages are the US Call IQ / Halla copy rebranded: no leftover old brand names, no Gulf wording. */
@@ -21,7 +21,7 @@ describe("Klaros service pages", () => {
   it.each(PAGES)("%s has its heading and a way to get started", (_n, Page, heading) => {
     const { container } = render(<Page />);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-    expect([...container.querySelectorAll("a")].some((a) => /^\/contact$|calliqlabs\.com\/signup/.test(a.getAttribute("href") ?? ""))).toBe(true);
+    expect([...container.querySelectorAll("a")].some((a) => /^\/(contact|consult-signup|fit-check)$|calliqlabs\.com\/signup/.test(a.getAttribute("href") ?? ""))).toBe(true);
   });
 
   it.each(PAGES)("%s links nowhere outside Klaros (no hallaai or calliq links)", (_n, Page) => {
