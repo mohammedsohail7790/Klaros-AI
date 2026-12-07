@@ -10,8 +10,8 @@ export default function ConsultancyPage() {
   return <ServicePage {...PAGE} />;
 }
 
-const BOOK = { label: "Book a Call", href: "/contact" };
-const FIT = { label: "Take 3 Min Fit Check", href: "/contact" };
+const BOOK = { label: "Book a Call", href: "/consult-signup" };
+const FIT = { label: "Take 3 Min Fit Check", href: "/fit-check" };
 
 const PAGE: ServicePageProps = {
   eyebrow: "Klaros AI · End-to-End AI Systems & Implementation",

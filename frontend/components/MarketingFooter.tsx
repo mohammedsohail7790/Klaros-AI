@@ -37,6 +37,9 @@ export default function MarketingFooter() {
           <Link href="/consultancy" className="transition-colors hover:text-foreground">
             Consultancy
           </Link>
+          <Link href="/opportunity-audit" className="transition-colors hover:text-foreground">
+            Opportunity Audit
+          </Link>
           <Link href="/#pricing" className="transition-colors hover:text-foreground">
             Pricing
           </Link>
