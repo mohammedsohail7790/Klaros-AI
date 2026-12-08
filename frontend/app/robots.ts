@@ -11,7 +11,7 @@ import { isStoreHost } from "@/lib/storeSeo";
 export default async function robots(): Promise<MetadataRoute.Robots> {
   if (isStoreHost((await headers()).get("host"))) {
     return {
-      rules: { userAgent: "*", allow: "/", disallow: ["/store/cart", "/store/checkout", "/store/orders", "/api/", "/dropshipping", "/dashboard", "/business", "/leads", "/settings", "/login"] },
+      rules: { userAgent: "*", allow: "/", disallow: ["/store/cart", "/store/checkout", "/store/orders", "/api/", "/dropshipping", "/dashboard", "/business", "/leads", "/settings", "/login", "/audit"] },
       sitemap: `${STORE_URL}/sitemap.xml`,
     };
   }
@@ -43,6 +43,7 @@ function marketingRobots(): MetadataRoute.Robots {
           "/forgot-password",
           "/reset-password",
           "/accept-invite",
+          "/audit",
         ],
       },
     ],
