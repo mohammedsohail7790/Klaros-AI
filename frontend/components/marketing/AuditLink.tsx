@@ -1,14 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import AuditPay from "@/components/marketing/AuditPay";
+import AuditQuestionnaire from "@/components/marketing/AuditQuestionnaire";
 
-/** Reads the private link's token (?t=...) from the address and hands it to the page. */
-export default function AuditLink({
-  children,
-}: {
-  children: (token: string) => ReactNode;
-}) {
+/** Reads the private link's token (?t=...) from the address and hands it to the page it belongs to. */
+export default function AuditLink({ view }: { view: "form" | "pay" }) {
   const token = useSearchParams().get("t") ?? "";
-  return <>{children(token)}</>;
+  return view === "pay" ? (
+    <AuditPay token={token} />
+  ) : (
+    <AuditQuestionnaire token={token} />
+  );
 }
