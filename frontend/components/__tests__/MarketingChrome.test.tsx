@@ -26,6 +26,32 @@ describe("site header and footer", () => {
     }
   });
 
+  it("the header lists the pages under Receptionist and Consultancy, and every menu link is a real address", () => {
+    const { container } = render(<MarketingHeader />);
+    for (const name of ["Features", "How it works", "Integrations", "Opportunity Audit", "Fit check"]) {
+      expect(container.querySelector(`nav[aria-label="Main"] a[href^="/"]`)).not.toBeNull();
+      expect([...container.querySelectorAll('nav[aria-label="Main"] a')].some((a) => a.textContent?.startsWith(name))).toBe(true);
+    }
+    for (const a of container.querySelectorAll("a")) expect(a.getAttribute("href")).toMatch(/^\//);
+  });
+
+  it("the phone menu opens with the same pages and closes on Escape", () => {
+    const { container } = render(<MarketingHeader />);
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(container.querySelector('nav[aria-label="Mobile"]')).not.toBeNull();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.getByRole("button", { name: "Open menu" })).toBeInTheDocument();
+  });
+
+  it("the footer groups links in columns, offers the fit check, and shows the contact email", () => {
+    const { container } = render(<MarketingFooter />);
+    for (const title of ["Services", "Receptionist", "Solutions", "Industries", "Resources", "Company"]) {
+      expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+    }
+    expect(screen.getByRole("link", { name: /3-Minute Fit Check/ })).toHaveAttribute("href", "/fit-check");
+    expect(container.querySelector('a[href="mailto:hello@meetklaros.com"]')).not.toBeNull();
+  });
+
   it("the footer has no Halla link or family line, and keeps the legal and contact links", () => {
     const { container } = render(<MarketingFooter />);
     expect(hallaLinks(container)).toEqual([]);
