@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import LeadPage from "@/components/marketing/LeadPage";
-import AuditQuestionnaire from "@/components/marketing/AuditQuestionnaire";
 import AuditLink from "@/components/marketing/AuditLink";
 import { auditConfigured, SUPPORT_EMAIL } from "@/lib/auditApi";
 
@@ -21,9 +20,7 @@ export default function AuditPage() {
     >
       {auditConfigured() ? (
         <Suspense fallback={null}>
-          <AuditLink>
-            {(token) => <AuditQuestionnaire token={token} />}
-          </AuditLink>
+          <AuditLink view="form" />
         </Suspense>
       ) : (
         <p className="klaros-card p-6 text-sm text-muted">
