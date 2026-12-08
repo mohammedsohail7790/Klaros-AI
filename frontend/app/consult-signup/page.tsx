@@ -32,6 +32,7 @@ export default function ConsultSignupPage() {
       <LeadForm
         subject="BOOK A CALL request"
         sections={SECTIONS}
+        gateway="consult-request"
         submitLabel="Book a Call"
         consent="I agree that Klaros may store these answers and contact me about my request."
         successTitle="Thanks, we have your request."

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { sendContactMessage } from "@/lib/api";
 import { friendlyAuthError } from "@/lib/authErrors";
+import { PublicFormError, publicFormBody, publicFormsUrl, sendPublicForm, type PublicFormKind } from "@/lib/publicForms";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Input";
 
@@ -21,13 +22,15 @@ type Props = {
   consent: string;
   successTitle: string;
   successBody: string;
+  /** Which public-forms gateway route receives the answers. Used when NEXT_PUBLIC_PUBLIC_FORMS_URL is set; otherwise the contact endpoint is used. */
+  gateway?: PublicFormKind;
 };
 
 const MAX = 4000;
 
-/** A multi-question form for the lead pages. It sends through the same public contact endpoint as /contact:
- * the answers are written into the message, one "Question: answer" line each. */
-export default function LeadForm({ subject, sections, submitLabel, consent, successTitle, successBody }: Props) {
+/** A multi-question form for the lead pages. With a gateway route and address configured it sends the structured answers there;
+ * otherwise it uses the same public contact endpoint as /contact, with the answers written into the message, one "Question: answer" line each. */
+export default function LeadForm({ subject, sections, submitLabel, consent, successTitle, successBody, gateway }: Props) {
   const [values, setValues] = useState<Record<string, string | string[]>>({});
   const [agreed, setAgreed] = useState(false);
   const [trap, setTrap] = useState("");
@@ -47,6 +50,18 @@ export default function LeadForm({ subject, sections, submitLabel, consent, succ
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (gateway && publicFormsUrl) {
+      setLoading(true);
+      try {
+        await sendPublicForm(gateway, publicFormBody(gateway, values));
+        setSent(true);
+      } catch (err) {
+        setError(err instanceof PublicFormError ? err.message : friendlyAuthError(err));
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
     const lines = all
       .map((f) => {
         const v = f.kind === "multi" ? list(f.key).join(", ") : str(f.key).trim();

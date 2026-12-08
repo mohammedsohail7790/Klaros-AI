@@ -78,6 +78,7 @@ export default function FitCheckPage() {
       <LeadForm
         subject="FIT CHECK request"
         sections={SECTIONS}
+        gateway="fit-check"
         submitLabel="Send my answers"
         consent="I agree that Klaros may store these answers and contact me about my request."
         successTitle="Thanks, your answers are on their way."
