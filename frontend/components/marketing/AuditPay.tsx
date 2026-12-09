@@ -73,7 +73,11 @@ export default function AuditPay({ token }: { token: string }) {
         <p className="text-sm">
           Please pay by{" "}
           {link.expiresAt
-            ? new Date(link.expiresAt).toLocaleDateString()
+            ? new Date(link.expiresAt).toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })
             : "the date in your email"}{" "}
           to receive your audit. After that this order is closed.
         </p>
