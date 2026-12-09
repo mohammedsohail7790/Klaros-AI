@@ -235,7 +235,11 @@ export default function AuditQuestionnaire({ token }: { token: string }) {
         <p className="text-foreground">
           Prepared for {link.company}. This link is valid until{" "}
           {link.expiresAt
-            ? new Date(link.expiresAt).toLocaleDateString()
+            ? new Date(link.expiresAt).toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })
             : "the date in your email"}
           .
         </p>
