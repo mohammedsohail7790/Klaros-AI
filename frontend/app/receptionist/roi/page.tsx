@@ -5,7 +5,8 @@ import MarketingFooter from "@/components/MarketingFooter";
 import RoiCalculator from "@/components/marketing/RoiCalculator";
 
 export const metadata: Metadata = {
-  title: "AI Receptionist ROI Calculator | Klaros AI",
+  alternates: { canonical: "/receptionist/roi" },
+  title: "AI Receptionist ROI Calculator",
   description: "See how fast an AI receptionist pays for itself, from the calls you miss today.",
 };
 

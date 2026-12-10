@@ -11,7 +11,23 @@ import { isStoreHost } from "@/lib/storeSeo";
 export default async function robots(): Promise<MetadataRoute.Robots> {
   if (isStoreHost((await headers()).get("host"))) {
     return {
-      rules: { userAgent: "*", allow: "/", disallow: ["/store/cart", "/store/checkout", "/store/orders", "/api/", "/dropshipping", "/dashboard", "/business", "/leads", "/settings", "/login", "/audit"] },
+      rules: {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/store/cart",
+          "/store/checkout",
+          "/store/orders",
+          "/api/",
+          "/dropshipping",
+          "/dashboard",
+          "/business",
+          "/leads",
+          "/settings",
+          "/login",
+          "/audit",
+        ],
+      },
       sitemap: `${STORE_URL}/sitemap.xml`,
     };
   }
@@ -20,33 +36,46 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
 
 /** Search engines may index the public marketing pages; the signed-in application and account pages are kept out. */
 function marketingRobots(): MetadataRoute.Robots {
+  const disallow = [
+    "/store/cart",
+    "/store/checkout",
+    "/store/orders",
+    "/dropshipping",
+    "/dashboard",
+    "/business",
+    "/medical-tourism",
+    "/leads",
+    "/customers",
+    "/settings",
+    "/setup",
+    "/onboarding",
+    "/login",
+    "/register",
+    "/forgot-password",
+    "/reset-password",
+    "/accept-invite",
+    "/audit",
+  ];
+  const allow = ["/", "/privacy", "/terms", "/contact", "/store"];
   return {
     rules: [
-      {
-        userAgent: "*",
-        allow: ["/", "/privacy", "/terms", "/contact", "/store"],
-        disallow: [
-          "/store/cart",
-          "/store/checkout",
-          "/store/orders",
-          "/dropshipping",
-          "/dashboard",
-          "/business",
-          "/medical-tourism",
-          "/leads",
-          "/customers",
-          "/settings",
-          "/setup",
-          "/onboarding",
-          "/login",
-          "/register",
-          "/forgot-password",
-          "/reset-password",
-          "/accept-invite",
-          "/audit",
-        ],
-      },
+      { userAgent: "*", allow, disallow },
+      // The AI search and answer bots are named, so it is on record that they are welcome on the public pages.
+      { userAgent: AI_BOTS, allow, disallow },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
+
+/** Crawlers that fetch pages for AI search and answers (OpenAI, Anthropic, Perplexity, Google, Apple). */
+const AI_BOTS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  "PerplexityBot",
+  "Google-Extended",
+  "Applebot-Extended",
+];

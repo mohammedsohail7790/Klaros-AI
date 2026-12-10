@@ -5,7 +5,7 @@ import AuditLink from "@/components/marketing/AuditLink";
 import { auditConfigured, SUPPORT_EMAIL } from "@/lib/auditApi";
 
 export const metadata: Metadata = {
-  title: "Your audit is ready | Klaros AI",
+  title: "Your audit is ready",
   description:
     "Pay the audit fee and we send you the full audit. Opened from the private link in our email.",
   robots: { index: false, follow: false },

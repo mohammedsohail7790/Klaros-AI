@@ -3,8 +3,9 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { solutionPage } from "@/components/marketing/solutionPage";
 
 export const metadata: Metadata = {
-  title: "Call Screening & Spam Blocking | Klaros AI",
-  description: "You never pay for spam. Zero tolerance for robocalls and solicitors.",
+  alternates: { canonical: "/solutions/screening" },
+  title: "Call Screening & Spam Blocking",
+  description: "You never pay for spam. Robocalls and solicitors are screened out, so your team only hears from real callers and customers.",
 };
 
 const PAGE = solutionPage({

@@ -3,7 +3,8 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { industryPage } from "@/components/marketing/industryPage";
 
 export const metadata: Metadata = {
-  title: "AI Receptionist for Clinics & Medical Practices | Klaros AI",
+  alternates: { canonical: "/industries/clinics" },
+  title: "AI Receptionist for Clinics & Medical Practices",
   description: "Every patient call answered, new patients booked, urgent cases routed to your team.",
 };
 
@@ -13,7 +14,7 @@ const PAGE = industryPage({
   overviewTitle: "AI receptionist for private clinics and practices.",
   overviewIntro: "Front desks are busy with patients in the room while new patients keep calling, many outside clinic hours. Klaros AI answers every call, books the appointment and confirms the details.",
   overview: [
-    { title: "The routine, handled", body: "New or returning patient, preferred provider, treatment enquiry, available slots, and clinic location and hours." },
+    { title: "The routine, handled", body: "New or returning patient, preferred provider, treatment inquiry, available slots, and clinic location and hours." },
     { title: "Urgent symptoms go to your team", body: "Urgent symptoms are never handled by the AI. They go to your staff or the emergency number you set." },
     { title: "No medical advice", body: "The AI never gives medical advice or diagnoses. It books appointments, answers practical questions, and passes anything clinical to your team." },
   ],

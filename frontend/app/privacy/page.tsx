@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description: "What Klaros AI collects, why, who it is shared with, and the controls you have.",
 };
@@ -10,7 +11,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Who we are and our role",
     body: [
-      "Klaros AI is the brand of Clean Room LLC, doing business as Vertex Connect, a company registered in the State of North Carolina, USA (\"Klaros AI\", \"we\", \"us\"). For website visitors, enquiries and our customers' account details, we are the controller. For data we process on behalf of clients (such as callers' details, customer messages, leads, patient enquiries and CRM records), the client is the controller and we act as processor, on their instructions.",
+      "Klaros AI is the brand of Clean Room LLC, doing business as Vertex Connect, a company registered in the State of North Carolina, USA (\"Klaros AI\", \"we\", \"us\"). For website visitors, inquiries and our customers' account details, we are the controller. For data we process on behalf of clients (such as callers' details, customer messages, leads, patient inquiries and CRM records), the client is the controller and we act as processor, on their instructions.",
     ],
   },
   {
@@ -31,7 +32,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "How we use data",
     body: [
-      "To deliver, support and improve the services; respond to enquiries and run audits and engagements; bill and prevent fraud; protect our systems; and meet legal obligations. We send service updates and, where permitted, marketing you can opt out of. We do not sell personal data.",
+      "To deliver, support and improve the services; respond to inquiries and run audits and engagements; bill and prevent fraud; protect our systems; and meet legal obligations. We send service updates and, where permitted, marketing you can opt out of. We do not sell personal data.",
     ],
   },
   {
@@ -71,7 +72,7 @@ const SECTIONS: LegalSection[] = [
     heading: "Retention and call recording",
     body: [
       "We keep data only as long as needed for its purpose, the term of your agreement, or as the law requires. Workspace data is kept while the workspace is active; when a workspace is closed we delete or anonymize its data within a reasonable period, except where the law requires us to keep a record. Recordings, transcripts and messages follow the retention period configured for your account.",
-      "Clients decide whether calls are recorded and are responsible for giving callers any notice and obtaining any consent required in their state or country; we can configure opening announcements to help. A person's personal data in a patient enquiry can be erased on request; a minimal, non-identifying history is kept so that consent and audit records stay intact.",
+      "Clients decide whether calls are recorded and are responsible for giving callers any notice and obtaining any consent required in their state or country; we can configure opening announcements to help. A person's personal data in a patient inquiry can be erased on request; a minimal, non-identifying history is kept so that consent and audit records stay intact.",
     ],
   },
   {

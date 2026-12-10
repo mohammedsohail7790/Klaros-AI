@@ -3,8 +3,9 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { solutionPage } from "@/components/marketing/solutionPage";
 
 export const metadata: Metadata = {
-  title: "AI Message Taking & Voicemail Transcription | Klaros AI",
-  description: "Detailed call summaries delivered to your phone and email instantly.",
+  alternates: { canonical: "/solutions/messages" },
+  title: "AI Message Taking & Voicemail Transcripts",
+  description: "Detailed call summaries and voicemail transcripts, delivered to your phone and email the moment each call ends.",
 };
 
 const PAGE = solutionPage({

@@ -3,7 +3,8 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { solutionPage } from "@/components/marketing/solutionPage";
 
 export const metadata: Metadata = {
-  title: "24/7 AI Answering Service | Klaros AI",
+  alternates: { canonical: "/solutions/answering" },
+  title: "24/7 AI Answering Service",
   description: "Never miss a customer call again. Every call answered instantly, 24/7/365.",
 };
 

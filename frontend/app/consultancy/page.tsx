@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import ServicePage, { type ServicePageProps } from "@/components/marketing/ServicePage";
 
 export const metadata: Metadata = {
-  title: "AI Consultancy | Klaros AI",
-  description: "Custom software and AI automation for small and mid-sized US businesses. A fixed-price Opportunity Audit, fixed-price builds in 2 to 6 weeks, and you keep everything.",
+  alternates: { canonical: "/consultancy" },
+  title: "AI Consultancy",
+  description: "Custom software and AI automation for small and mid-sized US businesses. A fixed-price audit, then fixed-price builds in 2 to 6 weeks. You keep everything.",
 };
 
 export default function ConsultancyPage() {
@@ -39,7 +40,7 @@ const PAGE: ServicePageProps = {
       items: [
         { tag: "01", title: "The Monday-morning spreadsheet ritual.", body: "Someone spends two hours every Monday copying numbers from three systems into one spreadsheet, so you can look at last week." },
         { tag: "02", title: "Orders retyped into three systems.", body: "A deal closes in the CRM. Then it is typed into accounting. Then into the delivery sheet. Every re-key is a typo waiting to happen." },
-        { tag: "03", title: "Leads that go cold.", body: "A high-ticket enquiry lands at 7 pm. By the time someone replies, they have called your competitor. One lost lead can cost more than the fix ever would." },
+        { tag: "03", title: "Leads that go cold.", body: "A high-ticket inquiry lands at 7 pm. By the time someone replies, they have called your competitor. One lost lead can cost more than the fix ever would." },
         { tag: "04", title: "The system only one person understands.", body: "The workflow lives in one person's head and a spreadsheet nobody else dares to touch. When they are off sick, so is the business." },
       ],
     },

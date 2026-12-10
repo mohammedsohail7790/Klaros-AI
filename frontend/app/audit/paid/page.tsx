@@ -3,7 +3,7 @@ import LeadPage from "@/components/marketing/LeadPage";
 import { SUPPORT_EMAIL } from "@/lib/auditApi";
 
 export const metadata: Metadata = {
-  title: "Thank you, payment received | Klaros AI",
+  title: "Thank you, payment received",
   robots: { index: false, follow: false },
 };
 

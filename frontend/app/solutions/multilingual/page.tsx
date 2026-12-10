@@ -3,7 +3,8 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { solutionPage } from "@/components/marketing/solutionPage";
 
 export const metadata: Metadata = {
-  title: "Bilingual AI Answering, English and Spanish | Klaros AI",
+  alternates: { canonical: "/solutions/multilingual" },
+  title: "Bilingual AI Answering, English and Spanish",
   description: "Never lose a customer to a language barrier. English and Spanish included on every plan.",
 };
 
