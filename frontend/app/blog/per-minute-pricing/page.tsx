@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ArticlePage, { type ArticleProps } from "@/components/marketing/ArticlePage";
 
 export const metadata: Metadata = {
-  title: "Why Per-Minute Pricing Is Fairer Than Per-Call | Klaros AI",
+  alternates: { canonical: "/blog/per-minute-pricing" },
+  title: "Why Per-Minute Pricing Is Fairer Than Per-Call",
   description: "A detailed breakdown with a worked example of per-minute versus per-call pricing.",
 };
 

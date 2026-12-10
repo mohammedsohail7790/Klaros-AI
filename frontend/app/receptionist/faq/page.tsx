@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ServicePage, { type ServicePageProps } from "@/components/marketing/ServicePage";
 
 export const metadata: Metadata = {
-  title: "AI Receptionist FAQ | Klaros AI",
+  alternates: { canonical: "/receptionist/faq" },
+  title: "AI Receptionist FAQ",
   description: "Answers about the Klaros AI receptionist: live agents, AI disclosure, free trial, setup, spam calls, call recording and cancelling.",
 };
 

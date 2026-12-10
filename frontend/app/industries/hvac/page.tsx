@@ -3,7 +3,8 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { industryPage } from "@/components/marketing/industryPage";
 
 export const metadata: Metadata = {
-  title: "AI Receptionist for HVAC & Facilities Maintenance | Klaros AI",
+  alternates: { canonical: "/industries/hvac" },
+  title: "AI Receptionist for HVAC & Facilities Maintenance",
   description: "Built for firms that run on service agreements: emergencies routed, requests logged by site and unit.",
 };
 
@@ -13,12 +14,12 @@ const PAGE = industryPage({
   overviewTitle: "AI receptionist for HVAC and facilities maintenance companies.",
   overviewIntro: "Contract customers expect an answer at any hour, and in the summer a failed cooling unit is an emergency. Klaros AI answers every call, captures the building, unit and fault, and alerts your on-call technician.",
   overview: [
-    { title: "Contracts and breakdowns separated", body: "It separates service-agreement enquiries from one-off breakdowns, so sales and service each get the right call with the details already captured." },
+    { title: "Contracts and breakdowns separated", body: "It separates service-agreement inquiries from one-off breakdowns, so sales and service each get the right call with the details already captured." },
     { title: "Tenant requests logged", body: "For property managers and landlords, it also logs tenant requests with the building and unit number." },
     { title: "On-call alerts", body: "Failed units and urgent faults alert your on-call technician within seconds." },
   ],
   exampleTitle: "Keep every maintenance contract running.",
-  exampleIntro: "Klaros AI logs each request with building, unit and fault, flags emergencies to your on-call technician, and passes new contract enquiries to your sales team.",
+  exampleIntro: "Klaros AI logs each request with building, unit and fault, flags emergencies to your on-call technician, and passes new contract inquiries to your sales team.",
   exampleLabel: "AC breakdown",
   lines: [
     { who: "caller", text: "Our AC stopped in the office on the 7th floor. We have a maintenance contract with you." },

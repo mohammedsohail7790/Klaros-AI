@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ArticlePage, { type ArticleProps } from "@/components/marketing/ArticlePage";
 
 export const metadata: Metadata = {
-  title: "How to Handle Emergency Calls with an AI Receptionist | Klaros AI",
+  alternates: { canonical: "/blog/emergency-calls" },
+  title: "How to Handle Emergency Calls with an AI Receptionist",
   description: "Emergency calls need speed, accuracy and empathy. Here is how to configure your AI to handle them.",
 };
 

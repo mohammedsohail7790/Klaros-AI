@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Klaros AI",
   description: "Klaros AI is a lean team of business owners and AI engineers building AI consultancy, business automation and an AI receptionist for growing US businesses.",
 };

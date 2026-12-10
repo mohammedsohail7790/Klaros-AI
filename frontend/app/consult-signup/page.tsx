@@ -3,7 +3,8 @@ import LeadForm, { type LeadSection } from "@/components/marketing/LeadForm";
 import LeadPage from "@/components/marketing/LeadPage";
 
 export const metadata: Metadata = {
-  title: "Book a Call | Klaros AI",
+  alternates: { canonical: "/consult-signup" },
+  title: "Book a Call",
   description: "A clear look at where you are losing time and revenue, and what we would build first. No slide deck, no jargon, no obligation.",
 };
 

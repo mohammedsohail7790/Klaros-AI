@@ -3,8 +3,9 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { solutionPage } from "@/components/marketing/solutionPage";
 
 export const metadata: Metadata = {
-  title: "AI Appointment Scheduling | Klaros AI",
-  description: "Book, reschedule and cancel appointments automatically, 24/7.",
+  alternates: { canonical: "/solutions/scheduling" },
+  title: "AI Appointment Scheduling",
+  description: "Book, reschedule and cancel appointments automatically, 24/7, straight into your calendar, with reminders that cut no-shows.",
 };
 
 const PAGE = solutionPage({

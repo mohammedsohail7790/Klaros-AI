@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import ServicePage, { type ServicePageProps } from "@/components/marketing/ServicePage";
 
 export const metadata: Metadata = {
-  title: "The Opportunity Audit | Klaros AI",
-  description: "We study how your business actually runs and hand you a prioritised roadmap with a payoff estimate and a fixed build price for every opportunity. $1,500, fixed, about one week.",
+  alternates: { canonical: "/opportunity-audit" },
+  title: "The Opportunity Audit",
+  description: "We study how your business runs and hand you a prioritized roadmap with a payoff estimate and fixed build price for each opportunity. $1,500, about one week.",
 };
 
 export default function OpportunityAuditPage() {

@@ -3,7 +3,8 @@ import LeadForm, { type LeadSection } from "@/components/marketing/LeadForm";
 import LeadPage from "@/components/marketing/LeadPage";
 
 export const metadata: Metadata = {
-  title: "3 Minute Fit Check | Klaros AI",
+  alternates: { canonical: "/fit-check" },
+  title: "3 Minute Fit Check",
   description: "Answer a few quick questions about your business. No account, no password. We reply by email within 3 business days.",
 };
 

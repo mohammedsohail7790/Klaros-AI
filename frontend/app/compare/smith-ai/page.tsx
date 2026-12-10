@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ServicePage, { type ServicePageProps } from "@/components/marketing/ServicePage";
 
 export const metadata: Metadata = {
-  title: "Klaros AI vs. Smith.ai | Klaros AI",
+  alternates: { canonical: "/compare/smith-ai" },
+  title: "Klaros AI vs. Smith.ai",
   description: "An honest, side-by-side comparison of a pure AI receptionist and a hybrid human-AI service.",
 };
 

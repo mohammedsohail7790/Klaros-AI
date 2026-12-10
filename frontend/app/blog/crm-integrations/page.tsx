@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ArticlePage, { type ArticleProps } from "@/components/marketing/ArticlePage";
 
 export const metadata: Metadata = {
-  title: "7 CRM Integrations for Your AI Receptionist | Klaros AI",
+  alternates: { canonical: "/blog/crm-integrations" },
+  title: "7 CRM Integrations for Your AI Receptionist",
   description: "Zapier plus Klaros AI plus these CRMs means automatic follow-up that never sleeps.",
 };
 

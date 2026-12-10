@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Use",
-  description: "The agreement that applies when you use Klaros AI.",
+  description: "The agreement that applies when you use Klaros AI: accounts, payment, acceptable use, your data, and how either side can end it.",
 };
 
 const SECTIONS: LegalSection[] = [
@@ -20,7 +21,7 @@ const SECTIONS: LegalSection[] = [
     ],
     bullets: [
       "Klaros platform: software that helps a business plan, set up and operate itself, including customer and lead management, consent records, tasks, finance tracking, a website builder, marketing tools and AI assistance. Features marked as planned or not connected are not part of the service until they are available.",
-      "AI Receptionist: voice and chat agents that answer, qualify and route inbound enquiries.",
+      "AI Receptionist: voice and chat agents that answer, qualify and route inbound inquiries.",
       "AI Business Automation: custom workflows and integrations across your CRM, calendar, messaging and internal tools.",
       "AI Consultancy: audits, roadmaps, fixed-scope implementation, ongoing partnership and team training.",
     ],

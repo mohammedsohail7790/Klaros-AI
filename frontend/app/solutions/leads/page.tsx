@@ -3,8 +3,9 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { solutionPage } from "@/components/marketing/solutionPage";
 
 export const metadata: Metadata = {
-  title: "AI Lead Capture & Qualification | Klaros AI",
-  description: "Custom questions. Smart scoring. Only talk to the calls that matter.",
+  alternates: { canonical: "/solutions/leads" },
+  title: "AI Lead Capture & Qualification",
+  description: "Custom questions and smart scoring on every call, so you only spend your time on the leads that matter. Details go straight to your CRM.",
 };
 
 const PAGE = solutionPage({

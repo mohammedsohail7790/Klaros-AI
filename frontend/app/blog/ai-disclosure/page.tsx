@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ArticlePage, { type ArticleProps } from "@/components/marketing/ArticlePage";
 
 export const metadata: Metadata = {
-  title: "AI Disclosure and Call Recording: What to Tell Callers | Klaros AI",
+  alternates: { canonical: "/blog/ai-disclosure" },
+  title: "AI Disclosure and Call Recording for Callers",
   description: "Practical guidance on greetings, consent and data for US businesses using an AI receptionist.",
 };
 

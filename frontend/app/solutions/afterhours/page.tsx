@@ -3,8 +3,9 @@ import ServicePage from "@/components/marketing/ServicePage";
 import { solutionPage } from "@/components/marketing/solutionPage";
 
 export const metadata: Metadata = {
-  title: "After Hours Call Handling | Klaros AI",
-  description: "Your business never closes. Neither does your AI.",
+  alternates: { canonical: "/solutions/afterhours" },
+  title: "After Hours Call Handling",
+  description: "Your business never closes. An AI receptionist answers after-hours calls, captures the details and flags emergencies, so no caller is lost overnight.",
 };
 
 const PAGE = solutionPage({

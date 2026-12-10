@@ -5,7 +5,7 @@ import AuditLink from "@/components/marketing/AuditLink";
 import { auditConfigured, SUPPORT_EMAIL } from "@/lib/auditApi";
 
 export const metadata: Metadata = {
-  title: "Opportunity Audit questionnaire | Klaros AI",
+  title: "Opportunity Audit questionnaire",
   description:
     "The details we need to study your business. Opened from the private link in our email.",
   robots: { index: false, follow: false },
