@@ -3,7 +3,6 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
-import SiteJsonLd from "@/components/marketing/SiteJsonLd";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Klaros AI — Build and operate your business with AI";
@@ -22,7 +21,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-sans">
-        <SiteJsonLd />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
