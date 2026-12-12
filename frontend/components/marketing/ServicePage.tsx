@@ -3,6 +3,7 @@ import { ArrowRight, Check, Plus } from "lucide-react";
 import MarketingHeader from "@/components/MarketingHeader";
 import MarketingFooter from "@/components/MarketingFooter";
 import SiteJsonLd from "@/components/marketing/SiteJsonLd";
+import { HeroIdeaForm } from "@/components/marketing/HeroIdeaForm";
 import { Reveal } from "@/components/marketing/motion";
 
 export interface ServiceCta {
@@ -97,6 +98,8 @@ export interface ServicePageProps {
   lead: string;
   chips?: string[];
   ctas: ServiceCta[];
+  /** Home page only: a self-serve second path ("What are you building?") under the Book a Call CTAs. */
+  showIdeaForm?: boolean;
   blocks: ServiceBlock[];
   closing: {
     title: string;
@@ -451,6 +454,7 @@ export default function ServicePage({
   lead,
   chips,
   ctas,
+  showIdeaForm,
   blocks,
   closing,
 }: ServicePageProps) {
@@ -501,6 +505,7 @@ export default function ServicePage({
               </Link>
             ))}
           </div>
+          {showIdeaForm && <HeroIdeaForm />}
         </div>
       </section>
       {blocks.map((b, i) => (

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/components/MarketingHeader", () => ({ default: () => <header /> }));
 vi.mock("@/components/MarketingFooter", () => ({ default: () => <footer /> }));
 vi.mock("@/components/GradientBackdrop", () => ({ default: () => null }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), usePathname: () => "/" }));
 import ReceptionistPage from "@/app/receptionist/page";
 import AutomationPage from "@/app/automation/page";
 import ConsultancyPage from "@/app/consultancy/page";
@@ -47,6 +48,16 @@ describe("Klaros landing page", () => {
     expect(hrefs.filter((h) => /^https?:/.test(h) || /halla|calliq/i.test(h))).toEqual([]);
     expect(container.textContent).not.toMatch(FORBIDDEN);
     expect(container.textContent).toMatch(/\$1,500/);
+  });
+
+  it("offers the self-serve idea form as a second path under the hero CTAs", () => {
+    render(<HomePage />);
+    expect(screen.getByLabelText("What are you building?")).toBeInTheDocument();
+  });
+
+  it.each(PAGES)("%s does not show the home page's self-serve idea form", (_n, Page) => {
+    render(<Page />);
+    expect(screen.queryByLabelText("What are you building?")).not.toBeInTheDocument();
   });
 });
 
