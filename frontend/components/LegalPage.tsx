@@ -1,6 +1,7 @@
 import GradientBackdrop from "@/components/GradientBackdrop";
 import MarketingHeader from "@/components/MarketingHeader";
 import MarketingFooter from "@/components/MarketingFooter";
+import SiteJsonLd from "@/components/marketing/SiteJsonLd";
 
 export interface LegalSection {
   heading: string;
@@ -14,6 +15,7 @@ export interface LegalSection {
 export default function LegalPage({ title, updated, intro, sections }: { title: string; updated?: string; intro: string; sections: LegalSection[] }) {
   return (
     <main className="min-h-screen overflow-x-hidden">
+      <SiteJsonLd />
       <GradientBackdrop />
       <MarketingHeader />
       <article className="mx-auto max-w-3xl px-6 pb-24 pt-16 sm:pt-20">
