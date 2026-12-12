@@ -20,6 +20,7 @@ const PAGE: ServicePageProps = {
   lead: "An AI receptionist that answers every call, automation that connects your workflows and CRM, and a roadmap that sets the order. Priced up front. Yours to keep.",
   chips: ["Fixed price", "Fixed timeline", "In writing"],
   ctas: [BOOK, { label: "See pricing", href: "#pricing" }],
+  showIdeaForm: true,
   blocks: [
     {
       kind: "cards",
