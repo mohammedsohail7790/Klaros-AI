@@ -21,6 +21,16 @@ const PAGE: ServicePageProps = {
   chips: ["Fixed price", "Fixed timeline", "In writing"],
   ctas: [BOOK, { label: "See pricing", href: "#pricing" }],
   showIdeaForm: true,
+  service: {
+    name: "Klaros AI — AI Receptionist, Automation and Consultancy",
+    description:
+      "End-to-end AI systems for US small and mid-sized businesses: a 24/7 AI receptionist, workflow and CRM automation, and a fixed-price consultancy roadmap.",
+    offers: [
+      { name: "Fit check", description: "A short questionnaire and a direct answer on where AI pays back first.", price: "0" },
+      { name: "Opportunity Audit", description: "A prioritised roadmap with payoff estimates and a fixed build price for every line.", price: "1500" },
+      { name: "AI Receptionist", description: "Answers every call in English and Spanish, books appointments and routes urgent cases.", price: "39" },
+    ],
+  },
   blocks: [
     {
       kind: "cards",

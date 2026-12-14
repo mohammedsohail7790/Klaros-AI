@@ -15,6 +15,13 @@ const PAGE: ServicePageProps = {
   "eyebrow": "Operations Automation",
   "title": "Your Team Shouldn't Run on Copy-Paste",
   "lead": "Every hour spent re-typing the same data into three different tools is an hour your team isn't spending on customers. We map your operations and hand the repeatable parts to AI.",
+  "service": {
+    "name": "Klaros AI Automation",
+    "description": "Workflow and CRM automation for US small and mid-sized businesses: a dedicated AI engineer connects your tools so every record is entered once.",
+    "offers": [
+      { "name": "Automation build", "description": "A workflow built on our proven core, customised to how you run, connected to your tools and handed over.", "price": "3000" }
+    ]
+  },
   "ctas": [
     {
       "label": "Book a Call",

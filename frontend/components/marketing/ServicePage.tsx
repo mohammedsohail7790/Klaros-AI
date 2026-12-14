@@ -101,6 +101,8 @@ export interface ServicePageProps {
   /** Home page only: a self-serve second path ("What are you building?") under the Book a Call CTAs. */
   showIdeaForm?: boolean;
   blocks: ServiceBlock[];
+  /** This page's own offering for structured data, e.g. the AI Receptionist or the Opportunity Audit. Omit on pages that aren't a specific service (home still gets Organization/WebSite/FAQ). */
+  service?: { name: string; description: string; offers?: { name: string; description: string; price?: string }[] };
   closing: {
     title: string;
     body: string;
@@ -456,6 +458,7 @@ export default function ServicePage({
   ctas,
   showIdeaForm,
   blocks,
+  service,
   closing,
 }: ServicePageProps) {
   // Halla's rhythm: dark hero, then light and dark bands in turn. The closing band takes whichever shade the last block did not.
@@ -464,6 +467,8 @@ export default function ServicePage({
     <main className="klaros-serif min-h-screen overflow-x-hidden">
       <SiteJsonLd
         faq={blocks.flatMap((b) => (b.kind === "faq" ? b.items : []))}
+        service={service ? { name: service.name, description: service.description } : undefined}
+        offers={service?.offers}
       />
       <MarketingHeader solid />
       <section className="klaros-dark bg-background px-6 pb-16 pt-16 text-foreground sm:pb-24 sm:pt-24">

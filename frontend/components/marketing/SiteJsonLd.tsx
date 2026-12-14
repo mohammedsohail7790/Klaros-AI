@@ -23,6 +23,9 @@ const WEBSITE = {
 export interface JsonLdExtras {
   faq?: { q: string; a: string }[];
   article?: { headline: string; description: string };
+  /** One page's own offering, e.g. the AI Receptionist or the Opportunity Audit. Pairs with `offers` for its priced line items. */
+  service?: { name: string; description: string };
+  offers?: { name: string; description: string; price?: string }[];
 }
 
 export function siteGraph(extras: JsonLdExtras = {}) {
@@ -45,6 +48,28 @@ export function siteGraph(extras: JsonLdExtras = {}) {
       inLanguage: "en-US",
       author: { "@id": `${SITE_URL}/#organization` },
       publisher: { "@id": `${SITE_URL}/#organization` },
+    });
+  }
+  if (extras.service) {
+    graph.push({
+      "@type": "Service",
+      name: extras.service.name,
+      description: extras.service.description,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "US",
+      ...(extras.offers?.length
+        ? {
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: extras.service.name,
+              itemListElement: extras.offers.map((o) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: o.name, description: o.description },
+                ...(o.price ? { price: o.price, priceCurrency: "USD" } : {}),
+              })),
+            },
+          }
+        : {}),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };

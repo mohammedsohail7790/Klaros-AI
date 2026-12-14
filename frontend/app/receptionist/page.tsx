@@ -21,6 +21,14 @@ const PAGE: ServicePageProps = {
     "Live in 15 minutes",
     "Cancel anytime"
   ],
+  "service": {
+    "name": "Klaros AI Receptionist",
+    "description": "A 24/7 AI voice agent that answers every call in English and Spanish, books appointments, captures leads and routes urgent cases to your team.",
+    "offers": [
+      { "name": "Essential", "description": "250 minutes included, $0.20/min overage.", "price": "39" },
+      { "name": "Professional", "description": "750 minutes included, $0.15/min overage, 3 phone numbers.", "price": "149" }
+    ]
+  },
   "ctas": [
     {
       "label": "Get My AI Receptionist",

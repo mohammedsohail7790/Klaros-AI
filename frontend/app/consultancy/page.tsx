@@ -19,6 +19,13 @@ const PAGE: ServicePageProps = {
   title: "Custom software & AI automation for small and mid-sized businesses.",
   lead: "We eliminate human bottlenecks in operations by engineering custom AI infrastructure, internal workflows and automated pipeline engines. Built in 2–6 weeks. Priced up front. Yours to keep.",
   chips: ["Fixed price", "Fixed timeline", "In writing"],
+  service: {
+    name: "Klaros AI Consultancy",
+    description: "Custom software and AI automation for small and mid-sized US businesses: a fixed-price audit, then fixed-price builds in 2 to 6 weeks.",
+    offers: [
+      { name: "Opportunity Audit", description: "A prioritised roadmap with payoff estimates and a fixed build price for every line.", price: "1500" },
+    ],
+  },
   ctas: [FIT, PRICING],
   blocks: [
     {
