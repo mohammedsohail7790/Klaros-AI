@@ -45,7 +45,6 @@ from app.api.v1 import (
     mcp,
     medical_tourism,
     dropshipping,
-<<<<<<< Updated upstream
     dropshipping_orders,
     dropshipping_store_settings,
     operating_crew,
@@ -57,9 +56,6 @@ from app.api.v1 import (
     setup_plan,
     mt_referrals,
     business_setup,
-=======
-    pilots,
->>>>>>> Stashed changes
     mcp_admin,
     halla_webhooks,
     marketplace_webhooks,
@@ -193,17 +189,11 @@ api_router.include_router(voice_stream.router)
 api_router.include_router(mcp.router)
 api_router.include_router(mcp_admin.router)
 api_router.include_router(medical_tourism.router)
-<<<<<<< Updated upstream
 api_router.include_router(mt_referrals.router)
 api_router.include_router(dropshipping.router)
 api_router.include_router(dropshipping_orders.router)
 api_router.include_router(dropshipping_store_settings.router)
 api_router.include_router(public_store.router)
 api_router.include_router(business_setup.router)
-=======
-api_router.include_router(dropshipping.router)
-api_router.include_router(dropshipping.public_router)
-api_router.include_router(pilots.router)
->>>>>>> Stashed changes
 api_router.include_router(websites.router)
 api_router.include_router(builder.router)

@@ -36,7 +36,6 @@ export default function LeadsPage() {
   const [total, setTotal] = useState(0);
   const [status, setStatus] = useState("ALL");
   const [source, setSource] = useState("");
-<<<<<<< Updated upstream
   const [showCreate, setShowCreate] = useState(false);
   // Deep links from the operating console ("/leads?status=NEW"). Read once on the client.
   useEffect(() => {
@@ -45,12 +44,6 @@ export default function LeadsPage() {
     if (wanted && LEAD_STATUS_ORDER.includes(wanted)) setStatus(wanted);
     // "Add patient" / "New lead" links elsewhere land here with the form already open.
     if (params.get("new") === "1") setShowCreate(true);
-=======
-  // Deep links from the operating console ("/leads?status=NEW"). Read once on the client.
-  useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("status");
-    if (wanted && LEAD_STATUS_ORDER.includes(wanted)) setStatus(wanted);
->>>>>>> Stashed changes
   }, []);
   const [q, setQ] = useState("");
   const [offset, setOffset] = useState(0);
@@ -88,11 +81,7 @@ export default function LeadsPage() {
 
   return (
     <AppShell user={user}>
-<<<<<<< Updated upstream
       <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
-=======
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
->>>>>>> Stashed changes
         <PageHeader
           title="Leads"
           icon={Users}
@@ -115,11 +104,7 @@ export default function LeadsPage() {
                   setStatus(s);
                   setOffset(0);
                 }}
-<<<<<<< Updated upstream
                 className={`klaros-filter-tab ${status === s ? "klaros-filter-tab-active" : "klaros-filter-tab-inactive"}`}
-=======
-                className={`klaros-filter-tab ${status === s ? "border-foreground bg-surface text-foreground" : "border-border-strong text-muted hover:text-foreground"}`}
->>>>>>> Stashed changes
               >
                 {s === "ALL" ? "All" : leadStatusLabel(s)}
               </button>
@@ -154,11 +139,7 @@ export default function LeadsPage() {
         {authLoading || loading ? (
           <Skeleton />
         ) : error ? (
-<<<<<<< Updated upstream
           <div role="alert" className="rounded-xl border border-danger/25 bg-danger/[0.06] p-4 text-sm text-danger">
-=======
-          <div role="alert" className="rounded-md border border-danger/25 bg-danger/[0.06] p-4 text-sm text-danger">
->>>>>>> Stashed changes
             {error}{" "}
             <button onClick={load} className="ml-2 underline">Retry</button>
           </div>
@@ -198,13 +179,8 @@ export default function LeadsPage() {
                   {leads.map((l) => (
                     <tr key={l.id}>
                       <td>
-<<<<<<< Updated upstream
                         <span className="flex items-center gap-3"><Avatar name={l.name} /><Link href={`/leads/${l.id}`} className="font-medium text-foreground hover:underline">{l.name}</Link></span>
                         <p className="pl-11 text-xs text-muted">{[l.service, sourceLabel(l.source)].filter(Boolean).join(" · ")}</p>
-=======
-                        <Link href={`/leads/${l.id}`} className="font-medium text-foreground hover:underline">{l.name}</Link>
-                        <p className="text-xs text-muted">{[l.service, sourceLabel(l.source)].filter(Boolean).join(" · ")}</p>
->>>>>>> Stashed changes
                       </td>
                       <td><Badge status={l.status}>{leadStatusLabel(l.status)}</Badge></td>
                       <td className={priority(l.priority).tone}>{priority(l.priority).label}</td>

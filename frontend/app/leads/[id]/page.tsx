@@ -3,11 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { LeadOperationsPanel } from "@/components/business/LeadOperationsPanel";
-<<<<<<< Updated upstream
 import { LeadNotes } from "@/components/business/LeadNotes";
 import { LeadConsentPanel } from "@/components/business/LeadConsentPanel";
-=======
->>>>>>> Stashed changes
 import { GenericNextAction, LeadAiInteraction } from "@/components/business/LeadAiInteraction";
 import { leadStatusLabel, sourceLabel, titleCase, when } from "@/lib/opsLabels";
 import { useParams, useRouter } from "next/navigation";
@@ -183,19 +180,11 @@ export default function LeadDetailPage() {
 
   return (
     <AppShell user={user} crumbs={lead ? [{ label: "Leads", href: "/leads" }, { label: lead.name }] : [{ label: "Leads", href: "/leads" }]}>
-<<<<<<< Updated upstream
       <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         {authLoading || loading ? (
           <Skeleton />
         ) : error ? (
           <div role="alert" className="rounded-xl border border-danger/25 bg-danger/[0.06] p-4 text-sm text-danger">
-=======
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        {authLoading || loading ? (
-          <Skeleton />
-        ) : error ? (
-          <div role="alert" className="rounded-md border border-danger/25 bg-danger/[0.06] p-4 text-sm text-danger">
->>>>>>> Stashed changes
             {error}{" "}
             <button onClick={load} className="ml-2 underline">
               Retry
@@ -207,7 +196,6 @@ export default function LeadDetailPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section className="lg:col-span-2 space-y-6">
               {/* HEADER + CONTACT + BUSINESS CONTEXT */}
-<<<<<<< Updated upstream
               <div className="rounded-3xl bg-surface-muted p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-5">
@@ -223,29 +211,13 @@ export default function LeadDetailPage() {
                         {lead.assigned_user_id && <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-hover">Assigned to a team member</span>}
                       </div>
                     </div>
-=======
-              <div className="rounded-lg border border-border bg-surface p-5 sm:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h1 className="font-display text-2xl text-foreground sm:text-3xl">{lead.name}</h1>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-                      <span>{sourceLabel(lead.source)}</span>
-                      <span>Priority: <span className="text-foreground">{titleCase(lead.urgency.toLowerCase())}</span></span>
-                      <span>Received {when(lead.created_at)}</span>
-                      {lead.assigned_user_id && <span>Assigned to a team member</span>}
-                    </p>
->>>>>>> Stashed changes
                   </div>
                   <label className="text-sm">
                     <span className="sr-only">Status</span>
                     <select
                       value={lead.status}
                       onChange={(e) => handleStatusChange(e.target.value)}
-<<<<<<< Updated upstream
                       className="rounded-full bg-surface px-4 py-1.5 text-sm"
-=======
-                      className="rounded-md border border-border-strong bg-surface-muted px-2 py-1 text-sm"
->>>>>>> Stashed changes
                     >
                       {STATUS_OPTIONS.map((s) => (
                         <option key={s} value={s}>
@@ -256,7 +228,6 @@ export default function LeadDetailPage() {
                   </label>
                 </div>
 
-<<<<<<< Updated upstream
                 <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   <div className="rounded-2xl bg-surface px-5 py-4"><dt className="text-[13px] font-medium text-muted">Phone</dt><dd className="mt-1 text-[15px] font-medium">{lead.phone ? <a href={`tel:${lead.phone}`} className="text-foreground hover:underline">{lead.phone}</a> : <span className="text-muted-foreground">No phone</span>}</dd></div>
                   <div className="rounded-2xl bg-surface px-5 py-4"><dt className="text-[13px] font-medium text-muted">Email</dt><dd className="mt-1 break-all text-[15px] font-medium">{lead.email ? <a href={`mailto:${lead.email}`} className="text-foreground hover:underline">{lead.email}</a> : <span className="text-muted-foreground">No email</span>}</dd></div>
@@ -264,50 +235,23 @@ export default function LeadDetailPage() {
                   <div className="rounded-2xl bg-surface px-5 py-4"><dt className="text-[13px] font-medium text-muted">Requested</dt><dd className="mt-1 text-[15px] font-medium text-foreground">{lead.service_requested ?? "—"}</dd></div>
                   <div className="rounded-2xl bg-surface px-5 py-4"><dt className="text-[13px] font-medium text-muted">Budget</dt><dd className="mt-1 text-[15px] font-medium text-foreground">{lead.estimated_value != null ? `$${lead.estimated_value.toLocaleString()}` : <span className="text-muted-foreground">Not given</span>}</dd></div>
                 </dl>
-=======
-                <div className="mt-5 grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <h2 className="klaros-label mb-2">Contact</h2>
-                    <dl className="space-y-1.5 text-sm">
-                      <div><dt className="sr-only">Phone</dt><dd>{lead.phone ? <a href={`tel:${lead.phone}`} className="text-foreground hover:underline">{lead.phone}</a> : <span className="text-muted">No phone</span>}</dd></div>
-                      <div><dt className="sr-only">Email</dt><dd className="break-all">{lead.email ? <a href={`mailto:${lead.email}`} className="text-foreground hover:underline">{lead.email}</a> : <span className="text-muted">No email</span>}</dd></div>
-                      <div><dt className="sr-only">Location</dt><dd className="text-foreground">{lead.location ?? <span className="text-muted">No location</span>}</dd></div>
-                    </dl>
-                  </div>
-                  <div>
-                    <h2 className="klaros-label mb-2">Business context</h2>
-                    <dl className="space-y-1.5 text-sm">
-                      <div className="flex gap-2"><dt className="text-muted">Requested</dt><dd className="text-foreground">{lead.service_requested ?? "—"}</dd></div>
-                      <div className="flex gap-2"><dt className="text-muted">Budget</dt><dd className="text-foreground">{lead.estimated_value != null ? `$${lead.estimated_value.toLocaleString()}` : "Not given"}</dd></div>
-                    </dl>
-                  </div>
-                </div>
->>>>>>> Stashed changes
               </div>
 
               {/* AI INTERACTION */}
               <LeadAiInteraction token={token} leadId={id} refreshKey={lead.status} onLoaded={setInteraction} />
 
-<<<<<<< Updated upstream
               {/* CONSENT (Medical Tourism pilot organisations only) */}
               <LeadConsentPanel token={token} leadId={id} onChanged={load} />
 
               {/* NOTES from people and the AI crew */}
               <LeadNotes token={token} leadId={id} refreshKey={lead.status} />
 
-=======
->>>>>>> Stashed changes
               {/* NEXT ACTION + TIMELINE for leads without industry details */}
               {ops === null && interaction && (
                 <>
                   <GenericNextAction action={interaction.next_action} />
-<<<<<<< Updated upstream
                   <section aria-labelledby="lead-tl-h" className="rounded-3xl bg-surface-muted p-5 sm:p-6">
                     <h2 id="lead-tl-h" className="font-display text-[1.5rem] font-semibold tracking-[-0.02em] text-foreground">Timeline</h2>
-=======
-                  <section aria-labelledby="lead-tl-h" className="rounded-lg border border-border bg-surface p-5 sm:p-6">
-                    <h2 id="lead-tl-h" className="font-display text-xl text-foreground">Timeline</h2>
->>>>>>> Stashed changes
                     <ol className="mt-3 space-y-2 border-l border-border pl-4" aria-label="Lead timeline">
                       {[{ at: lead.created_at, text: `Lead received from ${sourceLabel(lead.source).toLowerCase()}` }, ...interaction.events.map((e) => ({ at: e.at, text: e.text }))]
                         .sort((a, b) => a.at.localeCompare(b.at))

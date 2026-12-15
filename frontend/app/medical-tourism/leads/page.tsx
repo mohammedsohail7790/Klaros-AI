@@ -94,20 +94,11 @@ export default function MedicalTourismPatientLeadsPage() {
             <table className="klaros-table">
               <thead>
                 <tr>
-<<<<<<< Updated upstream
                   <th className="px-5 py-4">Patient</th>
                   <th className="px-5 py-4">Destination</th>
                   <th className="px-5 py-4">Travel window</th>
                   <th className="px-5 py-4">Insurance</th>
                   <th className="px-5 py-4">Created</th>
-=======
-                  <th className="px-4 py-2">Patient</th>
-                  <th className="px-4 py-2">Stage</th>
-                  <th className="px-4 py-2">Destination</th>
-                  <th className="px-4 py-2">Travel window</th>
-                  <th className="px-4 py-2">Insurance</th>
-                  <th className="px-4 py-2">Created</th>
->>>>>>> Stashed changes
                 </tr>
               </thead>
               <tbody>
@@ -118,24 +109,8 @@ export default function MedicalTourismPatientLeadsPage() {
                         {leadNames[pl.lead_id] ?? "Patient enquiry"}
                       </Link>
                     </td>
-<<<<<<< Updated upstream
                     <td className="px-5 py-4 text-muted">{pl.preferred_destination_country || "—"}</td>
                     <td className="px-5 py-4 text-muted">
-=======
-                    <td className="px-4 py-2" data-testid={`stage-${pl.id}`}>
-                      <span className="rounded-full border border-border px-2 py-0.5 text-xs text-foreground">
-                        {pl.pilot?.stage_label ?? "New"}
-                      </span>
-                      {pl.safety_flagged && (
-                        <span className="ml-2 rounded-full bg-danger/10 px-2 py-0.5 text-xs font-medium text-danger">Needs a person</span>
-                      )}
-                      {pl.pilot?.needs_provider_assignment && (
-                        <span className="ml-2 text-xs text-muted">Provider to be assigned</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-2 text-muted">{pl.preferred_destination_country || "—"}</td>
-                    <td className="px-4 py-2 text-muted">
->>>>>>> Stashed changes
                       {pl.travel_start_date ? new Date(pl.travel_start_date).toLocaleDateString() : "—"}
                       {pl.travel_end_date ? ` – ${new Date(pl.travel_end_date).toLocaleDateString()}` : ""}
                     </td>

@@ -41,10 +41,7 @@ from app.integrations.workforce.events import HallaEventType, InvalidWorkforceEv
 from app.services.business_workforce_service import BusinessWorkforceService, LeadNotFoundError
 from app.services.halla_integration_service import (
     HallaIntegrationService,
-<<<<<<< Updated upstream
     HallaProvisioningUnavailableError,
-=======
->>>>>>> Stashed changes
     HallaNotEnabledError,
     InvalidHallaCredentialError,
     LeadNotCallableError,
@@ -120,25 +117,13 @@ async def get_workflow(
 async def get_workforce_setup(
     current_user: CurrentUser = Depends(require_permission(Permission.READ_BUSINESS_JOURNEY)),
     builder: BusinessBuilderService = Depends(get_business_builder_service),
-<<<<<<< Updated upstream
-=======
     journeys: BusinessJourneyService = Depends(get_business_journey_service),
->>>>>>> Stashed changes
     workforce: BusinessWorkforceService = Depends(get_business_workforce_service),
     halla: HallaIntegrationService = Depends(get_halla_integration_service),
 ) -> dict[str, Any]:
     """Halla's status exactly as its adapter reports it, plus the business context Klaros
     would hand to it, the setup steps and what each AI team member could do."""
-<<<<<<< Updated upstream
     result = await workforce.setup(current_user.tenant_id, await builder.get_business_summary(current_user.tenant_id))
-=======
-    journey = await journeys.get_current(current_user.tenant_id)
-    if journey is None:
-        history = await journeys.list_journeys(current_user.tenant_id)
-        journey = history[0] if history else None
-    overview = await builder.get_overview(current_user.tenant_id, journey=_journey_to_dict(journey) if journey is not None else None)
-    result = await workforce.setup(current_user.tenant_id, overview.get("business") or {})
->>>>>>> Stashed changes
     if halla_enabled():
         result["halla"] = await halla.connection_info(current_user.tenant_id)
     return result
@@ -161,11 +146,8 @@ def _halla_error(exc: Exception) -> HTTPException:
         return HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc))
     if isinstance(exc, InvalidHallaCredentialError):
         return HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
-<<<<<<< Updated upstream
     if isinstance(exc, HallaProvisioningUnavailableError):
         return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
-=======
->>>>>>> Stashed changes
     if isinstance(exc, (HallaLeadNotFoundError,)):
         return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lead not found")
     if isinstance(exc, (LeadNotCallableError, LeadNotSyncableError)):
@@ -173,11 +155,7 @@ def _halla_error(exc: Exception) -> HTTPException:
     raise exc
 
 
-<<<<<<< Updated upstream
 _HALLA_ERRORS = (HallaProvisioningUnavailableError, HallaNotEnabledError, WorkforceNotConnectedError, WorkforceUnavailableError, InvalidHallaCredentialError, HallaLeadNotFoundError, LeadNotCallableError, LeadNotSyncableError)
-=======
-_HALLA_ERRORS = (HallaNotEnabledError, WorkforceNotConnectedError, WorkforceUnavailableError, InvalidHallaCredentialError, HallaLeadNotFoundError, LeadNotCallableError, LeadNotSyncableError)
->>>>>>> Stashed changes
 
 
 @router.put("/workforce/halla/connection")
@@ -199,7 +177,6 @@ async def connect_halla(
     return {**_status_view(report), "halla": await halla.connection_info(current_user.tenant_id)}
 
 
-<<<<<<< Updated upstream
 @router.post("/workforce/halla/provision")
 async def provision_halla(
     current_user: CurrentUser = Depends(require_permission(Permission.MANAGE_INTEGRATIONS)),
@@ -374,8 +351,6 @@ async def set_halla_business_number(
     return {"business_number": d.get("businessNumber"), "human_handoff": bool(d.get("humanHandoff"))}
 
 
-=======
->>>>>>> Stashed changes
 @router.delete("/workforce/halla/connection")
 async def disconnect_halla(
     current_user: CurrentUser = Depends(require_permission(Permission.MANAGE_INTEGRATIONS)),
@@ -461,7 +436,6 @@ async def ask_halla_to_call(
         raise _halla_error(exc) from exc
 
 
-<<<<<<< Updated upstream
 @router.get("/leads/{lead_id}/halla/consent")
 async def get_lead_consent(
     lead_id: uuid.UUID,
@@ -503,8 +477,6 @@ async def erase_lead_personal_data(
         return result
 
 
-=======
->>>>>>> Stashed changes
 @router.get("/leads")
 async def get_lead_board(
     status_filter: str | None = Query(None, alias="status"),

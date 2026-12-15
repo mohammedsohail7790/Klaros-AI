@@ -25,7 +25,7 @@ from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from app.db.session import discovery_session_maker, set_tenant_context
+from app.db.session import set_tenant_context
 from app.events.transport import EventTransport
 from app.models.event import DeadLetterEvent, Event, EventProcessingRecord, EventStatus, ProcessingStatus
 
@@ -191,7 +191,6 @@ class EventBus:
             for message in messages:
                 stats.read += 1
                 event_id = uuid.UUID(message.fields["event_id"])
-<<<<<<< Updated upstream
                 try:
                     message_tenant = uuid.UUID(message.fields["tenant_id"]) if message.fields.get("tenant_id") else None
                 except ValueError:
@@ -202,24 +201,6 @@ class EventBus:
                     if self.transport.keeps_unacked_messages:
                         continue  # leave it pending: once the other worker's lease expires (it died) the next claim_stale takes it over
                 elif result == ProcessingStatus.SUCCESS:
-=======
-                # Real-RLS-enforcement fix (found via live staging
-                # validation, round 9 of the staging-readiness task — same
-                # bug class as agent_recovery_service.py's fix): `_handle_one`
-                # used to fetch the `Event` row by PK with no tenant context
-                # set, then try to derive context FROM that (always
-                # RLS-blocked, under real enforcement) read. `tenant_id` was
-                # already being published onto every transport message's own
-                # fields (see `publish()` above) — just never read back out
-                # here. No DB round-trip needed to recover it.
-                message_tenant_id = message.fields.get("tenant_id")
-                if not message_tenant_id:
-                    logger.error("event_message_missing_tenant_id", event_id=str(event_id))
-                    await self.transport.ack(stream, sub.handler_name, message.message_id)
-                    continue
-                result = await self._handle_one(uuid.UUID(message_tenant_id), event_id, sub)
-                if result == ProcessingStatus.SUCCESS:
->>>>>>> Stashed changes
                     stats.succeeded += 1
                 elif result == ProcessingStatus.DEAD_LETTER:
                     stats.dead_lettered += 1
@@ -231,7 +212,6 @@ class EventBus:
 
         return stats
 
-<<<<<<< Updated upstream
     async def _handle_one(self, event_id: uuid.UUID, sub: _Subscription, *, tenant_id: uuid.UUID | None = None) -> str | None:
         async with self.session_factory() as session:
             # Under real row-level security the event row is invisible until a tenant is set, so a worker that read it by primary key alone found
@@ -239,24 +219,11 @@ class EventBus:
             # the event invisible (never visible to the wrong tenant), and the check below refuses a mismatch.
             if tenant_id is not None:
                 await set_tenant_context(session, tenant_id)
-=======
-    async def _handle_one(self, tenant_id: uuid.UUID, event_id: uuid.UUID, sub: _Subscription) -> str | None:
-        # Real-RLS-enforcement fix (see `process_pending`'s own comment
-        # above): `tenant_id` is now a real, already-known parameter —
-        # `events` is one of the 132 real RLS-enforcing tables (confirmed
-        # directly: `SELECT COUNT(*) FROM events` as the restricted
-        # `klaros_app` role with no context set returns 0 regardless of how
-        # many rows exist), so stamping context BEFORE the lookup, not
-        # after, is required for this to ever find anything.
-        async with self.session_factory() as session:
-            await set_tenant_context(session, tenant_id)
->>>>>>> Stashed changes
             event = await session.get(Event, event_id)
             if event is None:
                 logger.warning("event_not_found_for_processing", event_id=str(event_id))
                 return ProcessingStatus.FAILED
 
-<<<<<<< Updated upstream
             # Every event belongs to exactly one tenant (see module
             # docstring) — stamp this transaction's tenant context now that
             # the event row (fetched by PK, no tenant filter needed) has
@@ -269,8 +236,6 @@ class EventBus:
             if tenant_id is None:  # (when the message supplied the tenant it was stamped above, before the read: one stamp per event)
                 await set_tenant_context(session, event.tenant_id)
 
-=======
->>>>>>> Stashed changes
             record = (
                 await session.execute(
                     select(EventProcessingRecord).where(
@@ -404,23 +369,16 @@ class EventBus:
             )
             return ProcessingStatus.DEAD_LETTER
 
-    async def replay(self, tenant_id: uuid.UUID, event_id: uuid.UUID, handler_name: str) -> str:
+    async def replay(self, event_id: uuid.UUID, handler_name: str) -> str:
         """Reset the processing record for (event_id, handler_name) and run the
         handler again immediately. Used to recover a dead-lettered event once
         its underlying cause (e.g. a downstream outage) is fixed.
-
-        Real-RLS-enforcement fix (see `_handle_one`'s own comment above):
-        `tenant_id` is now a real parameter — this method's only caller
-        (`ReplayDeadLetterTool.execute` in
-        `app/tools/builtin/event_tools.py`) already validates the
-        dead-lettered event belongs to `context.tenant_id` before calling
-        this, so it was always available; it just wasn't threaded through.
         """
         async with self.session_factory() as session:
-            await set_tenant_context(session, tenant_id)
             event = await session.get(Event, event_id)
             if event is None:
                 raise ValueError(f"Unknown event_id: {event_id}")
+            await set_tenant_context(session, event.tenant_id)
 
             record = (
                 await session.execute(
@@ -444,7 +402,7 @@ class EventBus:
             raise ValueError(f"No handler '{handler_name}' subscribed to {event.event_type}")
 
         logger.info("event_replay_started", event_id=str(event_id), handler=handler_name)
-        return await self._handle_one(tenant_id, event_id, sub)
+        return await self._handle_one(event_id, sub)
 
     async def reconcile_stuck_events(self, *, grace_seconds: float = 30.0, limit: int = 100) -> int:
         """Outbox-relay pass (Phase 12 production hardening): `publish()`
@@ -466,67 +424,30 @@ class EventBus:
         genuinely duplicated transport delivery, so this never causes a
         handler to run twice.
         """
-        # Real-RLS-enforcement fix (found via live staging validation,
-        # round 9 of the staging-readiness task — same bug class as
-        # agent_recovery_service.py's crash-recovery sweep fix): this is a
-        # genuine, intentional multi-tenant scan — no single tenant_id to
-        # stamp — which is exactly why it originally deliberately skipped
-        # `set_tenant_context` (per the Phase 17B-2 note this comment used
-        # to carry). That was correct in Phase 17A, when `events` genuinely
-        # had no RLS policy — but the Phase 17B-4 rollout later enabled
-        # real enforcing RLS on `events` (confirmed: `relrowsecurity` is
-        # true, and `SELECT COUNT(*) FROM events` as the restricted
-        # `klaros_app` role with no context set returns 0), and this method
-        # was never updated — meaning the outbox-relay reconciliation pass
-        # this whole method exists for has been silently finding zero stuck
-        # events, always, since RLS enforcement landed. `events` already
-        # carries a `discovery_select` policy and
-        # `scripts/db/provision_discovery_role.py` already grants
-        # `klaros_discovery` column-level SELECT on exactly the columns
-        # this method needs (id/tenant_id/event_type/status/created_at;
-        # `correlation_id` added by this same fix) — provisioned for this
-        # method specifically, per that file's own comment, but never
-        # actually wired up here until now. Reads through
-        # `discovery_session_maker` when configured (same fail-closed
-        # fallback as every other use of this pattern in this codebase:
-        # finds nothing if the discovery role isn't provisioned in a given
-        # environment, never silently widens the restricted role's own
-        # policy). Selects explicit columns, not the full `Event` entity —
-        # the column-level grant only covers those five; `payload` and
-        # everything else stays deliberately ungranted.
+        # Phase 17B-2 note: this pass is a genuine, intentional multi-tenant
+        # scan (any tenant's stuck PUBLISHED event, across the whole
+        # table) — it is not a per-event tenant operation like _handle_one/
+        # publish/replay above, so it deliberately does NOT call
+        # set_tenant_context here. `events`/`event_processing_records` have
+        # no RLS policy today (Phase 17A §4), so this is a documented,
+        # harmless no-op for now; a real "system/global" DB identity for
+        # operations exactly like this one is Phase 17B-3's explicit job,
+        # not invented here.
         cutoff = datetime.now(timezone.utc).timestamp() - grace_seconds
         cutoff_dt = datetime.fromtimestamp(cutoff, tz=timezone.utc)
         subscribed_types = self.subscribed_event_types()
         if not subscribed_types:
             return 0
 
-        # Fallback, matching McpCredentialService.authenticate's own
-        # documented precedent exactly: no discovery role configured in
-        # this environment (dev/test/SQLite, or a Postgres deployment not
-        # yet provisioned with `klaros_discovery`) means fall back to the
-        # exact pre-fix query shape via the ordinary session factory —
-        # never return nothing just because the newly-added discovery path
-        # isn't available. On SQLite (every unit test) there is no RLS at
-        # all, so this works exactly as it always did. On a real Postgres
-        # deployment without `klaros_discovery` provisioned, this
-        # reproduces the same (pre-existing, already-documented, not newly
-        # introduced) gap this whole fix closes when the role IS
-        # provisioned — never a regression from this fix, just not newly
-        # fixed in that one specific unconfigured-environment case.
-        if discovery_session_maker is not None:
-            async with discovery_session_maker() as session:
-                stuck = (
-                    await session.execute(
-                        select(
-                            Event.id, Event.tenant_id, Event.event_type, Event.correlation_id
-                        ).where(
-                            Event.status == EventStatus.PUBLISHED,
-                            Event.event_type.in_(subscribed_types),
-                            Event.created_at < cutoff_dt,
-                        )
-                        .limit(limit)
+        async with self.session_factory() as session:
+            stuck = (
+                await session.execute(
+                    select(Event)
+                    .where(
+                        Event.status == EventStatus.PUBLISHED,
+                        Event.event_type.in_(subscribed_types),
+                        Event.created_at < cutoff_dt,
                     )
-<<<<<<< Updated upstream
                     .limit(limit)
                 )
             ).scalars().all()
@@ -552,44 +473,13 @@ class EventBus:
                     continue
                 seen_ids.add(str(e.id))
                 events.append(
-=======
-                ).all()
-                events = [
-                    {
-                        "event_id": str(row.id),
-                        "tenant_id": str(row.tenant_id),
-                        "event_type": row.event_type,
-                        "correlation_id": str(row.correlation_id),
-                    }
-                    for row in stuck
-                ]
-        else:
-            async with self.session_factory() as session:
-                stuck_rows = (
-                    await session.execute(
-                        select(Event)
-                        .where(
-                            Event.status == EventStatus.PUBLISHED,
-                            Event.event_type.in_(subscribed_types),
-                            Event.created_at < cutoff_dt,
-                        )
-                        .limit(limit)
-                    )
-                ).scalars().all()
-                events = [
->>>>>>> Stashed changes
                     {
                         "event_id": str(e.id),
                         "tenant_id": str(e.tenant_id),
                         "event_type": e.event_type,
                         "correlation_id": str(e.correlation_id),
                     }
-<<<<<<< Updated upstream
                 )
-=======
-                    for e in stuck_rows
-                ]
->>>>>>> Stashed changes
 
         for fields in events:
             await self.transport.send(self._stream_name(fields["event_type"]), fields)

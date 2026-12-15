@@ -5,10 +5,7 @@ import { ArrowDown, CircleDot, Cog, Hand, Sparkles, Zap } from "lucide-react";
 import type { BusinessOperations, OpsPipelineStage, OpsWorkflow } from "@/lib/api";
 import { LEAD_STATUS_ORDER, actionLabel, leadStatusLabel, sourceLabel, triggerLabel, when } from "@/lib/opsLabels";
 import { StatusPill } from "./StatusPill";
-<<<<<<< Updated upstream
 import { Section } from "@/components/ui/layout";
-=======
->>>>>>> Stashed changes
 import { WorkflowDetailToggle } from "./WorkflowDetail";
 
 export function ConsoleSection({ id, title, hint, children, action }: { id: string; title: string; hint?: string; children: React.ReactNode; action?: React.ReactNode }) {
@@ -93,7 +90,6 @@ function nextStep(w: OpsWorkflow): string {
 export function WorkflowList({ workflows, token = null }: { workflows: OpsWorkflow[]; token?: string | null }) {
   if (workflows.length === 0) return <p className="text-sm text-muted">No workflows yet.</p>;
   return (
-<<<<<<< Updated upstream
     <ul className="space-y-4" aria-label="Workflows">
       {workflows.map((w) => {
         const failing = w.last_run?.status === "FAILED";
@@ -103,27 +99,12 @@ export function WorkflowList({ workflows, token = null }: { workflows: OpsWorkfl
               <p className="text-[17px] font-semibold tracking-tight text-foreground">{w.name}</p>
               <div className="flex items-center gap-2">
                 {failing && <span className="inline-flex items-center rounded-full border border-danger/25 bg-danger/[0.06] px-2 py-0.5 text-xs font-medium text-danger">Last run failed</span>}
-=======
-    <ul className="space-y-3" aria-label="Workflows">
-      {workflows.map((w) => {
-        const failing = w.last_run?.status === "FAILED";
-        return (
-          <li key={w.id} className="klaros-card p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-foreground">{w.name}</p>
-              <div className="flex items-center gap-2">
-                {failing && <span className="inline-flex items-center rounded-full border border-danger/25 bg-danger/[0.06] px-2 py-0.5 text-[11px] font-medium text-danger">Last run failed</span>}
->>>>>>> Stashed changes
                 <StatusPill state={w.status === "ENABLED" ? "READY" : "CONFIGURATION_REQUIRED"} />
               </div>
             </div>
             {w.description && <p className="mt-0.5 text-xs text-muted">{w.description}</p>}
             <ol className="mt-3 flex flex-wrap items-center gap-2 text-xs" aria-label={`Steps of ${w.name}`}>
-<<<<<<< Updated upstream
               <li className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-accent-hover"><CircleDot className="h-3 w-3" aria-hidden="true" />{triggerLabel(w.trigger_event)}</li>
-=======
-              <li className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-1 text-accent-hover"><CircleDot className="h-3 w-3" aria-hidden="true" />{triggerLabel(w.trigger_event)}</li>
->>>>>>> Stashed changes
               {w.actions.map((a, i) => (
                 <li key={a + i} className="inline-flex items-center gap-2"><span aria-hidden="true" className="text-muted-foreground">→</span><span className="rounded-full border border-border px-2.5 py-1 text-foreground">{actionLabel(a)}</span></li>
               ))}

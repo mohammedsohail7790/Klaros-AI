@@ -46,11 +46,7 @@ class LeadQualificationService:
         self._bus = bus
         self._enrichment = enrichment
 
-<<<<<<< Updated upstream
     async def qualify(self, tenant_id: uuid.UUID, lead_id: uuid.UUID, *, preserve_decided: bool = False, by_person: bool = False) -> QualificationOutcome:
-=======
-    async def qualify(self, tenant_id: uuid.UUID, lead_id: uuid.UUID, *, preserve_decided: bool = False) -> QualificationOutcome:
->>>>>>> Stashed changes
         """`preserve_decided=True` is for the AUTOMATIC qualification a new lead triggers: if someone or something else (a
         person, or the AI workforce reporting through Halla) has already decided this lead, the automatic score is still
         recorded but never overwrites that decision — the handler runs asynchronously, so it can land after it. An explicit
@@ -64,7 +60,6 @@ class LeadQualificationService:
             enrichment = await self._enrichment.enrich(tenant_id, lead)
             result = score_lead(lead, enrichment)
 
-<<<<<<< Updated upstream
             # A lead handed to a person (safety category, or Halla's needs_human_review) is never re-qualified by a machine: the score is
             # still recorded, the decision stays with a person. Only an explicit action by a signed-in person may move it on.
             held_for_person = lead.qualification_status == QualificationStatus.REQUIRES_HUMAN and not by_person
@@ -72,38 +67,12 @@ class LeadQualificationService:
                 lead.qualification_status != QualificationStatus.PENDING
                 or lead.status not in (LeadStatus.NEW, LeadStatus.CONTACTED)
             )
-=======
-            # An enabled industry module may override the generic decision (see qualification_policies.py). The generic
-            # scoring above is untouched for every other tenant and vertical.
-            override = await decide_with_policies(session, tenant_id, lead, result)
-            extra_events: list[tuple[str, dict]] = []
-            if override is not None:
-                result = ScoreResult(
-                    score=override.score, version=(override.version or "vertical-policy")[:20], reason=override.reason,
-                    qualification_status=override.qualification_status,
-                )
-                extra_events = list(override.events)
-
-            decided = preserve_decided and (
-                lead.qualification_status != QualificationStatus.PENDING
-                or lead.status not in (LeadStatus.NEW, LeadStatus.CONTACTED)
-            )
-            if override is not None and override.force:
-                decided = False  # a safety hand-over is never skipped because the lead was decided earlier
->>>>>>> Stashed changes
             lead.lead_score = result.score
             lead.score_version = result.version
             lead.score_reason = result.reason
             if not decided:
                 lead.qualification_status = result.qualification_status
-<<<<<<< Updated upstream
                 if result.qualification_status == QualificationStatus.QUALIFIED:
-=======
-                if override is not None:
-                    if override.lead_status:
-                        lead.status = override.lead_status
-                elif result.qualification_status == QualificationStatus.QUALIFIED:
->>>>>>> Stashed changes
                     lead.status = LeadStatus.QUALIFIED
                 elif result.qualification_status == QualificationStatus.UNQUALIFIED:
                     lead.status = LeadStatus.UNQUALIFIED
@@ -111,15 +80,12 @@ class LeadQualificationService:
 
             await session.commit()
 
-<<<<<<< Updated upstream
-=======
         for etype, payload in extra_events:
             await self._bus.publish(
                 tenant_id=tenant_id, event_type=EventType(etype), source="crm.qualification", entity_type="lead",
                 entity_id=lead_id, payload=payload, idempotency_key=f"qualification-policy:{lead_id}:{etype}:{payload.get('category', '')}",
             )
 
->>>>>>> Stashed changes
         if decided:
             # A neutral update: announcing "qualified"/"unqualified" here would be a claim about a decision this step did not make.
             return QualificationOutcome(lead_id=str(lead_id), qualification_status=final_status, score=result.score, reason=result.reason)

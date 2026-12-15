@@ -172,19 +172,8 @@ async def test_lead_board_and_workforce_context_use_the_module_without_naming_it
     ctx = setup["context"]
     assert "Rhinoplasty" in ctx["services"] and "Cardiac bypass" in ctx["services"]
     assert set(ctx["markets"]) == {"IN", "TR"}
-<<<<<<< Updated upstream
     assert "Complex medical questions" in ctx["escalation_triggers"] and "A complaint" in ctx["escalation_triggers"]
     assert "Budget" in ctx["qualification_fields"]
-=======
-    triggers = " | ".join(ctx["escalation_triggers"])
-    assert "A complaint" in ctx["escalation_triggers"]  # the generic trigger the workforce context always adds
-    assert "emergency" in triggers and "complex or clinical medical question" in triggers  # pilot safety triggers
-    assert "not in the verified knowledge base" in triggers and "High-value" not in triggers  # no business criterion is invented
-    fields = " | ".join(ctx["qualification_fields"])
-    assert "Budget range" in fields and "Consent to be contacted" in fields
-    assert "medical history" not in fields.lower()  # clinical information is never requested from the patient
-    assert any("never ask for diagnoses" in r for r in ctx["booking_rules"])
->>>>>>> Stashed changes
 
 
 async def test_analytics_breakdowns_count_real_enquiries(client) -> None:

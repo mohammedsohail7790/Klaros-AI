@@ -15,7 +15,6 @@ import { cn } from "@/lib/cn";
 export function StageTracker({ stages, activeKey }: { stages: BuilderStage[]; activeKey?: string }) {
   const doneCount = stages.filter((s) => s.state === "done").length;
   return (
-<<<<<<< Updated upstream
     <nav aria-label="Business journey" className="relative mb-10 -mx-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8">
       <div className="mb-2 flex items-center justify-between text-xs text-muted">
         <span className="font-medium text-foreground">Your journey</span>
@@ -24,9 +23,6 @@ export function StageTracker({ stages, activeKey }: { stages: BuilderStage[]; ac
       <div className="mb-4 h-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
         <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${(doneCount / Math.max(1, stages.length)) * 100}%` }} />
       </div>
-=======
-    <nav aria-label="Business journey" className="relative mb-6 -mx-4 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6">
->>>>>>> Stashed changes
       <ol className="flex min-w-max items-center gap-1 text-xs">
         {stages.map((s, i) => {
           const isActive = activeKey ? s.key === activeKey : s.state === "current";

@@ -18,7 +18,6 @@ import { ConsoleSection } from "@/components/business/console";
 import { StatusPill } from "@/components/business/StatusPill";
 
 function Row({ label, count, route, text, hint }: { label: string; count?: number; route?: string | null; text?: string; hint?: string }) {
-<<<<<<< Updated upstream
   const body = (
     <div className="flex h-full flex-col justify-between rounded-3xl bg-surface-muted p-6 transition-all duration-500 ease-apple hover:bg-surface hover:shadow-raised">
       <div>
@@ -30,19 +29,6 @@ function Row({ label, count, route, text, hint }: { label: string; count?: numbe
         {count === 0 && <span className="text-[13px] text-muted-foreground">nothing yet</span>}
       </div>
     </div>
-=======
-  const inner = (
-    <>
-      <span className="min-w-0">
-        <span className="block text-sm text-foreground">{label}</span>
-        {hint && <span className="block text-xs text-muted">{hint}</span>}
-      </span>
-      <span className="flex shrink-0 items-center gap-3">
-        <span className={text ? "text-sm font-medium text-foreground" : "font-display text-2xl text-foreground"}>{text ?? count}</span>
-        {count === 0 && <span className="text-xs text-muted-foreground">nothing yet</span>}
-      </span>
-    </>
->>>>>>> Stashed changes
   );
   return route ? (
     <Link href={route} className="block">{body}</Link>

@@ -103,12 +103,8 @@ describe("Integration Center — purpose, connection, requirement, action on eve
   it("uses the product's category names", async () => {
     getOps.mockResolvedValue(opsFixture({ integration_groups: ["CRM & operations", "Communication", "Calendar", "Payments", "Accounting", "Marketing", "Ecommerce", "Analytics", "AI Workforce"] }));
     render(<Page />);
-<<<<<<< Updated upstream
     await screen.findByRole("heading", { level: 1, name: "Integrations" }, { timeout: 5000 });
     await screen.findByRole("heading", { level: 2, name: "AI Workforce" }, { timeout: 5000 });   // the last group: the list is complete only once it is there
-=======
-    await screen.findByRole("heading", { level: 1, name: "Integrations" });
->>>>>>> Stashed changes
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual(["CRM", "Communication", "Calendar", "Payments", "Finance", "Marketing", "Ecommerce", "Analytics", "AI Workforce"]);
   });
