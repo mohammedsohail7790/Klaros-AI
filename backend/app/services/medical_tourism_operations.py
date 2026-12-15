@@ -36,6 +36,11 @@ from app.models.medical_tourism import (
     ProviderStatus,
     ReferralCommission,
 )
+<<<<<<< Updated upstream
+=======
+from app.services import medical_tourism_pilot as _pilot
+from app.services.medical_tourism_stages import STAGE_LABELS, STAGE_ORDER, follow_up_status, load_pilot_states, stage_counts
+>>>>>>> Stashed changes
 from app.services.operations_providers import (
     register_lead_context_provider,
     register_operations_provider,
@@ -234,11 +239,14 @@ async def lead_operations(tenant_id: uuid.UUID, lead_id: uuid.UUID) -> dict[str,
         "patient": {
             "treatment": procedure.name if procedure else None,
             "destination_country": patient.preferred_destination_country,
-            "medical_history_summary": patient.medical_history_summary,
+            # The text itself is not part of this operating view: only whether it exists and was consented to. A person who
+            # manages the module reads it from the single patient record (GET /medical-tourism/patient-leads/{id}).
+            "has_medical_history": bool(patient.medical_history_summary),
+            "medical_info_consent": patient.medical_info_consent,
             "travel_start": patient.travel_start_date.isoformat() if patient.travel_start_date else None,
             "travel_end": patient.travel_end_date.isoformat() if patient.travel_end_date else None,
             "has_insurance": patient.has_insurance,
-            "insurance_notes": patient.insurance_notes,
+            "has_insurance_notes": bool(patient.insurance_notes),  # free text can carry health detail: shown only on the single patient record
         },
         "matching": matched,
         "consultations": [
@@ -316,7 +324,28 @@ async def _operations(tenant_id: uuid.UUID) -> dict[str, Any]:
                 .limit(4)
             )
         ).all()
+<<<<<<< Updated upstream
     attention = []
+=======
+    # Pilot stages (derived, never stored) and the figures a coordinator operates from. Only ids, statuses, countries and
+    # labels are read here — never `medical_history_summary` or any patient text.
+    async with async_session_maker() as session:
+        await set_tenant_context(session, tenant_id)
+        pilot_states = list((await load_pilot_states(session, tenant_id)).values())
+    by_stage = stage_counts(pilot_states)
+    follow_up = follow_up_status(pilot_states)
+    escalations = sum(1 for st in pilot_states if st.escalated or st.safety_category)
+    total_patients = len(pilot_states)
+    conversion_rate = round(100.0 * by_stage["CONVERTED"] / total_patients, 1) if total_patients else 0.0
+
+    attention = []
+    if by_stage["HUMAN_REVIEW"]:
+        attention.append({"id": "mt-human-review", "text": f"{by_stage['HUMAN_REVIEW']} patient lead{'s need' if by_stage['HUMAN_REVIEW'] != 1 else ' needs'} a person's review", "route": "/medical-tourism/leads", "count": by_stage["HUMAN_REVIEW"]})
+    if follow_up["awaiting_provider_assignment"]:
+        attention.append({"id": "mt-provider-assignment", "text": f"{follow_up['awaiting_provider_assignment']} appointment{'s are' if follow_up['awaiting_provider_assignment'] != 1 else ' is'} waiting for a provider to be assigned", "route": "/medical-tourism/consultations", "count": follow_up["awaiting_provider_assignment"]})
+    if follow_up["first_contact_overdue"]:
+        attention.append({"id": "mt-first-contact-overdue", "text": f"{follow_up['first_contact_overdue']} patient enquir{'ies have' if follow_up['first_contact_overdue'] != 1 else 'y has'} waited over 24 hours for a first contact", "route": "/medical-tourism/leads", "count": follow_up["first_contact_overdue"]})
+>>>>>>> Stashed changes
     awaiting = max(0, patients - patients_with_consult)
     if awaiting:
         attention.append({"id": "mt-awaiting-consultation", "text": f"{awaiting} patient enquir{'ies have' if awaiting != 1 else 'y has'} no consultation yet", "route": "/medical-tourism/leads", "count": awaiting})
@@ -332,6 +361,15 @@ async def _operations(tenant_id: uuid.UUID) -> dict[str, Any]:
             {"key": "consultations", "label": "Consultations", "value": consultations, "route": "/medical-tourism/consultations"},
             {"key": "patients_with_consultation", "label": "Patients with a consultation", "value": patients_with_consult, "route": "/medical-tourism/consultations"},
             {"key": "referral_commissions", "label": "Referral commissions", "value": commissions, "route": "/medical-tourism/referrals"},
+            {"key": "mt_new", "label": "New enquiries", "value": by_stage["NEW"], "route": "/medical-tourism/leads"},
+            {"key": "mt_qualifying", "label": "Qualifying", "value": by_stage["QUALIFYING"], "route": "/medical-tourism/leads"},
+            {"key": "mt_qualified", "label": "Qualified", "value": by_stage["QUALIFIED"], "route": "/medical-tourism/leads"},
+            {"key": "mt_human_review", "label": "Human review", "value": by_stage["HUMAN_REVIEW"], "route": "/medical-tourism/leads"},
+            {"key": "mt_appointments_requested", "label": "Appointments requested", "value": by_stage["APPOINTMENT_REQUESTED"], "route": "/medical-tourism/leads"},
+            {"key": "mt_appointments_confirmed", "label": "Appointments confirmed", "value": by_stage["APPOINTMENT_CONFIRMED"], "route": "/medical-tourism/consultations"},
+            {"key": "mt_escalations", "label": "Escalations", "value": escalations, "route": "/medical-tourism/leads"},
+            {"key": "mt_conversions", "label": "Conversions", "value": by_stage["CONVERTED"], "route": "/medical-tourism/leads"},
+            {"key": "mt_conversion_rate", "label": "Conversion rate (%)", "value": conversion_rate, "route": "/medical-tourism/leads"},
         ],
         "data": [
             {"key": "providers", "label": "Providers", "count": providers, "route": "/medical-tourism/providers"},
@@ -346,6 +384,14 @@ async def _operations(tenant_id: uuid.UUID) -> dict[str, Any]:
             {"key": "top_procedures", "label": "Most requested treatments", "items": [{"label": n, "value": c} for n, c in top_procedures]},
             {"key": "top_destinations", "label": "Preferred destinations", "items": [{"label": n, "value": c} for n, c in top_destinations]},
             {"key": "consultations_by_status", "label": "Consultations by status", "items": [{"label": s.replace("_", " ").title(), "value": n} for s, n in consult_rows]},
+            {"key": "mt_pilot_stages", "label": "Patient leads by stage", "items": [{"label": STAGE_LABELS[st.value], "value": by_stage[st.value]} for st in STAGE_ORDER]},
+            {"key": "mt_lead_sources", "label": "Lead sources", "items": [{"label": _humanize_source(src), "value": n} for src, n in Counter(x.source for x in pilot_states).most_common(8)]},
+            {"key": "mt_follow_up", "label": "Follow-up status", "items": [
+                {"label": "Awaiting first contact", "value": follow_up["awaiting_first_contact"]},
+                {"label": "First contact overdue (24h)", "value": follow_up["first_contact_overdue"]},
+                {"label": "Awaiting human review", "value": follow_up["awaiting_human_review"]},
+                {"label": "Awaiting provider assignment", "value": follow_up["awaiting_provider_assignment"]},
+            ]},
         ],
         "lead_stages": [
             {
@@ -431,11 +477,25 @@ async def _workforce_context(tenant_id: uuid.UUID) -> dict[str, Any]:
     return {
         "services": list(services),
         "markets": list(markets),
+<<<<<<< Updated upstream
         "qualification_fields": ["Treatment of interest", "Budget", "Travel timeline", "Preferred destination", "Medical history (only what the patient chooses to share)"],
         "escalation_triggers": ["Complex medical questions", "High-value lead", *_pilot_safety.MEDICAL_ESCALATION_TRIGGERS],
     }
 
 
+=======
+        # Business configuration only (see medical_tourism_pilot.py): no clinical fields are requested, and no raw patient data is sent.
+        "qualification_fields": list(_pilot.QUALIFICATION_FIELDS),
+        "escalation_triggers": list(_pilot.ESCALATION_TRIGGERS),
+        "booking_rules": list(_pilot.BOOKING_RULES),
+    }
+
+
+# Importing the qualification policy registers it (a vertical override of generic qualification, see its docstring).
+from app.services import medical_tourism_appointments as _mt_appointments  # noqa: E402,F401  (registers the appointment hook)
+from app.services import medical_tourism_qualification as _mt_qualification  # noqa: E402,F401
+
+>>>>>>> Stashed changes
 register_operations_provider("medical_tourism", _operations)
 register_lead_context_provider("medical_tourism", _lead_context)
 register_workforce_context_provider("medical_tourism", _workforce_context)

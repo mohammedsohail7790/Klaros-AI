@@ -4891,16 +4891,42 @@ export function createMedicalTourismOffering(
   });
 }
 
+export interface MedicalTourismPilotStage {
+  stage: string;
+  stage_label: string;
+  escalated: boolean;
+  needs_provider_assignment: boolean;
+  safety_flagged: boolean;
+}
+
 export interface MedicalTourismPatientLead {
   id: string;
   lead_id: string;
   procedure_id: string | null;
   preferred_destination_country: string | null;
-  medical_history_summary: string | null;
   travel_start_date: string | null;
   travel_end_date: string | null;
   has_insurance: boolean | null;
-  insurance_notes: string | null;
+  /** Whether health information is on file — the text itself is only returned by the single-record view, to managers. */
+  has_medical_history?: boolean;
+  patient_country?: string | null;
+  preferred_language?: string | null;
+  preferred_contact_time?: string | null;
+  budget_range?: string | null;
+  inquiry_type?: string | null;
+  urgency_type?: string | null;
+  contact_consent?: boolean | null;
+  contact_preference?: string | null;
+  medical_info_consent?: boolean | null;
+  consent_recorded_at?: string | null;
+  consent_wording_version?: string | null;
+  safety_flagged?: boolean;
+  safety_category?: string | null;
+  preferred_provider_id?: string | null;
+  /** Single-record view for managers only. */
+  medical_history_summary?: string | null;
+  insurance_notes?: string | null;
+  pilot?: MedicalTourismPilotStage | null;
   created_at: string;
 }
 
@@ -4936,6 +4962,15 @@ export function createPatientLead(
     travel_end_date?: string;
     has_insurance?: boolean;
     insurance_notes?: string;
+    patient_country?: string;
+    preferred_language?: string;
+    preferred_contact_time?: string;
+    budget_range?: string;
+    inquiry_type?: string;
+    urgency_type?: string;
+    contact_consent?: boolean;
+    contact_preference?: string;
+    medical_info_consent?: boolean;
   }
 ) {
   return request<{ patient_lead: MedicalTourismPatientLead }>("/api/v1/medical-tourism/patient-leads", {
@@ -5366,8 +5401,11 @@ export interface HallaConnectionInfo {
   last_verified_at: string | null;
   last_error: string | null;
   webhook_url: string | null;
+<<<<<<< Updated upstream
   /** True when this deployment can have Halla create the receptionist, so the owner enters no credential. */
   provisioning_available?: boolean;
+=======
+>>>>>>> Stashed changes
 }
 
 export interface HallaStatusResult {
@@ -5385,6 +5423,7 @@ export function connectHalla(token: string, body: { halla_tenant_id: string; api
   return request<HallaStatusResult>(`${HALLA}/connection`, { method: "PUT", headers: authHeaders(token), body: JSON.stringify(body) });
 }
 
+<<<<<<< Updated upstream
 /** Klaros asks Halla to create this business's receptionist. No credential is sent or returned: the backend keeps what Halla gives it, encrypted. */
 export function provisionHalla(token: string) {
   return request<HallaStatusResult & { configured: boolean }>(`${HALLA}/provision`, { method: "POST", headers: authHeaders(token) });
@@ -5429,6 +5468,8 @@ export function setHallaBusinessNumber(token: string, business_number: string) {
   return request<{ business_number: string | null; human_handoff: boolean }>(`${HALLA}/phone/business-number`, { method: "PUT", headers: authHeaders(token), body: JSON.stringify({ business_number }) });
 }
 
+=======
+>>>>>>> Stashed changes
 export function disconnectHalla(token: string) {
   return request<HallaStatusResult>(`${HALLA}/connection`, { method: "DELETE", headers: authHeaders(token) });
 }
@@ -5555,6 +5596,7 @@ export async function getLeadOperations(token: string, leadId: string): Promise<
   }
 }
 
+<<<<<<< Updated upstream
 /** The business modules this organisation has enabled (e.g. "medical_tourism"). The UI shows a module's pages only when it is in this list. */
 export function getTenantModules(token: string) {
   return request<{ modules: string[] }>("/api/v1/tenant/modules", { headers: authHeaders(token) });
@@ -6553,4 +6595,237 @@ export function goLiveOutreachCampaign(token: string, campaignId: string) {
     headers: authHeaders(token),
     body: JSON.stringify({ confirm: true }),
   });
+=======
+
+// --- Medical Tourism pilot ---------------------------------------------------------------------------
+
+export interface PilotKnowledgeCategory {
+  key: string;
+  title: string;
+  path: string;
+  exists: boolean;
+  provenance: string | null;
+  placeholder: boolean;
+  verified: boolean;
+}
+
+export interface MedicalTourismPilotReadiness {
+  demo_mode?: string | null;
+  providers: number;
+  procedures: number;
+  patient_leads: number;
+  knowledge: { categories: PilotKnowledgeCategory[]; total: number; seeded: number; verified: number; placeholders: number };
+  workforce_status: string;
+  ready_for_live_patients: boolean;
+  blockers: string[];
+  halla_side_gap: string;
+}
+
+export interface MedicalTourismPilotAgent {
+  key: string;
+  name: string;
+  purpose: string;
+  responsibilities: string[];
+  never: string[];
+  hands_over_when: string[];
+  knowledge_categories: string[];
+  deployment_status: string;
+}
+
+export interface MedicalTourismPilotBlueprint {
+  version: string;
+  ai_workforce: { deployment_status: string; agents: MedicalTourismPilotAgent[]; halla_side_gap: string };
+  human_escalation: { triggers: string[] };
+  customer_journey: string[];
+  qualification_criteria: { qualified_threshold: number; required_for_qualified: string[] };
+  kpis: string[];
+}
+
+export function getPilotReadiness(token: string) {
+  return request<MedicalTourismPilotReadiness>("/api/v1/medical-tourism/pilot/readiness", { headers: authHeaders(token) });
+}
+
+export function getPilotBlueprint(token: string) {
+  return request<MedicalTourismPilotBlueprint>("/api/v1/medical-tourism/pilot/blueprint", { headers: authHeaders(token) });
+}
+
+export function seedPilotKnowledge(token: string) {
+  return request<{ created: string[]; existing: string[] }>("/api/v1/medical-tourism/pilot/knowledge/seed", {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+}
+
+export function assignPatientProvider(token: string, patientLeadId: string, providerId: string) {
+  return request<{ provider_id: string; consultations_attached: number }>(
+    `/api/v1/medical-tourism/patient-leads/${patientLeadId}/provider`,
+    { method: "PUT", headers: authHeaders(token), body: JSON.stringify({ provider_id: providerId }) }
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Dropshipping pilot (Klaros-side records only: no payment, supplier or carrier integration)
+// ---------------------------------------------------------------------------
+
+export interface DropshippingMetric {
+  key: string;
+  label: string;
+  value: number | string | null;
+  quality: "REAL" | "UNAVAILABLE" | "MOCKED";
+  note?: string;
+  route?: string;
+}
+
+export interface DropshippingOverview {
+  demo_mode?: string | null;
+  dashboard: {
+    metrics: DropshippingMetric[];
+    funnel: { stage: string; label: string; count: number }[];
+    breakdowns: { key: string; label: string; items: { label: string; value: number }[] }[];
+    follow_up: Record<string, number>;
+    attention: { id: string; label: string; count?: number; route?: string }[];
+    mocked: { orders: number; label: string; note: string };
+    data_quality: Record<string, string>;
+  };
+  readiness: {
+    products: number;
+    knowledge: { categories: PilotKnowledgeCategory[]; total: number; seeded: number; verified: number; placeholders: number };
+    blockers: string[];
+    ready_for_live_customers: boolean;
+    workforce_label: string;
+    halla_side_gap: string;
+  };
+  workforce: {
+    status: string;
+    label: string;
+    halla_side_gap: string;
+    agents: { key: string; name: string; purpose: string; never: string[]; deployment_status: string }[];
+  };
+}
+
+export interface DropshippingProduct {
+  id: string;
+  sku: string;
+  name: string;
+  category: string | null;
+  status: string;
+  currency: string | null;
+  selling_price: string | null;
+  margin_pct: string | null;
+  availability_status: string;
+  stock_quantity: number | null;
+  delivery_window: string | null;
+  return_eligible: boolean | null;
+  data_gaps: string[];
+}
+
+export interface DropshippingEnquiry {
+  id: string;
+  lead_id: string;
+  name: string | null;
+  product_name: string | null;
+  quantity: number | null;
+  shipping_country: string | null;
+  purchase_intent: string | null;
+  safety_flagged: boolean;
+  safety_category: string | null;
+  pilot: { stage: string; stage_label?: string } | null;
+}
+
+export interface DropshippingOrder {
+  id: string;
+  order_number: string;
+  status: string;
+  payment_status: string;
+  fulfillment_status: string;
+  total: string | null;
+  currency: string | null;
+  data_origin: string;
+  fulfillment_adapter: string;
+  ship_to_country: string | null;
+}
+
+export interface DropshippingReturn {
+  id: string;
+  order_id: string;
+  status: string;
+  reason_code: string;
+  eligibility: string;
+  refund_status: string;
+  has_reason_detail?: boolean;
+}
+
+export interface DropshippingReviewQueue {
+  enquiries: { lead_id: string; name: string | null; safety_category: string | null; stage: string | null }[];
+  returns: DropshippingReturn[];
+  failed_orders: { id: string; order_number: string }[];
+}
+
+function dsGet<T>(token: string, path: string) {
+  return request<T>(`/api/v1/dropshipping${path}`, { headers: authHeaders(token) });
+}
+
+export const getDropshippingOverview = (token: string) => dsGet<DropshippingOverview>(token, "/pilot/overview");
+export const listDropshippingProducts = (token: string) => dsGet<{ products: DropshippingProduct[]; total: number }>(token, "/products?limit=50");
+export const listDropshippingEnquiries = (token: string) => dsGet<{ enquiries: DropshippingEnquiry[]; total: number }>(token, "/enquiries?limit=50");
+export const listDropshippingOrders = (token: string) => dsGet<{ orders: DropshippingOrder[]; total: number }>(token, "/orders?limit=50");
+export const listDropshippingReturns = (token: string) => dsGet<{ returns: DropshippingReturn[]; total: number }>(token, "/returns?limit=50");
+export const getDropshippingReviewQueue = (token: string) => dsGet<DropshippingReviewQueue>(token, "/review-queue");
+export function seedDropshippingKnowledge(token: string) {
+  return request<{ created: string[]; existing: string[] }>("/api/v1/dropshipping/pilot/knowledge/seed", { method: "POST", headers: authHeaders(token) });
+}
+
+// ---------------------------------------------------------------------------
+// Pilot activation (generic over verticals): readiness, blockers, local synthetic demo
+// ---------------------------------------------------------------------------
+
+export type PilotStatus = "READY" | "BLOCKED" | "NOT_READY" | "DEMO_ONLY";
+
+export interface PilotDimension {
+  status: PilotStatus;
+  reasons: string[];
+}
+
+export interface PilotBlocker {
+  key: string;
+  blocker: string;
+  why: string;
+  owner: string;
+  what_is_needed: string;
+  status: "OPEN" | "BLOCKED_EXTERNAL" | "RESOLVED";
+}
+
+export interface PilotChainNode {
+  key: string;
+  label: string;
+  status: PilotStatus;
+  detail: string;
+}
+
+export interface PilotReport {
+  key: string;
+  title: string;
+  enabled: boolean;
+  mode: "UNSET" | "DEMO_SYNTHETIC";
+  demo_label: string | null;
+  demo_seeded_at: string | null;
+  status: PilotStatus;
+  dimensions: Record<string, PilotDimension>;
+  checks: { key: string; dimension: string; status: PilotStatus; reason: string }[];
+  blockers: PilotBlocker[];
+  chain: PilotChainNode[];
+  halla_limitation: string;
+}
+
+export interface PilotsOverview {
+  pilots: Pick<PilotReport, "key" | "title" | "enabled" | "mode" | "demo_label" | "status" | "dimensions" | "blockers">[];
+  production_ready_count: number;
+  halla_limitation: string;
+}
+
+export const getPilotsOverview = (token: string) => request<PilotsOverview>("/api/v1/pilots", { headers: authHeaders(token) });
+export const getPilotReport = (token: string, key: string) => request<PilotReport>(`/api/v1/pilots/${key}`, { headers: authHeaders(token) });
+export function seedPilotDemo(token: string, key: string) {
+  return request<{ already_seeded: boolean; summary: Record<string, unknown> }>(`/api/v1/pilots/${key}/demo/seed`, { method: "POST", headers: authHeaders(token) });
+>>>>>>> Stashed changes
 }

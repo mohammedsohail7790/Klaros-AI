@@ -1,5 +1,7 @@
 # Validation — Dropshipping (genericity check, not a product)
 
+> **Update:** this document records the earlier genericity check, when no Dropshipping module existed. A pilot foundation has since been built as a vertical extension; see `DROPSHIPPING_PILOT.md`. The genericity result below still stands (the core was not changed for it).
+
 Goal: show that Klaros understands a completely different business **without changing the core**.
 Dropshipping is a validation business only. No dropshipping module, supplier integration, storefront,
 inventory sync, order management or fulfilment engine was built, and Inventory Source was not

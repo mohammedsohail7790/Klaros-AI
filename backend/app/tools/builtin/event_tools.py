@@ -313,7 +313,7 @@ class ReplayDeadLetter(Tool):
             dead_letter.replayed_at = datetime.now(timezone.utc)
             await session.commit()
 
-        result = await self._bus.replay(event_id, handler_name)
+        result = await self._bus.replay(context.tenant_id, event_id, handler_name)
         return ReplayDeadLetterOutput(
             dead_letter_id=str(input.dead_letter_id),
             event_id=str(event_id),

@@ -1,0 +1,158 @@
+- generic [active] [ref=f7e1]:
+  - link "Contact Us" [ref=f7e2] [cursor=pointer]:
+    - /url: https://www.memorial.com.tr/en/hair-transplant-turkey/contact
+  - navigation [ref=f7e3]:
+    - generic [ref=f7e4]:
+      - link [ref=f7e6] [cursor=pointer]:
+        - /url: /en/hair-transplant-turkey/index
+        - img "logo" [ref=f7e7]
+      - list [ref=f7e9]:
+        - listitem [ref=f7e10]:
+          - link "Hospitals" [ref=f7e11] [cursor=pointer]:
+            - /url: /en/hair-transplant-turkey/hospitals
+        - listitem [ref=f7e12]:
+          - link "Doctors" [ref=f7e13] [cursor=pointer]:
+            - /url: /en/hair-transplant-turkey/doctors
+        - listitem [ref=f7e14]:
+          - link "FAQ" [ref=f7e15] [cursor=pointer]:
+            - /url: /en/hair-transplant-turkey/faq
+        - listitem [ref=f7e16]:
+          - link "Why Memorial?" [ref=f7e17] [cursor=pointer]:
+            - /url: /en/hair-transplant-turkey/about
+        - listitem [ref=f7e18]:
+          - link "Contact Us" [ref=f7e19] [cursor=pointer]:
+            - /url: /en/hair-transplant-turkey/contact
+  - main [ref=f7e20]:
+    - generic [ref=f7e21]:
+      - heading [level=2] [ref=f7e22]:
+        - strong [ref=f7e23]: Hair Transplant in one of Turkey’s Top Health Group
+      - paragraph [ref=f7e24]: Turkey is a world leading destination for patients who wish to undergo Hair Transplantation. The high service quality combined with state of the art technology ,and competitive pricing allows Memorial Hospitals Group to provide Hair Transplantation in Turkey to thousands of international patients.
+      - generic [ref=f7e25]:
+        - iframe [ref=f7e27]:
+          - generic [ref=f8e1]:
+            - generic "YouTube Video Player" [ref=f8e3]
+            - generic [ref=f8e5]:
+              - generic:
+                - generic:
+                  - generic [ref=f8e6] [cursor=pointer]
+                  - button "Play video" [ref=f8e10] [cursor=pointer]
+                  - button "Hide player controls" [ref=f8e14] [cursor=pointer]
+                  - generic [ref=f8e16]:
+                    - generic [ref=f8e23]:
+                      - generic [ref=f8e24]:
+                        - link "Hair Transplantation in Turkey - Dean James Muir - London" [ref=f8e25] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=AIkcJ2iQn0o
+                        - link "Memorial Hospitals Group" [ref=f8e26] [cursor=pointer]:
+                          - /url: /channel/UCq3RsbEoCwcMaLjfeorH11Q
+                      - generic [ref=f8e28]:
+                        - button [ref=f8e29] [cursor=pointer]:
+                          - img "thumbnail-image" [ref=f8e30]
+                        - generic [ref=f8e32]:
+                          - generic: Memorial Hospitals Group
+                          - generic: 2.09k subscribers
+                    - generic [ref=f8e33]:
+                      - button "Copy link" [ref=f8e36] [cursor=pointer]
+                      - link "Watch on YouTube" [ref=f8e47] [cursor=pointer]:
+                        - /url: https://www.youtube.com/watch?v=AIkcJ2iQn0o
+                        - generic [ref=f8e48]: Watch on
+        - generic [ref=f7e29]:
+          - generic [ref=f7e30]: Package includes
+          - list [ref=f7e32]:
+            - listitem [ref=f7e33]: Preop doctor evaluation and hair analysis
+            - listitem [ref=f7e34]: Pre Op blood tests
+            - listitem [ref=f7e35]: PCR Test
+            - listitem [ref=f7e36]: Max. graft transplantation with FUE method
+            - listitem [ref=f7e37]: Meal
+            - listitem [ref=f7e38]: Post Op hat, gel and care products
+            - listitem [ref=f7e39]: Ground transfers during your stay
+            - listitem [ref=f7e40]: Personal coordinator for all international patients need
+            - listitem [ref=f7e41]: 2 nights of accommodation in world class hotel
+            - listitem [ref=f7e42]: 2.150 Euro
+          - link [ref=f7e44] [cursor=pointer]:
+            - /url: https://www.memorial.com.tr/en/hair-transplant-turkey/contact
+            - strong [ref=f7e45]: GET A FREE ONLINE CONSULTATION
+  - generic [ref=f7e47]:
+    - generic [ref=f7e48]:
+      - generic [ref=f7e50]:
+        - img "img" [ref=f7e53]
+        - generic [ref=f7e54]:
+          - heading "Airport Transfer" [level=4] [ref=f7e55]
+          - paragraph [ref=f7e56]: We offer our patients transportation service between the airport, hotel and the hospital.
+      - generic [ref=f7e58]:
+        - img "img" [ref=f7e61]
+        - generic [ref=f7e62]:
+          - heading "Translator" [level=4] [ref=f7e63]
+          - paragraph [ref=f7e64]: Our professional interpreters will be with you once you come to Memorial Hospitals until you turn back to your country.
+    - generic [ref=f7e65]:
+      - generic [ref=f7e67]:
+        - img "img" [ref=f7e70]
+        - generic [ref=f7e71]:
+          - heading "Accomodation" [level=4] [ref=f7e72]
+          - paragraph [ref=f7e73]: Our packages include accommodation in 3 stars, 4 stars and 5 stars hotels.
+      - generic [ref=f7e75]:
+        - img "img" [ref=f7e78]
+        - generic [ref=f7e79]:
+          - heading "Certifications" [level=4] [ref=f7e80]
+          - paragraph [ref=f7e81]: At MEMORIAL, we are particularly proud of being a Joint Commission International (JCI) certified institution.
+  - main [ref=f7e82]:
+    - generic [ref=f7e83]:
+      - heading "Before - After" [level=2] [ref=f7e85]
+      - generic [ref=f7e87]:
+        - generic [ref=f7e88]:
+          - img "hair transplant" [ref=f7e89]
+          - img "hair transplant" [ref=f7e90]
+          - img "hair transplant" [ref=f7e91]
+          - img "hair transplant" [ref=f7e92]
+          - img "hair transplant" [ref=f7e93]
+          - img "hair transplant" [ref=f7e94]
+        - generic [ref=f7e95]:
+          - button "previous" [ref=f7e96] [cursor=pointer]
+          - button "next" [ref=f7e97] [cursor=pointer]
+  - heading "Hair Transplant Patient Comments" [level=2] [ref=f7e99]
+  - generic [ref=f7e100]:
+    - heading "Memorial Hair Transplant Center" [level=2] [ref=f7e102]
+    - generic [ref=f7e105]:
+      - heading "Why Should You Prefer Memorial Hospitals For Hair Transplantation?" [level=4] [ref=f7e106]
+      - paragraph [ref=f7e107]: Memorial Hospital Group founded in 2000 is the first hospital in Turkey receiving a JCI (Joint Commission International) accreditation certificate. This accreditation underlines the world class health services we provide. We provide services in 11 hospitals and 3 medical centers and have over 7.500 employees. Our hair transplant department is located in our state of the art Bahcelievler hospital in Istanbul.
+    - generic [ref=f7e109]:
+      - img "stop hair loss" [ref=f7e111]
+      - generic [ref=f7e112]:
+        - heading "Treatment Duration" [level=4] [ref=f7e113]
+        - list [ref=f7e114]:
+          - listitem [ref=f7e115]: The procedure takes 4 to 10 hours, depending on the number of grafts(follicular units) to be planted.
+        - heading "Alternative Treatments at Memorial" [level=4] [ref=f7e116]
+        - list [ref=f7e117]:
+          - listitem [ref=f7e118]: DHI hair transplantation
+          - listitem [ref=f7e119]: Hair Transplantation Without Shaving
+        - heading "Advantages of FUE Hair Transplant Treatment" [level=4] [ref=f7e120]
+        - list [ref=f7e121]:
+          - listitem [ref=f7e122]: Quick Recovery
+          - listitem [ref=f7e123]: Advanced Technology
+          - listitem [ref=f7e124]: Results in 12 to 18 Months
+          - listitem [ref=f7e125]: No Scar
+  - main [ref=f7e126]:
+    - generic [ref=f7e127]:
+      - generic [ref=f7e128]:
+        - heading "Make an Appointment for Hair Transplant" [level=2] [ref=f7e129]
+        - heading "Please do not hesitate to contact us for further details." [level=4] [ref=f7e130]
+        - heading [level=2] [ref=f7e131]:
+          - link "+90 549 178 91 74" [ref=f7e132] [cursor=pointer]:
+            - /url: tel:+905491789174
+        - heading "Our agents will call you back within max. 3 hours to answer all your questions…" [level=4] [ref=f7e133]
+        - paragraph [ref=f7e134]:
+          - link "hairtransplantation@memorial.com.tr" [ref=f7e135] [cursor=pointer]:
+            - /url: mailto:hairtransplantation@memorial.com.tr
+      - generic [ref=f7e136]:
+        - link "CONTACT US" [ref=f7e137] [cursor=pointer]:
+          - /url: https://www.memorial.com.tr/en/hair-transplant-turkey/contact
+        - link "PACKAGE INFORMATION" [ref=f7e138] [cursor=pointer]:
+          - /url: "#package-info"
+  - generic [ref=f7e142]:
+    - paragraph [ref=f7e143]: Copyright © 2026 MEMORIAL
+    - paragraph [ref=f7e144]: All Rights Reserved
+    - paragraph [ref=f7e145]:
+      - link "www.memorial.com.tr" [ref=f7e146] [cursor=pointer]:
+        - /url: https://www.memorial.com.tr
+    - paragraph [ref=f7e147]:
+      - link "hairtransplantation@memorial.com.tr" [ref=f7e148] [cursor=pointer]:
+        - /url: mailto:hairtransplantation@memorial.com.tr

@@ -26,7 +26,11 @@ const groupLabel = (g: string) => GROUP_LABEL[g] ?? g;
 
 // What each empty category means today — said plainly, with where to look instead.
 const EMPTY_GROUP: Record<string, { text: string; href: string; link: string }> = {
+<<<<<<< Updated upstream
   Communication: { text: "No email or messaging provider is catalogued yet. Calls and conversations arrive with the AI workforce once Klaros Voice is integrated.", href: "/workforce", link: "AI workforce" },
+=======
+  Communication: { text: "No email or messaging provider is catalogued yet. Calls and conversations arrive with the AI workforce once Halla is integrated.", href: "/workforce", link: "AI workforce" },
+>>>>>>> Stashed changes
   Analytics: { text: "No analytics integration yet — Klaros reports on your own leads and operations.", href: "/business/analytics", link: "Analytics" },
   Ecommerce: { text: "No storefront or supplier integration exists yet.", href: "/business/map", link: "Business map" },
 };
@@ -47,7 +51,11 @@ function requiredConfiguration(i: OpsIntegration): string {
     case "INTEGRATION_REQUIRED":
       return "Needs the integration to be built — Klaros has defined the contract only.";
     default:
+<<<<<<< Updated upstream
       return "Not available yet.";
+=======
+      return "Needs an adapter — none exists yet.";
+>>>>>>> Stashed changes
   }
 }
 
@@ -106,7 +114,11 @@ export default function IntegrationCenterPage() {
               return (
                 <ConsoleSection key={g} id={`g-${g}`} title={groupLabel(g)}>
                   {items.length === 0 ? (
+<<<<<<< Updated upstream
                     <p className="klaros-card flex flex-wrap items-center justify-between gap-2 p-3 text-sm text-muted">
+=======
+                    <p className="klaros-card flex flex-wrap items-center justify-between gap-2 border-dashed p-3 text-sm text-muted">
+>>>>>>> Stashed changes
                       <span>{EMPTY_GROUP[g]?.text ?? "Nothing available yet."}{EMPTY_GROUP[g] && <> <Link href={EMPTY_GROUP[g].href} className="underline underline-offset-2">{EMPTY_GROUP[g].link}</Link></>}</span>
                       <StatusPill state="PLANNED" />
                     </p>

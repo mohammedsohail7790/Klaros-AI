@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedLuxe Travel — Readiness Checklist</title>
+<style>
+  :root{--ink:#14202b;--muted:#5b6b7a;--line:#e3e8ee;--bg:#f6f8fa;--card:#fff;--accent:#0b5d7a;--gold:#b08a3e;--warn:#b4531a;--ok:#1f7a4d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+  header{background:var(--accent);color:#fff;padding:44px 0 36px}
+  header .wrap{padding-bottom:0}
+  .brand{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#e8d9b0;font-weight:600}
+  h1{margin:8px 0 6px;font-size:30px;line-height:1.2;font-weight:700}
+  header p{margin:0;color:#d5e6ee;max-width:640px}
+  .meta{margin-top:18px;font-size:13px;color:#b9d3de}
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-22px 0 28px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .stat b{display:block;font-size:24px;color:var(--accent)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .lead{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:16px 20px;margin-bottom:26px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px;break-inside:avoid}
+  section h2{margin:0 0 4px;font-size:18px;display:flex;gap:12px;align-items:center}
+  .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+  .tag{display:inline-block;margin:6px 0 10px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .tag.block{background:#fbeadd;color:var(--warn)}
+  .tag.ext{background:#e4eef3;color:var(--accent)}
+  .why{margin:0 0 10px;color:var(--muted)}
+  ul.check{list-style:none;margin:0;padding:0}
+  ul.check li{padding:7px 0 7px 30px;position:relative;border-top:1px solid var(--line)}
+  ul.check li:first-child{border-top:0}
+  ul.check li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border:2px solid var(--accent);border-radius:4px}
+  .own{margin-top:10px;font-size:13px;color:var(--muted)}
+  .own b{color:var(--ink)}
+  h3{margin:30px 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+  .sign div{border-top:1px solid var(--ink);padding-top:6px;font-size:13px;color:var(--muted)}
+  footer{margin-top:30px;font-size:12px;color:var(--muted);text-align:center}
+  @media (max-width:640px){.summary{grid-template-columns:1fr 1fr}.sign{grid-template-columns:1fr}h1{font-size:24px}}
+  @media print{body{background:#fff}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.stat,section{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">MedLuxe Travel</div>
+    <h1>Readiness Checklist</h1>
+    <p>The platform and the AI crew are built and running. To operate end to end and earn revenue, the items below need a decision or access that only the business owners can provide.</p>
+    <div class="meta">Prepared 22 October 2026 · Based on a live review of the MedLuxe Travel workspace</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="summary">
+    <div class="stat"><b>25 / 25</b><span>AI crew members running</span></div>
+    <div class="stat"><b>0 / 37</b><span>Clinics with commission terms</span></div>
+    <div class="stat"><b>0</b><span>Verified clinics (43 listed)</span></div>
+    <div class="stat"><b>30 / 37</b><span>Clinics missing a contact email</span></div>
+  </div>
+
+  <div class="lead"><strong>In short:</strong> enquiries are captured, qualified and followed up automatically today. No referral can yet become revenue, because no clinic has agreed commission terms and none is verified to receive patients. Items 1 to 3 unlock the revenue path; items 4 to 6 widen reach.</div>
+
+  <section>
+    <h2><span class="num">1</span>Commission terms</h2>
+    <span class="tag block">Blocks all revenue</span>
+    <p class="why">A clinic without terms creates no commission when a patient is referred to it. Today 0 of 37 clinics have terms.</p>
+    <ul class="check">
+      <li>Choose the model: a percentage of treatment cost, or a flat fee per patient.</li>
+      <li>Set the rate for each clinic, and per procedure where it differs.</li>
+      <li>Confirm when a commission counts as earned (clinic outcome confirmed with evidence).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>Clinic verification</h2>
+    <span class="tag block">Blocks all referrals</span>
+    <p class="why">Only a verified clinic can receive a referral. Currently 36 are under review, 6 unverified, 1 suspended and none verified.</p>
+    <ul class="check">
+      <li>Name the person responsible for verifying clinics.</li>
+      <li>Start with the clinics most likely to receive patients, for example Apollo, Artemis, Bumrungrad, Asia Cosmetic and Bangkok International Dental Center.</li>
+      <li>For each clinic, check licence and accreditation evidence, then mark it verified.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>Clinic contact emails</h2>
+    <span class="tag block">Blocks invitations</span>
+    <p class="why">30 of 37 clinics have no contact email, so they cannot be invited to send their licence or to agree terms.</p>
+    <ul class="check">
+      <li>Supply each clinic's own international-patients email, including the Acibadem group, Memorial, Fortis, Manipal, Liv Hospitals and MedicalPark.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Approve introduction emails</h2>
+    <span class="tag ext">External email, needs a person</span>
+    <p class="why">Five clinics are ready to be invited: Artemis Hospital, Apollo Hospital, Apollo Hospital Indraprastha, Asia Cosmetic Hospital and Bangkok International Dental Center. One invitation (Bumrungrad) is already sent and awaiting a reply.</p>
+    <ul class="check">
+      <li>Approve the wording of the introduction email.</li>
+      <li>Approve sending to the ready clinics, once items 1 and 2 are in place.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>Marketing accounts and budget</h2>
+    <span class="tag ext">Access and budget</span>
+    <p class="why">Google Ads, Meta Ads, YouTube Ads and Local Services Ads are not connected. Spend is $0 and all 9 enquiries so far are unattributed web leads.</p>
+    <ul class="check">
+      <li>Connect the Google Ads and Meta Ads accounts.</li>
+      <li>Set a monthly budget, and the target countries and procedures.</li>
+      <li>Approve campaign copy before anything goes live.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>Halla (AI receptionist and calls)</h2>
+    <span class="tag ext">Access and approval</span>
+    <p class="why">Every lead shows "Halla not connected", so qualified leads cannot be phoned straight away.</p>
+    <ul class="check">
+      <li>Provide Halla access.</li>
+      <li>Approve the calling script and calling hours.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">7</span>Clean-up</h2>
+    <span class="tag ext">Housekeeping</span>
+    <p class="why">Test records are mixed into the live workspace and distort reports.</p>
+    <ul class="check">
+      <li>Approve removing the 8 "(delete me)" test leads and the "TEST Clinic".</li>
+    </ul>
+  </section>
+
+  <h3>Already working</h3>
+  <table>
+    <tr><th>Area</th><th>Status</th></tr>
+    <tr><td>Enquiry capture, qualification, acknowledgement</td><td style="color:var(--ok)">Running</td></tr>
+    <tr><td>Clinic matching, referral coordination, clinic follow-up</td><td style="color:var(--ok)">Running (waits on items 1 to 3)</td></tr>
+    <tr><td>Billing, collections, overdue detection, finance watch</td><td style="color:var(--ok)">Running (waits on first confirmed outcome)</td></tr>
+    <tr><td>Owner brief and daily digest</td><td style="color:var(--ok)">Running</td></tr>
+  </table>
+
+  <div class="sign">
+    <div>Approved by</div>
+    <div>Date</div>
+  </div>
+
+  <footer>MedLuxe Travel · Confidential · Prepared with Klaros</footer>
+</div>
+</body>
+</html>

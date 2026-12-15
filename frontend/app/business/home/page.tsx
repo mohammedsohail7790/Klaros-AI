@@ -46,6 +46,14 @@ export default function BusinessHomePage() {
     reloadOps();
   }, [reload, reloadOps]);
 
+<<<<<<< Updated upstream
+=======
+  const onLaunched = useCallback(() => {
+    reload();
+    reloadOps();
+  }, [reload, reloadOps]);
+
+>>>>>>> Stashed changes
   const model = useMemo(() => {
     if (!overview || !overview.journey) return null;
     return {
@@ -56,8 +64,12 @@ export default function BusinessHomePage() {
     };
   }, [overview, ops]);
 
+<<<<<<< Updated upstream
   if (overview && !overview.journey) {
     // A tenant set up outside the guided builder still has a business to run: show the crew, and offer the builder rather than forcing it.
+=======
+  if (!overview || !overview.journey || !model) {
+>>>>>>> Stashed changes
     return (
       <AppShell user={user}>
         <Page>
@@ -111,6 +123,7 @@ export default function BusinessHomePage() {
 
   return (
     <AppShell user={user}>
+<<<<<<< Updated upstream
       <Page>
         <StageTracker stages={overview.stages} activeKey={operating ? "operate" : "launch"} />
         {error && <div className="mb-6"><Alert variant="danger">{error}</Alert></div>}
@@ -190,6 +203,98 @@ export default function BusinessHomePage() {
           </aside>
         </div>
       </Page>
+=======
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+        <StageTracker stages={overview.stages} activeKey={operating ? "operate" : "launch"} />
+        {error && <div className="mb-4"><Alert variant="danger">{error}</Alert></div>}
+        {opsError && (
+          <div className="mb-4">
+            <Alert variant="warning" action={<Button size="sm" variant="secondary" onClick={() => reloadOps()}>Try again</Button>}>{opsError}</Alert>
+          </div>
+        )}
+
+        {/* BUSINESS OVERVIEW */}
+        <header className="klaros-card mb-6 p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="klaros-label">{business.industry ?? "Your business"}</p>
+              <h1 className="font-display text-3xl text-foreground sm:text-4xl">{business.name ?? business.summary ?? "Your business"}</h1>
+              <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
+                <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground">{statusText}</span>
+                <span>Stage: <span className="font-medium text-foreground">{stage}</span></span>
+                {inProgress && <Link href="/business" className="underline underline-offset-2">Continue setup</Link>}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Link href="/business/map" className="klaros-btn-secondary text-sm">Business map</Link>
+              <Link href="/business/blueprint" className="klaros-btn-secondary text-sm">Blueprint</Link>
+            </div>
+          </div>
+          <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
+            {business.summary && <div><dt className="klaros-label">What it is</dt><dd className="text-foreground">{business.summary}</dd></div>}
+            {business.customers && <div><dt className="klaros-label">Customers</dt><dd className="text-foreground">{business.customers}</dd></div>}
+            {business.business_model && <div><dt className="klaros-label">How it earns</dt><dd className="text-foreground">{business.business_model}</dd></div>}
+          </dl>
+        </header>
+
+        {/* BUSINESS HEALTH */}
+        <ConsoleSection id="health" title="Business health" hint="Where your business stands right now.">
+          <HealthStrip tiles={model.health} />
+        </ConsoleSection>
+
+        {/* LAUNCH (first while preparing) */}
+        {!operating && (
+          <ConsoleSection id="launch" title="Launch readiness" hint="What is ready, and exactly what is holding up launch.">
+            <LaunchPanel overview={overview} rows={model.launch} token={token} tenantId={user?.tenant_id} onLaunched={onLaunched} />
+          </ConsoleSection>
+        )}
+
+        {/* ACTION CENTER + QUICK ACTIONS */}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <ConsoleSection id="action-center" title="Action center" hint="What needs a person, most urgent first.">
+            <ActionCenter items={model.actions} loading={!ops} />
+          </ConsoleSection>
+          <ConsoleSection id="quick-actions" title="Quick actions">
+            <QuickActions actions={quick} />
+          </ConsoleSection>
+        </div>
+
+        {/* ARCHITECTURE */}
+        <ConsoleSection id="architecture" title="How your business operates" hint="The parts of your business and whether each one is in place.">
+          <ArchitectureStrip nodes={model.chain} />
+        </ConsoleSection>
+
+        {/* LEADS + ACTIVITY */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ConsoleSection id="leads" title="Leads to move forward" hint="Each with its next step." action={<Link href="/leads" className="klaros-btn-secondary text-sm">All leads</Link>}>
+            <LeadsToAct token={token} />
+          </ConsoleSection>
+          <ConsoleSection id="activity" title="Recent activity" hint="What has actually happened, newest first.">
+            {ops ? <ActivityTimeline items={ops.activity} /> : <Skeleton stats={0} rows={3} />}
+          </ConsoleSection>
+        </div>
+
+        {/* LEAD FUNNEL + PIPELINE */}
+        {ops && (
+          <ConsoleSection id="pipeline" title="From website to customer" hint="How an enquiry moves through your business — and which parts are set up." action={<Link href="/business/workflows" className="klaros-btn-secondary text-sm">Automation</Link>}>
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+              <div className="klaros-card p-4">
+                <h3 className="mb-3 text-sm font-semibold text-foreground">Where leads are</h3>
+                <LeadFunnel leads={ops.leads} />
+              </div>
+              <LeadPipeline stages={ops.lead_pipeline} />
+            </div>
+          </ConsoleSection>
+        )}
+
+        {/* LAUNCH (after the day-to-day once live) */}
+        {operating && (
+          <ConsoleSection id="launch" title="Launch readiness" hint="Everything that makes this business complete.">
+            <LaunchPanel overview={overview} rows={model.launch} token={token} tenantId={user?.tenant_id} onLaunched={onLaunched} />
+          </ConsoleSection>
+        )}
+      </div>
+>>>>>>> Stashed changes
     </AppShell>
   );
 }

@@ -1,0 +1,331 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - paragraph [ref=e4]: Cookies are used to personalize content and ads, provide social media features, and analyze our traffic. You can accept all cookies with the “Accept” option or you can edit the settings with the "Cookie Settings" option. Close
+    - generic [ref=e5]:
+      - button "Customize Settings" [ref=e6] [cursor=pointer]
+      - button "Accept All Cookies" [ref=e7] [cursor=pointer]
+  - banner [ref=e8]:
+    - generic [ref=e11]:
+      - link [ref=e13] [cursor=pointer]:
+        - /url: /
+        - img "MemorialLogo" [ref=e14]
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e18]:
+            - group "1 / 8" [ref=e19]:
+              - link "Our Doctors" [ref=e20] [cursor=pointer]:
+                - /url: /doctors
+            - group "2 / 8" [ref=e21]:
+              - link "Our Treatments" [ref=e22] [cursor=pointer]:
+                - /url: /departments
+            - group "3 / 8" [ref=e23]:
+              - link "Why Memorial?" [ref=e24] [cursor=pointer]:
+                - /url: /whymemorial
+            - group "4 / 8" [ref=e25]:
+              - link "Hospitals" [ref=e26] [cursor=pointer]:
+                - /url: /hospitals
+            - group "5 / 8" [ref=e27]:
+              - link "Travel Plan" [ref=e28] [cursor=pointer]:
+                - /url: /travelplan
+            - group "6 / 8" [ref=e29]:
+              - link "About Us" [ref=e30] [cursor=pointer]:
+                - /url: /about-us
+            - group "7 / 8" [ref=e31]:
+              - link "Contact" [ref=e32] [cursor=pointer]:
+                - /url: /contact
+            - group "8 / 8" [ref=e33]:
+              - link "Aesthetic" [ref=e34] [cursor=pointer]:
+                - /url: https://www.rememore.com/
+          - text: 
+        - button "" [ref=e36] [cursor=pointer]
+  - link "Request an Appointment" [ref=e39] [cursor=pointer]:
+    - /url: /contact
+  - main [ref=e41]:
+    - heading "International Patient Center" [level=1] [ref=e45]
+    - navigation "breadcrumb" [ref=e47]:
+      - list [ref=e48]:
+        - listitem [ref=e49]:
+          - link "Home page" [ref=e50] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=e51]: / International Patient Center
+    - generic [ref=e56]:
+      - paragraph [ref=e58]: Memorial Healthcare Group (MHG) serves both domestic and international patients with its network of hospitals and satellite clinics in İstanbul, Ankara, Antalya, Diyarbakır and Kayseri. MHG is a worldwide recognized brand in Organ Transplantation, Cardiovascular Surgery, Cardiology, Oncology and IVF treatments at international standards.
+      - paragraph [ref=e59]: Memorial International Patient Center (MIPC) is side by side with our patients and their families in every step of their treatments. and is proud to be chosen by thousands of patients from over 90 countries each year. Most of our staff and interpreters are native speakers who strive to do their best in order to make the patient experience as smooth as possible.
+      - heading "MIPC provides the following information and services:" [level=2] [ref=e60]
+      - list [ref=e61]:
+        - listitem [ref=e62]: Memorial’s Second Opinion including treatment plan prepared by Memorial Physicians
+        - listitem [ref=e63]: Cost estimates for anticipated treatment
+        - listitem [ref=e64]: Multilanguage speaking staff and provision of interpreting services
+        - listitem [ref=e65]: Medical appointments
+        - listitem [ref=e66]: Facilitation of admission, discharge and follow-up processes
+        - listitem [ref=e67]: Arrangement of air and ground ambulance services
+        - listitem [ref=e68]: Discounted flight rates and additional benefits via our preferred carrier Turkish Airlines
+        - listitem [ref=e69]: Airport transfers
+        - listitem [ref=e70]: Memorial Guest House services
+        - listitem [ref=e71]: Travel and accommodation arrangements
+        - listitem [ref=e72]: Other services available upon request
+      - heading "Visa Application for Iraqi and Libyan Patients" [level=2] [ref=e73]
+      - paragraph [ref=e74]:
+        - text: Memorial can provide assistance in your visa application and make it easier for you please click the
+        - link "link" [ref=e75] [cursor=pointer]:
+          - /url: https://www.memorial.com.tr/en/visa-application/
+        - text: .
+      - heading "Memorial International Patient Center Contact Information" [level=2] [ref=e76]
+      - paragraph [ref=e77]: "Fax: + 90 (212) 314 66 67"
+      - paragraph [ref=e78]:
+        - text: "E-mail:"
+        - link "internationalpatients@memorial.com.tr" [ref=e79] [cursor=pointer]:
+          - /url: mailto:internationalpatients@memorial.com.tr
+      - paragraph [ref=e80]:
+        - text: "Web Site:"
+        - link "http://www.memorial.com.tr/en/" [ref=e81] [cursor=pointer]:
+          - /url: https://www.memorial.com.tr/en/
+      - paragraph [ref=e82]: "For appointments Memorial Call Center: +90 549 639 3366"
+      - heading "Memorial Azerbaijan Office" [level=2] [ref=e83]
+      - paragraph [ref=e84]: "Address: Nizami 69 ISR Azeri Apart & Business Centre 6 Floor Baku, Azerbaijan"
+      - paragraph [ref=e85]: "Contact: Dr.Aynur Musavi"
+      - paragraph [ref=e86]: "Office: +994 (0) 12 493 12 07"
+      - paragraph [ref=e87]: "Fax: +994 (0) 12 498 12 17"
+      - paragraph [ref=e88]: "GSM: +994 50 230 33 28"
+      - paragraph [ref=e89]:
+        - text: "Web:"
+        - link "www.memorial.com.tr/az" [ref=e90] [cursor=pointer]:
+          - /url: https://www.memorial.com.tr/az/
+      - heading "Memorial Bosna i Hercegovina, Sarajevo Office" [level=2] [ref=e91]
+      - paragraph [ref=e92]: "Address: Ulica Branilaca Sarajeva br.16., Sprat 1"
+      - paragraph [ref=e93]: "Contact: Emina Frljak"
+      - paragraph [ref=e94]: "Office: +38762 311 911"
+      - paragraph [ref=e95]: "E-mail: emina.frljak@memorial.com.tr"
+      - paragraph [ref=e96]:
+        - text: "Web:"
+        - link "www.memorial.com.tr/ba" [ref=e97] [cursor=pointer]:
+          - /url: http://www.memorial.com.tr/ba
+      - heading "Memorial Georgia Tbilisi Office" [level=2] [ref=e98]
+      - paragraph [ref=e99]: "Address: 28, İlia Chavchavadze Avenue, Tbilisi, Georgia."
+      - paragraph [ref=e100]: "Contact: Teona Bolokadze"
+      - paragraph [ref=e101]: "Office: +995 322 999 123"
+      - paragraph [ref=e102]: "GSM: + 995 577 23 22 96"
+      - paragraph [ref=e103]: "E-mail: teona.bolokadze@memorial.com.tr"
+      - paragraph [ref=e104]:
+        - text: "Web:"
+        - link "www.memorial.com.tr/en" [ref=e105] [cursor=pointer]:
+          - /url: http://www.memorial.com.tr/en
+      - heading "Memorial Uzbekistan Tashkent Office" [level=2] [ref=e106]
+      - paragraph [ref=e107]: "Address: Yunusabad, Center 4, Kashgar Street 26/3 Tashkent/Uzbekistan"
+      - paragraph [ref=e108]: "Contact: Nafosatkhon Gulyamova"
+      - paragraph [ref=e109]: "Office: +998 97 142 11 10"
+      - paragraph [ref=e110]: "E-mail: nafosatkhon.gulyamova@memorial.com.tr"
+      - paragraph [ref=e111]:
+        - text: "Web:"
+        - link "www.memorial.com.tr/ru" [ref=e112] [cursor=pointer]:
+          - /url: http://www.memorial.com.tr/ru
+      - heading "Memorial Montenegro Podgorica Office" [level=2] [ref=e113]
+      - paragraph [ref=e114]: "Address: Gradski Stadion 2000, Ulica, bb Vaka Đurovića, Podgorica 81000, Montenegro"
+      - paragraph [ref=e115]: "Phone: +382 68 447 873"
+      - heading "Memorial Tirana Albania Office" [level=2] [ref=e116]
+      - paragraph [ref=e117]: "Address: Bulevardi \"Bajram Curri \"Pallatet Agimi Shk.10,H.1,Ap.200 Zona Kadastrale 8270"
+      - paragraph [ref=e118]: "GSM: +355 69 210 3554"
+      - paragraph [ref=e119]: "E-mail: albania@memorial.com.tr"
+      - heading "Memorial Gabon Office" [level=2] [ref=e120]
+      - paragraph [ref=e121]: "Contact: Alhassane Kane"
+      - paragraph [ref=e122]: "Office: 00241 625 28 898"
+      - paragraph [ref=e123]: "GSM: 00241 7 477 73 91"
+      - paragraph [ref=e124]: "E-mail: alhassane.kane@memorial.com.tr"
+      - paragraph [ref=e125]: "Web: www.memorialhospitalsgroup.com"
+      - heading "Memorial United Kingdom, Leeds Office" [level=2] [ref=e126]
+      - paragraph [ref=e127]: "Address: 9 Queen Square LS28AJ, Leeds, United Kingdom"
+      - paragraph [ref=e128]: "Contact: Dr. Berkan Ulu"
+      - paragraph [ref=e129]: "Office: +44 (0) 113 375 00 75"
+      - paragraph [ref=e130]: "GSM: +44 7480 041021"
+      - paragraph [ref=e131]: "E-mail: berkan.ulu@memorial.com.tr"
+      - paragraph [ref=e132]: "Web: www.memorialhospitalsgroup.com"
+      - heading "Memorial Nigeria Abuja Office" [level=2] [ref=e133]
+      - paragraph [ref=e134]: "Address: GCL Plaza, No 2/314 Ndjamena Crescent off Aminu Kano Crescent Wuse II Abuja Nigeria"
+      - paragraph [ref=e135]: "Contact: Musa Umar"
+      - paragraph [ref=e136]: "Office: +234 913 333 3446"
+      - heading "Memorial România Costanza Office" [level=2] [ref=e137]
+      - paragraph [ref=e138]: "Address: Bdul Tomis no 54 Constanta Romania"
+      - paragraph [ref=e139]: "Contact: Suzanne Zaharia"
+      - paragraph [ref=e140]: "Office: +40 732 056 273"
+  - contentinfo [ref=e142]:
+    - generic [ref=e145]:
+      - generic [ref=e148]:
+        - img "Memorial Logo" [ref=e149]
+        - generic [ref=e151]: Follow us on social media to stay updated.
+        - list [ref=e153]:
+          - listitem [ref=e154]:
+            - link "" [ref=e155] [cursor=pointer]:
+              - /url: https://www.facebook.com/memorialhospitalsgroup
+          - listitem [ref=e157]:
+            - link "" [ref=e158] [cursor=pointer]:
+              - /url: https://www.instagram.com/memorialhospitalsgroup
+          - listitem [ref=e160]:
+            - link "" [ref=e161] [cursor=pointer]:
+              - /url: https://www.youtube.com/channel/UCq3RsbEoCwcMaLjfeorH11Q
+          - listitem
+      - generic [ref=e164]:
+        - heading "Sitemap" [level=2] [ref=e165]
+        - list [ref=e166]:
+          - listitem [ref=e167]:
+            - link " Our Doctors" [ref=e168] [cursor=pointer]:
+              - /url: /doctors
+              - generic [ref=e169]: 
+              - text: Our Doctors
+          - listitem [ref=e170]:
+            - link " Our Treatments" [ref=e171] [cursor=pointer]:
+              - /url: /departments
+              - generic [ref=e172]: 
+              - text: Our Treatments
+          - listitem [ref=e173]:
+            - link " Why Memorial" [ref=e174] [cursor=pointer]:
+              - /url: /whymemorial
+              - generic [ref=e175]: 
+              - text: Why Memorial
+          - listitem [ref=e176]:
+            - link " Travel Plan" [ref=e177] [cursor=pointer]:
+              - /url: /travelplan
+              - generic [ref=e178]: 
+              - text: Travel Plan
+          - listitem [ref=e179]:
+            - link " Hospitals" [ref=e180] [cursor=pointer]:
+              - /url: /hospitals
+              - generic [ref=e181]: 
+              - text: Hospitals
+          - listitem [ref=e182]:
+            - link " How it Works" [ref=e183] [cursor=pointer]:
+              - /url: /howitworks
+              - generic [ref=e184]: 
+              - text: How it Works
+          - listitem [ref=e185]:
+            - link " Insurance" [ref=e186] [cursor=pointer]:
+              - /url: /internationalinsurancecompanies
+              - generic [ref=e187]: 
+              - text: Insurance
+          - listitem [ref=e188]:
+            - link " Health Library" [ref=e189] [cursor=pointer]:
+              - /url: /health-library
+              - generic [ref=e190]: 
+              - text: Health Library
+          - listitem [ref=e191]:
+            - link " Contact Us" [ref=e192] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=e193]: 
+              - text: Contact Us
+          - listitem [ref=e194]:
+            - link " About Us" [ref=e195] [cursor=pointer]:
+              - /url: /about-us
+              - generic [ref=e196]: 
+              - text: About Us
+      - generic [ref=e198]:
+        - heading "Departments" [level=2] [ref=e199]
+        - list [ref=e200]:
+          - listitem [ref=e201]:
+            - link " Oncology" [ref=e202] [cursor=pointer]:
+              - /url: /oncology
+              - generic [ref=e203]: 
+              - text: Oncology
+          - listitem [ref=e204]:
+            - link " Organ Transplant" [ref=e205] [cursor=pointer]:
+              - /url: /organ-transplant
+              - generic [ref=e206]: 
+              - text: Organ Transplant
+          - listitem [ref=e207]:
+            - link " Spinal Health Center" [ref=e208] [cursor=pointer]:
+              - /url: /spinal-surgery
+              - generic [ref=e209]: 
+              - text: Spinal Health Center
+          - listitem [ref=e210]:
+            - link " Stroke Rehabilitation Center" [ref=e211] [cursor=pointer]:
+              - /url: /stroke-rehabilitation
+              - generic [ref=e212]: 
+              - text: Stroke Rehabilitation Center
+          - listitem [ref=e213]:
+            - link " Cardiac Health" [ref=e214] [cursor=pointer]:
+              - /url: /cardiac-health
+              - generic [ref=e215]: 
+              - text: Cardiac Health
+          - listitem [ref=e216]:
+            - link " Orthopedics and Traumatology" [ref=e217] [cursor=pointer]:
+              - /url: /orthopedics-and-traumatology
+              - generic [ref=e218]: 
+              - text: Orthopedics and Traumatology
+          - listitem [ref=e219]:
+            - link " Fertility Center (IVF)" [ref=e220] [cursor=pointer]:
+              - /url: /fertility-center-ivf
+              - generic [ref=e221]: 
+              - text: Fertility Center (IVF)
+          - listitem [ref=e222]:
+            - link " Pediatric Cardiovascular Surgery" [ref=e223] [cursor=pointer]:
+              - /url: /pediatric-cardiovascular-surgery
+              - generic [ref=e224]: 
+              - text: Pediatric Cardiovascular Surgery
+          - listitem [ref=e225]:
+            - link " Hematology" [ref=e226] [cursor=pointer]:
+              - /url: /hematology
+              - generic [ref=e227]: 
+              - text: Hematology
+          - listitem [ref=e228]:
+            - link " Check-up Center" [ref=e229] [cursor=pointer]:
+              - /url: /checkup
+              - generic [ref=e230]: 
+              - text: Check-up Center
+          - listitem [ref=e231]:
+            - link " Urology Center" [ref=e232] [cursor=pointer]:
+              - /url: /urology
+              - generic [ref=e233]: 
+              - text: Urology Center
+          - listitem [ref=e234]:
+            - link " Chest Diseases (Pulmonology)" [ref=e235] [cursor=pointer]:
+              - /url: /chest-diseases
+              - generic [ref=e236]: 
+              - text: Chest Diseases (Pulmonology)
+          - listitem [ref=e237]:
+            - link " General Surgery" [ref=e238] [cursor=pointer]:
+              - /url: /general-surgery
+              - generic [ref=e239]: 
+              - text: General Surgery
+          - listitem [ref=e240]:
+            - link " Gynecology & Obstetrics" [ref=e241] [cursor=pointer]:
+              - /url: /gynecology-and-obstetrics
+              - generic [ref=e242]: 
+              - text: Gynecology & Obstetrics
+          - listitem [ref=e243]:
+            - link " Gastroenterology" [ref=e244] [cursor=pointer]:
+              - /url: /gastroenterology
+              - generic [ref=e245]: 
+              - text: Gastroenterology
+          - listitem [ref=e246]:
+            - link " Ophthalmology" [ref=e247] [cursor=pointer]:
+              - /url: /ophthalmology
+              - generic [ref=e248]: 
+              - text: Ophthalmology
+          - listitem [ref=e249]:
+            - link " ENT Disorders (Otorhinolaryngology)" [ref=e250] [cursor=pointer]:
+              - /url: /otorhinolaryngology
+              - generic [ref=e251]: 
+              - text: ENT Disorders (Otorhinolaryngology)
+          - listitem [ref=e252]:
+            - link " Neurosurgery" [ref=e253] [cursor=pointer]:
+              - /url: /neurosurgery
+              - generic [ref=e254]: 
+              - text: Neurosurgery
+      - generic [ref=e256]:
+        - heading "Contact" [level=2] [ref=e257]
+        - list [ref=e258]:
+          - listitem [ref=e259]:
+            - generic [ref=e260]: "Address:"
+            - link "Burhaniye Mah, Nagehan Sokağı No:4/A D:1, 34676 Üsküdar / İstanbul" [ref=e261] [cursor=pointer]:
+              - /url: https://www.google.com/maps/dir//Burhaniye+Mah,+Memorial+Genel+M%C3%BCd%C3%BCrl%C3%BCk,+Nagehan+Soka%C4%9F%C4%B1+D:1,+%C3%9Csk%C3%BCdar%2F%C4%B0stanbul/@41.030419,28.9769334,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x14cab722efdb0f55:0xbfd173c4f2b30257!2m2!1d29.047015!2d41.0304427?hl=en
+          - listitem [ref=e262]:
+            - generic [ref=e263]: "E-mail:"
+            - link "internationalpatients@memorial.com.tr" [ref=e264] [cursor=pointer]:
+              - /url: mailto:internationalpatients@memorial.com.tr
+          - listitem [ref=e265]:
+            - generic [ref=e266]: "Contact Phone:"
+            - link "+905496393366" [ref=e267] [cursor=pointer]:
+              - /url: tel:+905496393366
+    - generic [ref=e268]: © 2026 Memorial Hospitals Group
+  - generic [ref=e274]:
+    - generic "Open messengers list" [ref=e277] [cursor=pointer]
+    - link "Go to GetButton.io website" [ref=e281] [cursor=pointer]:
+      - /url: https://getbutton.io/?utm_campaign=multy_widget&utm_medium=widget&utm_source=memorialhospitalsgroup.com

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halla WhatsApp Conversations: Integration Plan (wacrm)</title>
+<style>
+  :root{
+    --ink:#14181f; --muted:#5b6472; --line:#e3e7ee; --soft:#f5f7fa; --brand:#0f5c4d; --brand-2:#17806a;
+    --accent:#b7791f; --warn-bg:#fff7e6; --warn:#9a5b00; --ok-bg:#e9f7f1; --bad-bg:#fdecec; --bad:#a12727;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+  .hero{background:linear-gradient(135deg,#0b3d33 0%,#0f5c4d 55%,#17806a 100%);color:#fff;padding:56px 24px 48px}
+  .wrap{max-width:980px;margin:0 auto}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600;opacity:.8}
+  h1{font-size:2.3rem;line-height:1.15;margin:10px 0 12px;font-weight:700}
+  .hero p{max-width:720px;opacity:.92;margin:0 0 22px;font-size:1.08rem}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13.5px;opacity:.9}
+  .meta b{font-weight:600}
+  main{max-width:980px;margin:0 auto;padding:0 24px 72px}
+  nav.toc{margin:32px 0 8px;padding:18px 22px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+  nav.toc h2{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:36px}
+  nav.toc a{color:var(--brand);text-decoration:none} nav.toc a:hover{text-decoration:underline}
+  section{margin-top:46px}
+  h2{font-size:1.55rem;margin:0 0 6px;padding-top:6px;border-top:3px solid var(--brand);display:inline-block;padding-right:18px}
+  h3{font-size:1.1rem;margin:26px 0 6px}
+  p{margin:10px 0}
+  .lead{font-size:1.1rem;color:#2a313c}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+  .card h3{margin-top:0}
+  .stat{font-size:1.9rem;font-weight:700;color:var(--brand);line-height:1}
+  .stat small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:6px}
+  .callout{border-left:4px solid var(--brand);background:var(--ok-bg);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+  .callout.warn{border-color:var(--accent);background:var(--warn-bg)}
+  .callout.bad{border-color:var(--bad);background:var(--bad-bg)}
+  .callout strong{display:block;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:#e8edf3;color:#37424f;white-space:nowrap}
+  .tag.ok{background:#d6f0e5;color:#0b5b3d} .tag.mid{background:#fdf0cf;color:#8a5a00} .tag.no{background:#f9d9d9;color:#8c1f1f}
+  .phase{display:grid;grid-template-columns:120px 1fr;gap:0 22px;margin:16px 0;padding:18px 0;border-top:1px solid var(--line)}
+  .phase .n{font-weight:700;color:var(--brand)} .phase .n span{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+  .phase ul{margin:6px 0 0;padding-left:20px}
+  .phase .done{margin-top:8px;font-size:14.5px;color:var(--muted)}
+  ul,ol{margin:8px 0;padding-left:22px} li{margin:4px 0}
+  code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 6px;border-radius:5px}
+  figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfd}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-size:13.5px;color:var(--muted)}
+  @media (max-width:720px){.g2,.g3{grid-template-columns:1fr} nav.toc ol{columns:1} .phase{grid-template-columns:1fr} h1{font-size:1.8rem}}
+  @media print{.hero{background:#0f5c4d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact} section{break-inside:avoid-page} nav.toc{display:none} .phase,.card,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Halla AI &middot; Integration plan &middot; Draft for approval</div>
+    <h1>WhatsApp Conversations for Halla, built on wacrm</h1>
+    <p>How to give Halla customers in the Gulf a shared WhatsApp inbox, contact management, automations and an AI reply assistant by adopting the open-source <b>wacrm</b> project as a separate service, instead of building it from scratch. WhatsApp is a Halla feature only: Klaros serves US businesses and does not get it.</p>
+    <div class="meta">
+      <span><b>Prepared:</b> 8 December 2026</span>
+      <span><b>Source reviewed:</b> github.com/ArnasDon/wacrm (MIT)</span>
+      <span><b>Status:</b> plan only. Nothing has been built, created or deployed.</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#summary">Summary and recommendation</a></li>
+    <li><a href="#why">Why Halla needs this</a></li>
+    <li><a href="#evidence">What was reviewed</a></li>
+    <li><a href="#fit">What wacrm covers, and what Halla adds</a></li>
+    <li><a href="#architecture">Target architecture</a></li>
+    <li><a href="#design">Integration design</a></li>
+    <li><a href="#phases">Delivery phases</a></li>
+    <li><a href="#decisions">Decisions needed</a></li>
+    <li><a href="#risks">Risks and mitigations</a></li>
+    <li><a href="#acceptance">Acceptance checks</a></li>
+    <li><a href="#next">Next steps</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>1. Summary and recommendation</h2>
+  <p class="lead">Adopt wacrm as a <b>separate, forked service</b> next to the Halla platform. Halla stays the system of record for customers, plans and AI agents; wacrm becomes the WhatsApp inbox and CRM. The two talk through wacrm's public API and signed webhooks.</p>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><div class="stat">MIT<small>Licence allows reuse, rebranding and hosting for clients. Keep the copyright notice.</small></div></div>
+    <div class="card"><div class="stat">Official API<small>Uses the WhatsApp Business Cloud API, so no unofficial-number ban risk.</small></div></div>
+    <div class="card"><div class="stat">~4,000 stars<small>Active (last commit 7 Dec 2026), 7,600 forks, own tests and CI. Pre-1.0 (v0.8.x).</small></div></div>
+  </div>
+  <div class="callout bad">
+    <strong>Two blockers to plan around</strong>
+    <b>1. Meta approval.</b> It has not been obtained, and production sending needs it. A spike on Meta's test number does not. <b>2. Arabic.</b> wacrm's interface ships in English, Korean, Portuguese and Spanish only. For Halla it needs Arabic and right-to-left layout, which is real work.
+  </div>
+  <div class="callout">
+    <strong>Recommended path</strong>
+    Start Meta verification now, in parallel. Run a one-week spike on a test number. Only if the spike passes the checks in section 10, build the Halla bridge and Arabic interface and pilot with one customer. Keep our changes thin so upstream fixes can still be merged.
+  </div>
+</section>
+
+<section id="why">
+  <h2>2. Why Halla needs this</h2>
+  <ul>
+    <li><b>WhatsApp is the main business channel in the Middle East.</b> That is why it is a Halla feature and not a Klaros one. Halla's pricing page already lists a WhatsApp add-on (the AI agent on a customer's own WhatsApp number), and the wording waits for Meta access.</li>
+    <li><b>The add-on needs a place for humans.</b> Staff must see conversations, take over from the AI, follow up with leads and send approved templates. That is an inbox and a light CRM, which wacrm already provides.</li>
+    <li><b>Build versus adopt.</b> A shared inbox, template broadcasts, a visual automation builder, a knowledge base and a public API are months of work. wacrm ships them with tests.</li>
+  </ul>
+  <div class="callout warn">
+    <strong>Keep the claim honest</strong>
+    Until Meta approves and a pilot customer is live, public wording about WhatsApp should stay as it is now. Do not promise a WhatsApp inbox or CRM on the website yet.
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>3. What was reviewed</h2>
+  <p>A read-only review of the public repository and a downloaded copy, treated as data. The code was <b>not run</b>, and this is not a full security audit.</p>
+  <table>
+    <tr><th style="width:26%">Area</th><th>Finding</th></tr>
+    <tr><td>Licence</td><td>MIT, copyright 2026 Arnas Donauskas. Permits commercial use, modification and hosting.</td></tr>
+    <tr><td>Stack</td><td>Next.js 16, Supabase (Postgres plus auth), Tailwind. Halla's dashboard also uses Next.js and Supabase, so the technology is familiar.</td></tr>
+    <tr><td>Languages</td><td>English, Korean, Portuguese and Spanish. <b>No Arabic and no right-to-left layout.</b> Arabic must be added.</td></tr>
+    <tr><td>WhatsApp connection</td><td>Official Cloud API. Each wacrm account stores its own phone number ID, WABA ID and access token (token encrypted with AES-256-GCM). One deployment can serve many accounts and WABAs.</td></tr>
+    <tr><td>Tenancy and access</td><td>Account-scoped data, row-level security on every table in its migrations (37 of 37), roles of owner, admin, agent and viewer, invite links, ownership transfer.</td></tr>
+    <tr><td>Webhooks</td><td>Meta webhooks are signature-checked (HMAC) before the body is read, then routed by phone number ID.</td></tr>
+    <tr><td>AI</td><td>Bring your own OpenAI, Anthropic or Groq key. AI draft replies, optional auto-reply with a per-conversation cap and human handoff, knowledge base with full-text and optional vector search. Arabic quality depends on the model and the prompts and must be tested.</td></tr>
+    <tr><td>Integration surface</td><td>Public REST API (<code>/api/v1</code>) with scoped, revocable API keys, plus an MCP server (read-only by default).</td></tr>
+    <tr><td>Static scan</td><td>No analytics or tracking, no <code>eval</code> or <code>child_process</code> in the app source. Outbound hosts limited to Meta, OpenAI, Anthropic and Groq. One fallback to <code>wacrm.tech</code> for invite links, to be replaced with our own address.</td></tr>
+    <tr><td>Not yet checked</td><td>Dependency audit (<code>npm audit</code>), a runtime test, and a manual review of the auth and API-key code paths.</td></tr>
+  </table>
+</section>
+
+<section id="fit">
+  <h2>4. What wacrm covers, and what Halla adds</h2>
+  <table>
+    <tr><th style="width:30%">Capability</th><th style="width:16%">From wacrm</th><th>Work for Halla</th></tr>
+    <tr><td>Shared team inbox on one number</td><td><span class="tag ok">Included</span></td><td>Halla branding, Arabic strings and right-to-left layout.</td></tr>
+    <tr><td>Contacts, tags, custom fields, CSV import</td><td><span class="tag ok">Included</span></td><td>Map to Halla leads and callers; decide which side owns each field. Handle Arabic names and Gulf phone formats.</td></tr>
+    <tr><td>Pipelines and deals</td><td><span class="tag ok">Included</span></td><td>Optional. Halla's own lead views may stay the master at first.</td></tr>
+    <tr><td>Template broadcasts, delivery and read tracking</td><td><span class="tag ok">Included</span></td><td>Arabic and English templates approved by Meta; consent and opt-out rules.</td></tr>
+    <tr><td>No-code automations and flows</td><td><span class="tag ok">Included</span></td><td>Triggers into Halla through webhooks so Halla automations and notifications stay in charge.</td></tr>
+    <tr><td>AI draft and auto-reply with knowledge base</td><td><span class="tag mid">Included, needs guardrails</span></td><td>Arabic (Gulf dialects) and English prompts, tenant-specific knowledge, handoff rules. Decide whether this replaces or sits beside Halla's own AI agent on WhatsApp.</td></tr>
+    <tr><td>Customer provisioning and single sign-on</td><td><span class="tag no">Not included</span></td><td>Build the bridge: when a Halla customer buys the add-on, create a wacrm account and API key; later, sign in without a second password.</td></tr>
+    <tr><td>Events back into Halla</td><td><span class="tag no">Not included</span></td><td>Receiver in the Halla gateway for "message received", "contact created", "conversation closed".</td></tr>
+    <tr><td>Plans, billing and usage</td><td><span class="tag no">Not included</span></td><td>The WhatsApp add-on is priced in AED on Halla's plans. Meta also charges for conversations and templates; decide how that is covered.</td></tr>
+  </table>
+</section>
+
+<section id="architecture">
+  <h2>5. Target architecture</h2>
+  <figure>
+    <svg viewBox="0 0 900 400" width="100%" role="img" aria-label="Architecture: Halla platform, wacrm service, Supabase, WhatsApp Cloud API and AI providers">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37424f"/></marker>
+        <style>
+          .bx{fill:#fff;stroke:#c9d1dc;stroke-width:1.4}
+          .k{fill:#e9f7f1;stroke:#0f5c4d;stroke-width:1.6}
+          .w{fill:#eef3fb;stroke:#2c5aa0;stroke-width:1.6}
+          .t{font:600 14px -apple-system,Segoe UI,Arial,sans-serif;fill:#14181f}
+          .s{font:12.5px -apple-system,Segoe UI,Arial,sans-serif;fill:#5b6472}
+          .l{font:12px -apple-system,Segoe UI,Arial,sans-serif;fill:#37424f}
+          .ln{stroke:#37424f;stroke-width:1.4;fill:none}
+        </style>
+      </defs>
+      <rect x="10" y="30" width="250" height="330" rx="14" class="k"/>
+      <text x="30" y="58" class="t">Halla platform (system of record)</text>
+      <rect x="30" y="76" width="210" height="52" rx="8" class="bx"/><text x="42" y="98" class="t">Customers and plans</text><text x="42" y="116" class="s">accounts, add-ons, AED pricing</text>
+      <rect x="30" y="140" width="210" height="52" rx="8" class="bx"/><text x="42" y="162" class="t">Gateway + AI agents</text><text x="42" y="180" class="s">calls, leads, notifications</text>
+      <rect x="30" y="204" width="210" height="52" rx="8" class="bx"/><text x="42" y="226" class="t">WhatsApp bridge (new)</text><text x="42" y="244" class="s">provision, sync, event receiver</text>
+      <rect x="30" y="268" width="210" height="52" rx="8" class="bx"/><text x="42" y="290" class="t">Halla dashboard</text><text x="42" y="308" class="s">"WhatsApp" entry, Arabic / English</text>
+
+      <rect x="350" y="30" width="250" height="250" rx="14" class="w"/>
+      <text x="370" y="58" class="t">wacrm service (our fork)</text>
+      <rect x="370" y="76" width="210" height="44" rx="8" class="bx"/><text x="382" y="103" class="t">Inbox, contacts, flows</text>
+      <rect x="370" y="130" width="210" height="44" rx="8" class="bx"/><text x="382" y="157" class="t">Public API /api/v1 + keys</text>
+      <rect x="370" y="184" width="210" height="44" rx="8" class="bx"/><text x="382" y="211" class="t">Webhook out + AI assistant</text>
+      <text x="382" y="258" class="s">One wacrm account per Halla customer</text>
+
+      <rect x="350" y="304" width="250" height="56" rx="10" class="bx"/><text x="370" y="329" class="t">Supabase (Postgres + auth)</text><text x="370" y="347" class="s">row-level security, encrypted tokens</text>
+
+      <rect x="690" y="30" width="200" height="86" rx="12" class="bx"/><text x="708" y="60" class="t">Meta WhatsApp</text><text x="708" y="78" class="t">Cloud API</text><text x="708" y="100" class="s">one WABA per customer</text>
+      <rect x="690" y="150" width="200" height="86" rx="12" class="bx"/><text x="708" y="180" class="t">AI provider</text><text x="708" y="198" class="s">OpenAI / Anthropic / Groq</text><text x="708" y="216" class="s">Arabic and English</text>
+      <rect x="690" y="270" width="200" height="90" rx="12" class="bx"/><text x="708" y="300" class="t">End customers</text><text x="708" y="318" class="s">callers and leads on</text><text x="708" y="334" class="s">their own WhatsApp</text>
+
+      <path d="M240 230 L350 150" class="ln" marker-end="url(#a)"/><text x="262" y="178" class="l">API + keys</text>
+      <path d="M350 205 L240 165" class="ln" marker-end="url(#a)"/><text x="272" y="205" class="l">signed webhooks</text>
+      <path d="M475 280 L475 304" class="ln" marker-end="url(#a)"/>
+      <path d="M600 100 L690 72" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+      <path d="M600 195 L690 195" class="ln" marker-end="url(#a)"/>
+      <path d="M790 116 L790 270" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+    </svg>
+    <figcaption>Halla owns customers, plans and AI agents. wacrm owns the WhatsApp conversation. Meta delivers messages to wacrm only. Klaros is not part of this.</figcaption>
+  </figure>
+  <p><b>Why a separate service?</b> wacrm is its own Next.js and Supabase application. Keeping it apart from the Halla gateway avoids a risky merge, lets each be deployed and rolled back on its own, and keeps wacrm's licence and upstream updates clean.</p>
+</section>
+
+<section id="design">
+  <h2>6. Integration design</h2>
+
+  <h3>6.1 Customer mapping</h3>
+  <ul>
+    <li>One Halla customer (organisation) maps to one wacrm account. The mapping (Halla organisation ID, wacrm account ID, WABA ID, status) lives in Halla.</li>
+    <li>Provisioning runs when a customer turns on the WhatsApp add-on: create the account, create a scoped API key, store it encrypted on the Halla side, then guide the customer through the Meta connection.</li>
+    <li>Each customer connects its <b>own</b> WhatsApp Business Account and number. A number can belong to only one wacrm account.</li>
+  </ul>
+
+  <h3>6.2 Arabic and right-to-left</h3>
+  <ul>
+    <li>Add an Arabic message catalogue next to the existing four and make the layout right-to-left. This is the largest piece of front-end work in the project.</li>
+    <li>Test names, numbers, dates and mixed Arabic and English text in the inbox, templates and automations.</li>
+    <li>Match Halla's look (fonts, colours) so the inbox feels like part of the product.</li>
+  </ul>
+
+  <h3>6.3 Sign-in</h3>
+  <ul>
+    <li><b>Phase 1:</b> a "WhatsApp" link in the Halla dashboard opens wacrm in a new tab, with wacrm invites for staff.</li>
+    <li><b>Later:</b> single sign-on. Needs a design review, because it touches authentication on both sides.</li>
+  </ul>
+
+  <h3>6.4 Data flow</h3>
+  <table>
+    <tr><th style="width:22%">Direction</th><th style="width:30%">What</th><th>How</th></tr>
+    <tr><td>Halla &rarr; wacrm</td><td>Create or update a contact; send an approved template (for example an appointment reminder)</td><td>wacrm public API with the customer's key; the template must already be approved by Meta</td></tr>
+    <tr><td>wacrm &rarr; Halla</td><td>Message received, new contact, conversation assigned or closed</td><td>Signed outgoing webhook to a Halla gateway endpoint, which records it and triggers Halla notifications and automations</td></tr>
+    <tr><td>Halla &rarr; staff</td><td>Urgent cases and escalations</td><td>Halla's existing alerts and email summaries</td></tr>
+  </table>
+  <p>Decide one owner per field. Halla owns the customer and plan; wacrm holds the conversation history.</p>
+
+  <h3>6.5 AI replies</h3>
+  <ul>
+    <li>Start with <b>AI draft only</b> (a human sends). Turn on auto-reply per customer after reviewing real conversations.</li>
+    <li>Test Arabic (Saudi and Gulf dialects) and English with each customer's own knowledge base. Anything outside it goes to a human.</li>
+    <li>Decide whether Halla's own AI agent or wacrm's assistant answers on WhatsApp. Two AIs answering the same chat would confuse customers.</li>
+  </ul>
+
+  <h3>6.6 Hosting and data</h3>
+  <ul>
+    <li>Decide the data region before the pilot. Halla's current position is: by default data runs on standard cloud infrastructure outside the UAE, and in-country storage is available where the law requires it. WhatsApp conversations should follow the same position, and the Supabase region should be chosen to match.</li>
+    <li>Use a dedicated Supabase project for wacrm. Do not point it at the Halla database.</li>
+    <li>Set our own base URL for invite links, remove the upstream promo banners and links, and keep the MIT licence file.</li>
+  </ul>
+</section>
+
+<section id="phases">
+  <h2>7. Delivery phases</h2>
+  <p>Effort is shown as relative size, not calendar promises. Each phase ends at a gate: stop or go.</p>
+
+  <div class="phase">
+    <div class="n">Phase 0<span>Spike &middot; small</span></div>
+    <div>
+      <b>Prove it works, and start Meta in parallel.</b>
+      <ul>
+        <li>Start Meta business verification now. It is the slowest step and does not depend on the spike.</li>
+        <li>Fork the repo, run it locally against a throwaway Supabase project and a Meta test number.</li>
+        <li>Run <code>npm audit</code> and a manual review of sign-in, API-key and webhook code.</li>
+        <li>Send and receive real messages; try a broadcast, an automation and an AI draft in Arabic and English.</li>
+      </ul>
+      <div class="done"><b>Gate:</b> messages flow both ways, no blocking security finding, Arabic AI quality is acceptable, and the Meta route is clear.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="n">Phase 1<span>Bridge and Arabic &middot; large</span></div>
+    <div>
+      <b>Make it Halla.</b>
+      <ul>
+        <li>Arabic catalogue and right-to-left layout; Halla branding and base URL.</li>
+        <li>Customer mapping and provisioning tied to the WhatsApp add-on.</li>
+        <li>Webhook receiver in the Halla gateway, with notifications.</li>
+        <li>Tests for provisioning, webhook signature checks and customer isolation.</li>
+      </ul>
+      <div class="done"><b>Gate:</b> an inbound WhatsApp message reaches the right Halla customer, Arabic displays correctly, and one customer cannot see another's data.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="n">Phase 2<span>Pilot &middot; medium</span></div>
+    <div>
+      <b>One live customer, human in the loop.</b>
+      <ul>
+        <li>Connect that customer's real WhatsApp Business number and get Arabic and English templates approved.</li>
+        <li>First use cases: appointment reminders, follow-ups and a shared inbox for staff.</li>
+        <li>AI in draft mode only. Review conversations weekly.</li>
+      </ul>
+      <div class="done"><b>Gate:</b> the customer uses it daily, no consent or compliance issues, message costs understood.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="n">Phase 3<span>Launch &middot; medium</span></div>
+    <div>
+      <b>Make it a product.</b>
+      <ul>
+        <li>Self-service activation inside the Halla onboarding wizard and updated pricing and website wording.</li>
+        <li>Usage and cost reporting, backups, monitoring and an upgrade routine for upstream releases.</li>
+        <li>Optional: single sign-on and auto-reply per customer.</li>
+      </ul>
+      <div class="done"><b>Gate:</b> a second customer can be added without engineering help.</div>
+    </div>
+  </div>
+</section>
+
+<section id="decisions">
+  <h2>8. Decisions needed</h2>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:38%">Decision</th><th>Why it matters</th><th style="width:14%">Owner</th></tr>
+    <tr><td>1</td><td>Which Meta business and developer account owns the Meta app, and who completes business verification? What exactly was refused so far?</td><td>Verification is required for production sending and can take time. It is outside our code.</td><td>Hk</td></tr>
+    <tr><td>2</td><td>Which Halla customer is the pilot, and which WhatsApp number does it use?</td><td>The number must not be tied to another provider and cannot be on two accounts.</td><td>Hk</td></tr>
+    <tr><td>3</td><td>Does wacrm replace, extend or sit beside the current WhatsApp add-on, and does the AED 150 price change?</td><td>Avoids two products and two AIs answering the same chat.</td><td>Hk</td></tr>
+    <tr><td>4</td><td>Hosting: Supabase hosted or self-hosted, region, and where the Next.js app runs</td><td>Sets cost, data residency and who maintains it.</td><td>Mohammed</td></tr>
+    <tr><td>5</td><td>AI provider and whose key pays</td><td>Controls cost, Arabic quality and the privacy position.</td><td>Hk</td></tr>
+    <tr><td>6</td><td>Who pays Meta's conversation and template fees, and are they passed through?</td><td>Part of the add-on price.</td><td>Hk</td></tr>
+    <tr><td>7</td><td>Who maintains the fork and merges upstream updates?</td><td>Pre-1.0 software with manual migrations needs an owner.</td><td>Mohammed</td></tr>
+    <tr><td>8</td><td>Written go-ahead for each infrastructure step (new services, databases, secrets, DNS)</td><td>Nothing is created until it is explicitly approved.</td><td>Mohammed</td></tr>
+  </table>
+</section>
+
+<section id="risks">
+  <h2>9. Risks and mitigations</h2>
+  <table>
+    <tr><th style="width:24%">Risk</th><th style="width:12%">Level</th><th>Mitigation</th></tr>
+    <tr><td>Meta approval not obtained</td><td><span class="tag no">High</span></td><td>Start verification now, find out what was refused, and keep all customer-facing WhatsApp wording unchanged until approved.</td></tr>
+    <tr><td>Arabic and right-to-left support missing in wacrm</td><td><span class="tag no">High</span></td><td>Budget it as the largest front-end task. Test early in the spike with real Arabic text, and keep Arabic changes in separate commits.</td></tr>
+    <tr><td>Customer conversations and personal data in WhatsApp</td><td><span class="tag mid">Medium</span></td><td>Choose the data region early, follow Halla's published data position, collect consent and honour opt-outs, and review local rules in the UAE and Saudi Arabia with counsel before the pilot.</td></tr>
+    <tr><td>Meta rules: template approval, the 24-hour reply window, message pricing</td><td><span class="tag mid">Medium</span></td><td>Learn them in Phase 0. Design flows around approved templates. Show costs to the customer.</td></tr>
+    <tr><td>Pre-1.0 software and one main maintainer</td><td><span class="tag mid">Medium</span></td><td>Pin a release, keep our patches small, test upstream updates on staging, keep an exit path (data is in our own Supabase).</td></tr>
+    <tr><td>Unreviewed code and dependencies</td><td><span class="tag mid">Medium</span></td><td>Dependency audit and a manual security review of auth, API keys and webhooks in Phase 0. Secrets only in environment settings.</td></tr>
+    <tr><td>Two AIs or two inboxes for one WhatsApp number</td><td><span class="tag mid">Medium</span></td><td>Decide in advance which system answers; test handoff between them.</td></tr>
+    <tr><td>Fork drift</td><td><span class="tag ok">Low to medium</span></td><td>Prefer configuration and the public API over editing upstream code.</td></tr>
+  </table>
+</section>
+
+<section id="acceptance">
+  <h2>10. Acceptance checks</h2>
+  <ul>
+    <li>An inbound WhatsApp message appears in the inbox, and a reply reaches the customer's phone.</li>
+    <li>The same message reaches the correct Halla customer exactly once.</li>
+    <li>A webhook with a bad signature is rejected; a second customer's API key cannot read the first customer's contacts.</li>
+    <li>Halla sends an approved Arabic template through the API and delivery status comes back.</li>
+    <li>Arabic text, names, numbers and mixed Arabic and English display correctly right-to-left in the inbox and templates.</li>
+    <li>AI draft mode produces a draft only, and an out-of-scope question is handed to a human.</li>
+    <li>No upstream branding, promo links or <code>wacrm.tech</code> invite links remain in customer-facing screens.</li>
+    <li>Klaros contains no WhatsApp feature, link or wording.</li>
+    <li>Backups and a restore test pass for the wacrm database.</li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>11. Next steps</h2>
+  <ol>
+    <li><b>Find out what Meta refused</b> and start or resume business verification (decision 1).</li>
+    <li><b>Your yes</b> to Phase 0, plus a name for the fork and a place for it. I will not create repositories, services or accounts until you say so.</li>
+    <li>I run Phase 0 locally on a test number and report back with the gate result and a go or no-go recommendation.</li>
+  </ol>
+  <div class="callout warn">
+    <strong>What this plan does not claim</strong>
+    The code was read, not run. Effort sizes are relative, not quotes. Meta fees, verification time, Arabic AI quality and the legal requirements for WhatsApp messaging in the Gulf are not assessed here and must be confirmed.
+  </div>
+</section>
+
+<footer>
+  Halla AI &middot; WhatsApp Conversations integration plan &middot; 8 December 2026 &middot; Source reviewed: github.com/ArnasDon/wacrm (MIT licence). Internal draft, not for client distribution.
+</footer>
+
+</main>
+</body>
+</html>

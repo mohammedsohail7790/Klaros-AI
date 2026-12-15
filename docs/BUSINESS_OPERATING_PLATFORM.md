@@ -167,3 +167,20 @@ See `AI_WORKFORCE_INTEGRATION_BOUNDARY.md` ("Real Halla integration"). With `WOR
 screens show the tenant's real connection (connect, health, send business context, agents), lead detail can send a lead to
 Halla and ask it to call, signed Halla events update leads and run the tenant's workflows, and Launch Readiness, the Business
 Map and Business Home report exactly what the backend's real health request returned.
+
+## 18. Medical Tourism pilot foundation
+
+The first business pilot (Medical Tourism) adds a derived pilot-stage model, a deterministic safety classifier and qualification policy (vertical overrides registered through
+generic hooks, so other verticals are unchanged), consent-gated health information, a provider-mapping rule for Halla-confirmed appointments, knowledge templates with
+provenance, and pilot dashboard metrics. See `MEDICAL_TOURISM_PILOT.md` — including what Klaros enforces versus what only Halla controls.
+
+## 19. Dropshipping pilot foundation
+
+The second business pilot (Dropshipping) adds a catalogue / supplier / enquiry / order / shipment / return domain with real row-level security, a derived 15-stage model, a deterministic
+commerce safety policy and qualification policy (registered through the same generic hooks), records-only payment / fulfillment / refund workflows, a labelled mock fulfillment adapter,
+knowledge templates with provenance, and a dashboard that labels every figure REAL, UNAVAILABLE or MOCKED. See `DROPSHIPPING_PILOT.md` — including the production-readiness blockers.
+
+## 20. Pilot activation
+
+A generic, vertical-agnostic layer (`pilot_activation.py`, `/api/v1/pilots`, `/pilots`) reports each pilot's readiness across six dimensions (engineering, business data, knowledge, workforce, integrations, production) as READY / BLOCKED / NOT_READY / DEMO_ONLY, with a reason for everything that is not READY, creates a clearly-marked LOCAL SYNTHETIC demo, and lists the production blockers. Business Builder carries each enabled module's pilot summary and business chain. See `PILOT_ACTIVATION.md`.
+

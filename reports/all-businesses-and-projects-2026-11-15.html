@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everything: businesses, platforms and projects, where each stands</title>
+<style>
+body{font:16px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f;max-width:960px;margin:32px auto;padding:0 20px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:22px;margin:44px 0 8px;padding-bottom:6px;border-bottom:2px solid #e6e6ea}h3{font-size:17px;margin:22px 0 6px}
+.sub{color:#6b6b70;margin-bottom:20px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e6e6ea;vertical-align:top}
+th{font-size:13px;color:#6b6b70;font-weight:600;background:#fafafb}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ok{background:#e3f6e8;color:#14683a}.part{background:#fff3d6;color:#8a5a00}.bad{background:#fde3e1;color:#8c1d14}.ppl{background:#e8eaf6;color:#303f9f}.na{background:#eee;color:#555}
+.box{background:#f6f6f8;border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:#fff7e6;border-left:4px solid #e0a100;border-radius:6px;padding:12px 16px;margin:14px 0}
+.fix{background:#fdecea;border-left:4px solid #c0392b;border-radius:6px;padding:12px 16px;margin:14px 0}
+ol li,ul li{margin:5px 0}
+code{background:#f1f1f4;padding:1px 5px;border-radius:4px;font-size:14px}
+nav a{margin-right:12px;font-size:14px}
+@media(max-width:760px){table{font-size:14px}}
+@media print{body{margin:0}h2{break-after:avoid}tr{break-inside:avoid}}
+</style></head><body>
+
+<h1>Everything: businesses, platforms and projects</h1>
+<div class="sub">15 November 2026. What each thing is, what is real, what is missing, what to do next. Built from the code, my notes, and live checks run today. Replaces the earlier three-business report.</div>
+
+<div class="fix"><b>Correction to my earlier report.</b> I said Clean Room had no working site and that its domain did not resolve. I was checking the wrong spelling. Clean Room is your dropshipping store on Klaros, at <b>yourcleanroom.com</b> ("your", not "you"), and it is live. The shop itself is closed and has no products yet. Section 5 has the real picture.</div>
+
+<nav><a href="#map">Map</a><a href="#klaros">Klaros</a><a href="#halla">Halla AI</a><a href="#medluxe">MedLuxe</a><a href="#cleanroom">Clean Room</a><a href="#other">Other projects</a><a href="#across">Across everything</a><a href="#plan">Plan</a><a href="#questions">Questions</a></nav>
+
+<div class="box"><b>The short version.</b>
+<ul>
+<li><b>Two live businesses run on Klaros:</b> MedLuxe Travel (medical tourism) and Clean Room (a pantry-staples dropshipping store). Both sites load. Neither has earned money yet: MedLuxe has no signed hospital, Clean Room has no products.</li>
+<li><b>Halla AI</b> is a separate product with Hk. It is the most complete: three services built and live, but never proven with a real call or a real payment.</li>
+<li><b>Five more projects</b> sit on your Desktop: GCO, IST Health, KBN University helpdesk, CapitalistDomains AI sales layer, and Friday. Two were worked on today.</li>
+<li><b>The common gap is the same everywhere:</b> a lot is built, very little is proven with real customers, real money or real traffic. One real test per business is worth more than another feature.</li>
+</ul></div>
+
+<h2 id="map">Map of everything</h2>
+<table>
+<tr><th>Name</th><th>What it is</th><th>Status today</th><th>Needs next</th></tr>
+<tr><td><b>Klaros</b></td><td>Shared multi-tenant platform with an AI team per business</td><td><span class="tag ok">Live, healthy</span></td><td>Merge the two deploy branches, keep hosting costs in check</td></tr>
+<tr><td><b>Halla AI</b></td><td>AI receptionist, AI automation, AI consultancy (with Hk)</td><td><span class="tag part">Live, not proven</span></td><td>Twilio top-up, a real call, a real payment, Hk's decisions</td></tr>
+<tr><td><b>MedLuxe Travel</b></td><td>Medical tourism concierge, a Klaros tenant</td><td><span class="tag part">Live, no revenue path yet</span></td><td>One signed hospital, soften unverified claims</td></tr>
+<tr><td><b>Clean Room store</b></td><td>Shelf-stable groceries, dropshipping, a Klaros tenant</td><td><span class="tag part">Live front page, shop closed</span></td><td>Suppliers, products, a real test order, open the shop</td></tr>
+<tr><td><b>Clean Room LLC (dba Vertex Connect)</b></td><td>North Carolina company named as owner of the Halla AI brand</td><td><span class="tag na">Legal entity</span></td><td>Confirm it is the contracting entity for Halla</td></tr>
+<tr><td><b>GCO</b></td><td>Conversation operations platform for operators with an AI copilot</td><td><span class="tag part">Built, first-client-ready</span></td><td>A real client and their integration details</td></tr>
+<tr><td><b>IST Health</b></td><td>Hospital management system for Qatar</td><td><span class="tag part">Built, tested, active today</span></td><td>Host, clinical review, a demo hospital</td></tr>
+<tr><td><b>KBN University AI helpdesk</b></td><td>Grounded Q&amp;A chatbot for Khaja Bandanawaz University</td><td><span class="tag part">Deploying to Vercel today</span></td><td>Finish launch, check answers with the university</td></tr>
+<tr><td><b>CapitalistDomains AI sales layer</b></td><td>Chat assistant that matches buyers to 20 domains</td><td><span class="tag part">MVP, not production ready</span></td><td>The client's real data and a decision</td></tr>
+<tr><td><b>Friday</b></td><td>Python agent workspace (api, web, services, 16 phases)</td><td><span class="tag na">Paused since 1 Sep</span></td><td>You decide: continue or park</td></tr>
+<tr><td><b>Outreach files</b></td><td>Dubai automation playbook, AI sales prospects, GCO LinkedIn outreach</td><td><span class="tag part">In progress</span></td><td>Replies, follow-ups, one offer per audience</td></tr>
+</table>
+
+<!-- ============ KLAROS ============ -->
+<h2 id="klaros">1. Klaros: the platform behind MedLuxe and Clean Room</h2>
+<p><b>What it is.</b> One product for many businesses. A business is a "tenant", a private workspace with its own website, leads, approvals and a crew of AI agents (lead responder, booking, billing, collections, growth, retention, outreach runner and more). Verticals such as medical tourism and dropshipping are plugged in as extensions, so the core never names a specific business. Frontend on Vercel (meetklaros.com), backend on Render (klaros-backend), database on Neon (paid Build plan, $10 a month).</p>
+
+<h3>Live checks run today</h3>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>meetklaros.com</td><td><span class="tag ok">200 OK</span></td></tr>
+<tr><td>Backend /health and /ready</td><td><span class="tag ok">Ready</span> database, migrations, Redis and credential encryption OK, event worker heartbeat about 11 seconds old</td></tr>
+<tr><td>Code size</td><td>431 commits on main, 131 backend services, about 30 frontend areas (leads, approvals, agents, automations, website, finance, medical tourism, dropshipping, workforce and more)</td></tr>
+</table>
+
+<h3>How a new business is added</h3>
+<ol>
+<li>Create the tenant, then set up its plan and checklist.</li>
+<li>Provision the AI crew (generic crew plus any vertical crew, for example three extra agents for medical tourism).</li>
+<li>Upload and publish a static website, then attach the domain: a CNAME to Vercel and a TXT record for ownership, added by whoever holds the GoDaddy login.</li>
+<li>Connect email through Brevo, then run the business from leads, replies and approvals. Sending and publishing wait for a person.</li>
+</ol>
+
+<h3>What Klaros is lacking</h3>
+<table>
+<tr><th>#</th><th>Gap</th><th>Why it matters</th></tr>
+<tr><td>1</td><td><b>Two deploy branches that have drifted.</b> Production backend deploys from <code>deploy/klaros-halla</code>, the frontend from <code>main</code>. Today main has 18 commits that deploy lacks and deploy has 14 that main lacks.</td><td>Easy to ship half a fix, and anyone reading main sees an incomplete picture. Needs a clean merge in both directions.</td></tr>
+<tr><td>2</td><td><b>One email sender for the whole backend.</b> The sender and reply domain are global and set to MedLuxe's. Clean Room mail goes out from the shared sender (info@yourcleanroom.com is shown as a contact on the site, but the sender setting is not per tenant).</td><td>Each business should send from its own address. This needs a small, generic code change.</td></tr>
+<tr><td>3</td><td><b>Crew drift.</b> Existing agents keep the tools and instructions they were created with when platform defaults change. Five MedLuxe agents broke this way on 27 Oct.</td><td>Needs an "update crew" step or a drift check.</td></tr>
+<tr><td>4</td><td><b>The AI-provider allowlist and model.</b> OpenAI is allowed per tenant by an environment setting. A stronger model needs a key on Render.</td><td>Your call, cost and privacy trade-off.</td></tr>
+<tr><td>5</td><td><b>No platform-wide view.</b> There is no admin screen counting tenants or showing hosting use. A true tenant count needs a database query.</td><td>Needed before selling it as a "one-man show" product to others.</td></tr>
+<tr><td>6</td><td><b>Claims of "fully automated" are ahead of the product.</b> Outreach sending is off, marketing has no ad connections, finance tracks commission only.</td><td>Don't promote it as fully automated yet.</td></tr>
+<tr><td>7</td><td><b>Unmerged branches and a dirty local checkout.</b> About 50 files are modified locally and many feature branches remain.</td><td>Risk of lost work or the wrong thing shipping. A clean-up pass would help.</td></tr>
+</table>
+
+<h3>What to do</h3>
+<ol>
+<li><b>You:</b> merge main into the deploy branch and the reverse so both match, then deploy backend first, then frontend. I can prepare the compare links.</li>
+<li><b>Me, after your go:</b> make the email sender per tenant so Clean Room can send as itself.</li>
+<li><b>Me:</b> add a crew update step so existing agents pick up new tools.</li>
+<li><b>You:</b> run one count of tenants in the Neon console and tell me the number, so the report can show it.</li>
+</ol>
+
+<!-- ============ HALLA ============ -->
+<h2 id="halla">2. Halla AI (with Hk)</h2>
+<p><b>What it is.</b> A GCC-focused company with three services: an AI receptionist that answers calls in Arabic and English, ready-made and custom AI automation, and an AI consultancy that starts with a paid audit (AED 5,000) and leads to build projects and monthly support. It has its own code (repo Middle-East): website and dashboard on Vercel, gateway on Render (about $24 a month), Supabase, Twilio, Stripe. Hk handles the business side and social promotion.</p>
+
+<h3>Live checks run today</h3>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>www.hallaai.com/en</td><td><span class="tag ok">200 OK</span></td></tr>
+<tr><td>gateway.hallaai.com/health</td><td><span class="tag ok">200 OK</span></td></tr>
+</table>
+
+<h3>Status by service</h3>
+<table>
+<tr><th>Service</th><th>Status</th><th>What is real</th><th>What is missing</th></tr>
+<tr><td><b>AI receptionist</b></td><td><span class="tag part">Built, no real call yet</span></td><td>Voice calls, dialects, language detection, Calendly/Google/Outlook booking, owner-set qualifying questions, answer-based scoring, summaries, CRM links, transfer, WhatsApp agent code, plans.</td><td>No real call through the live system. WhatsApp waits on Meta. Claimable numbers are US only. Billing built but off.</td></tr>
+<tr><td><b>AI automation</b></td><td><span class="tag part">Five built, one proven</span></td><td>CRM push, missed-call email, hot-lead alert, Google Sheets, document reading, with settings, ask-first approvals and a run log.</td><td>Only five, not a large library. Four are untested with real connections. Missed-call callback set on one of four numbers.</td></tr>
+<tr><td><b>AI consultancy</b></td><td><span class="tag ok">Live to payment</span></td><td>Fit check, questionnaire, AI-drafted audit, Arabic PDF, payment link, proposals, projects with a client status page, support plans, team screens.</td><td>No real audit payment, PDF delivery or refund tested. No real clients.</td></tr>
+</table>
+
+<h3>What Halla is lacking</h3>
+<table>
+<tr><th>#</th><th>Gap</th></tr>
+<tr><td>1</td><td><b>Nothing proven with real money or a real call.</b> This is the biggest gap.</td></tr>
+<tr><td>2</td><td><b>Site promises with nothing behind them:</b> Enterprise plan, 99.9% uptime guarantee, UAE data hosting, WhatsApp add-on. Hosting is a single US region. Hk must say build or remove.</td></tr>
+<tr><td>3</td><td><b>Twilio balance showed -$8.73</b>, which can block calls. Hk was told to top up.</td></tr>
+<tr><td>4</td><td><b>Stripe billing webhook not proven</b> with a real event. The audit webhook needs three more events turned on.</td></tr>
+<tr><td>5</td><td><b>Missed-call email not switched on.</b> Callback changed on +1 978 675 3843 only; three other numbers unchanged.</td></tr>
+<tr><td>6</td><td><b>No customers and no pipeline yet.</b> Promotion is Hk's job and has only just started.</td></tr>
+<tr><td>7</td><td><b>Thin hosting.</b> A load test on 13 Nov slowed production for about ten minutes. Render auto-deploy does not fire, so every release needs you.</td></tr>
+<tr><td>8</td><td><b>Demo and test data still in production</b> (TEST Wizard Check tenant, screenshot demo chats, a test alert and question).</td></tr>
+<tr><td>9</td><td><b>Sample audit not cleared for public use.</b> Its footer names "Clean Room LLC (dba Vertex Connect)".</td></tr>
+</table>
+
+<h3>What to do, in order</h3>
+<table>
+<tr><th>Step</th><th>Who</th><th>Action</th></tr>
+<tr><td>1</td><td>You or Hk</td><td>Top up Twilio. Then I switch on "Email me about missed calls" for Glow Clinic and you ring 3843 and let it ring out.</td></tr>
+<tr><td>2</td><td>Hk</td><td>Decide build or remove for Enterprise, 99.9% uptime, UAE hosting, WhatsApp add-on. Pick the first industry.</td></tr>
+<tr><td>3</td><td>You or Hk</td><td>Send one Stripe test event (<code>invoice.paid</code>), then enable the three audit events. I check the logs.</td></tr>
+<tr><td>4</td><td>Both</td><td>One real audit payment and a refund to prove the paid path.</td></tr>
+<tr><td>5</td><td>Me, after your yes</td><td>Set the callback on the other three numbers once step 1 works.</td></tr>
+<tr><td>6</td><td>Hk</td><td>Instagram videos, first industry, first ten conversations. Getting a client now matters more than new features.</td></tr>
+<tr><td>7</td><td>You</td><td>Clean up demo data, reconnect Render to GitHub, confirm the sample audit footer.</td></tr>
+</table>
+
+<!-- ============ MEDLUXE ============ -->
+<h2 id="medluxe">3. MedLuxe Travel (on Klaros)</h2>
+<p><b>What it is.</b> A medical tourism concierge for US patients: dental, hair transplant and aesthetic surgery in Turkey, Thailand, South Korea and China. It earns a referral fee from partner hospitals and passes a share back to the patient. Hk owns hospital outreach. It runs as a Klaros tenant, with its site managed from the Website page in the owner login.</p>
+
+<h3>Live checks run today</h3>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>www.medluxetravel.com</td><td><span class="tag ok">200 OK</span> editorial site (version 19), about 2 seconds</td></tr>
+<tr><td>Sitemap</td><td><span class="tag ok">27 pages</span></td></tr>
+</table>
+
+<h3>What is real</h3>
+<table>
+<tr><th>Area</th><th>Status</th><th>Detail</th></tr>
+<tr><td>Website</td><td><span class="tag ok">Live</span></td><td>Treatments, destinations, hospitals, guides, US page, privacy and terms. Domain verified.</td></tr>
+<tr><td>Lead capture</td><td><span class="tag ok">Works</span></td><td>Form posts with consent, a lead lands in the CRM.</td></tr>
+<tr><td>AI team</td><td><span class="tag part">About 25 of 26 on</span></td><td>Booking Coordinator is off on purpose. A clinic reply with real tool steps has not been proven on a real qualified lead.</td></tr>
+<tr><td>Hospital outreach</td><td><span class="tag part">Built, off</span></td><td>Engine, reply classifier, safety checks, hourly runner. Nothing sends until a person presses Go live (needs seven shadow days, 20 reviewed drafts, SPF/DKIM).</td></tr>
+<tr><td>Billing</td><td><span class="tag ok">Off by design</span></td><td>Klaros is internal; no trials or subscriptions.</td></tr>
+</table>
+
+<h3>What MedLuxe is lacking</h3>
+<table>
+<tr><th>#</th><th>Gap</th></tr>
+<tr><td>1</td><td><b>No verified hospital</b> (0 of 37 clinics). Nine tier-1 contacts are entered, nothing sent. No signed referral agreement means no revenue path.</td></tr>
+<tr><td>2</td><td><b>Home page claims "Verified hospitals" and "50 to 70% saving"</b> with nothing behind either. Medical claims carry legal and trust risk.</td></tr>
+<tr><td>3</td><td><b>No commission terms, sender identity or postal address</b> for outreach (Hk's side).</td></tr>
+<tr><td>4</td><td><b>No real patient yet.</b> All leads are tests (marked Lost).</td></tr>
+<tr><td>5</td><td><b>No traffic plan.</b> Search Console needs a TXT record at GoDaddy; no ads connected; the Marketing page still shows generic metrics.</td></tr>
+<tr><td>6</td><td><b>Small data mess:</b> a duplicate "Dental" procedure that cannot be deleted in the app, and leftover test leads.</td></tr>
+</table>
+<p><span class="tag ok">Resolved since my last note:</span> the event-worker throttle and booking-availability fixes from the 27 Oct Neon outage are already in the deploy branch (checked today).</p>
+
+<h3>What to do, in order</h3>
+<table>
+<tr><th>Step</th><th>Who</th><th>Action</th></tr>
+<tr><td>1</td><td>Hk</td><td>Get one hospital to agree to referral terms in writing.</td></tr>
+<tr><td>2</td><td>You</td><td>Decide on the home-page claims. I can prepare version 20 for you to publish.</td></tr>
+<tr><td>3</td><td>Hk, then me</td><td>Sender name, address and terms set; I run the shadow week and go-live checks; a person presses Go live.</td></tr>
+<tr><td>4</td><td>You</td><td>Search Console: add the TXT record, submit the sitemap.</td></tr>
+<tr><td>5</td><td>Me</td><td>One realistic test lead end to end, then delete test leads.</td></tr>
+</table>
+
+<!-- ============ CLEAN ROOM ============ -->
+<h2 id="cleanroom">4. Clean Room store (on Klaros)</h2>
+<p><b>What it is.</b> A dropshipping store selling shelf-stable groceries ("pantry staples, delivered") anywhere in the continental US. Orders ship straight from the supplier. Payment happens on Stripe's own page, with sales tax collected by Stripe Tax and shipping priced by the weight of the order. Runs on Klaros as the dropshipping vertical; store at <b>www.yourcleanroom.com</b> with a welcome page and a shop at <code>/store</code>.</p>
+
+<h3>Live checks run today</h3>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>www.yourcleanroom.com</td><td><span class="tag ok">200 OK</span> on Vercel. Welcome page shows how it works, a contact form and info@yourcleanroom.com.</td></tr>
+<tr><td>Sitemap and robots</td><td><span class="tag ok">Live</span> (home and /store)</td></tr>
+<tr><td>Shop (/store)</td><td><span class="tag bad">Closed</span> shows "The store is not open yet. We are getting the shelves ready."</td></tr>
+<tr><td>Products</td><td><span class="tag bad">None visible</span> "The shelves are being stocked."</td></tr>
+<tr><td>youcleanroom.com (my earlier spelling)</td><td><span class="tag na">Not a real domain</span> wrong spelling on my side and in an older runbook</td></tr>
+</table>
+
+<h3>What is built</h3>
+<table>
+<tr><th>Area</th><th>Status</th></tr>
+<tr><td>Storefront (shop, product, basket, checkout, order pages, premium design, welcome page)</td><td><span class="tag ok">Built, merged</span></td></tr>
+<tr><td>Stripe checkout, Stripe Tax, weight-based shipping tiers, too-heavy notice</td><td><span class="tag part">Built, no real order tested</span></td></tr>
+<tr><td>Supplier work queue (CSV download), daily stock and price sync from a CSV feed, unpaid-order reminder emails, daily owner summary with margin</td><td><span class="tag part">Built, untested with real data</span></td></tr>
+<tr><td>"Where is my order" lookup (proof-gated) for an AI helper or Halla</td><td><span class="tag part">Built</span></td></tr>
+<tr><td>Contact form that turns enquiries into leads</td><td><span class="tag part">Built, one real enquiry not confirmed</span></td></tr>
+<tr><td>Search-engine files (sitemap, robots, product data)</td><td><span class="tag ok">Live</span></td></tr>
+</table>
+
+<h3>What Clean Room is lacking</h3>
+<table>
+<tr><th>#</th><th>Gap</th><th>Why it matters</th></tr>
+<tr><td>1</td><td><b>No supplier and no products.</b> The shop cannot open without a real catalogue, supplier costs and stock.</td><td>This is the business. Everything else is ready around an empty shelf.</td></tr>
+<tr><td>2</td><td><b>No real order has gone through</b> (checkout, Stripe, tax, supplier order, tracking, delivery).</td><td>A dropshipping store lives or dies on fulfilment. Prove one order end to end first.</td></tr>
+<tr><td>3</td><td><b>Fulfilment is manual.</b> The pilot design records orders and tracking entered by staff. No supplier integration or live carrier tracking.</td><td>Fine for the first orders, painful beyond ten a day.</td></tr>
+<tr><td>4</td><td><b>Email.</b> Customer order, shipping and refund notifications and the shared sender (see Klaros gap 2). Mail may go from MedLuxe's sender.</td><td>Customers need a clear confirmation from Clean Room itself.</td></tr>
+<tr><td>5</td><td><b>Legal and policy text</b> (returns, shipping, privacy, consent wording) needs business and legal review. Food has extra rules (labels, shelf-life, allergens, state sales tax).</td><td>Required before taking real money.</td></tr>
+<tr><td>6</td><td><b>No traffic.</b> No ads, search tuning or email list.</td><td>An open shop with no visitors earns nothing.</td></tr>
+<tr><td>7</td><td><b>The pilot document is partly out of date.</b> It still lists "no payment provider" and "not deployed" as blockers, but Stripe checkout and the live site have since been built.</td><td>Needs a refresh so the real blockers are listed.</td></tr>
+</table>
+
+<h3>What to do, in order</h3>
+<table>
+<tr><th>Step</th><th>Who</th><th>Action</th></tr>
+<tr><td>1</td><td>You</td><td>Choose a supplier or marketplace and a first set of 10 to 20 products with cost, weight, shelf-life and photos.</td></tr>
+<tr><td>2</td><td>Me</td><td>Load the catalogue, set shipping tiers and margin, check the tax setup in Stripe.</td></tr>
+<tr><td>3</td><td>Both</td><td>Place one real low-value order yourself, fulfil it through the supplier, track it to your door, refund if needed.</td></tr>
+<tr><td>4</td><td>Me</td><td>Per-tenant email sender, order confirmation and shipping emails.</td></tr>
+<tr><td>5</td><td>You</td><td>Legal review of policies; confirm you hold the right permissions and tax registration to sell food online.</td></tr>
+<tr><td>6</td><td>You</td><td>Press "open the shop", then start with a small test audience before any ads.</td></tr>
+</table>
+
+<h3>Clean Room LLC (dba Vertex Connect)</h3>
+<p>This is the company named in Halla AI's terms of use, privacy page and audit PDF footer as the owner of the Halla AI brand, registered in North Carolina. I cannot see its registration, bank or tax state. Open item: confirm it is the right entity to sign Halla clients and take Stripe payments, and that the "Powered by Clean Room LLC (dba Vertex Connect)" wording should be public. If the Clean Room store is also run by this company, say so and I'll show it as one company.</p>
+
+<!-- ============ OTHER ============ -->
+<h2 id="other">5. Other projects on your Desktop</h2>
+
+<h3>GCO: conversation operations platform</h3>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>What it is</td><td>Multi-tenant platform that connects international dating apps to human conversation operators, with an AI copilot that suggests replies for human review (it never auto-sends in version 1).</td></tr>
+<tr><td>State</td><td><span class="tag part">Production-hardened V1, first-client-ready.</span> 61 automated tests pass, load tested to 1,000 messages a minute. Last commit 14 Nov; 26 files are uncommitted.</td></tr>
+<tr><td>Lacking</td><td>A real client. Real integration is <b>blocked</b>: only a development mock adapter exists, and 18 items are needed from the client first. A database restore has never been performed. No third-party security audit. Ticket reuse within 30 seconds accepted as low risk.</td></tr>
+<tr><td>Do next</td><td>Commit the 26 files. Keep outreach going (LinkedIn invites for Cristian's target list; one prospect declined, many requests still pending). Prepare a demo checklist and the first-client call.</td></tr>
+</table>
+
+<h3>IST Health: hospital management for Qatar</h3>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>What it is</td><td>A complete hospital system (outpatient, emergency, inpatient, ICU, theatre, lab, radiology, blood bank, pharmacy, billing and insurance, HR) in English and Arabic.</td></tr>
+<tr><td>State</td><td><span class="tag part">Built and heavily tested.</span> Last commit 15 Nov. Software items on the go-live list are done: crash and restore drills, roles and MFA, 10 roles by 26 screens by 147 record types audited, 217 end-to-end tests passed locally.</td></tr>
+<tr><td>Lacking</td><td>Not hosted: server, DNS, encrypted disk, off-site backups, alerts. <b>Needs people:</b> clinical safety review of allergy, interaction and early-warning rules, and a hospital-specific setup (price lists, forms, shifts). Demonstration drug and diagnosis lists must be replaced with approved ones.</td></tr>
+<tr><td>Do next</td><td>Create the client demo hospital, get a clinical lead to review, provision a staging host, then run the end-to-end suite there. Do not enter real patient data before the clinical review.</td></tr>
+</table>
+
+<h3>KBN University AI helpdesk</h3>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>What it is</td><td>Source-grounded chatbot for Khaja Bandanawaz University: retrieval over the university's records, a fixed fallback when records do not support an answer, citations, chat history.</td></tr>
+<tr><td>State</td><td><span class="tag part">Launching today.</span> Several Vercel fixes were merged on 15 Nov (the bundle was over the 500 MB limit and was fixed). A probe of the Vercel address returned 200. Seven files are uncommitted.</td></tr>
+<tr><td>Lacking</td><td>The answers have not been checked by the university. Free hosted pieces (Groq, Neon) have limits. A redesign proposal exists but is not applied.</td></tr>
+<tr><td>Do next</td><td>Commit the uncommitted files, test 20 real questions with the university, and agree who maintains the knowledge base.</td></tr>
+</table>
+
+<h3>CapitalistDomains AI sales layer</h3>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>What it is</td><td>An assistant that learns what a buyer is building, matches 20 curated domains, explains why, qualifies the lead and hands the team a structured enquiry, with funnel analytics.</td></tr>
+<tr><td>State</td><td><span class="tag part">MVP, ready for onboarding, not production ready.</span> Last commit 6 Oct. The seeded domains are invented samples. A proposal PDF exists.</td></tr>
+<tr><td>Lacking</td><td>The client's real 20 domains, a decision from the contact (Michal Doubek: a check-in DM on 20 Oct got no reply; a value-led message was planned), a demo link or video.</td></tr>
+<tr><td>Do next</td><td>Send the planned follow-up with a short demo video. If no answer, park it.</td></tr>
+</table>
+
+<h3>Friday</h3>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>What it is</td><td>A Python workspace with api and web apps and services for agents, analytics, clients, commitments and context, documented through 16 phases including prompt generation.</td></tr>
+<tr><td>State</td><td><span class="tag na">Paused.</span> Last commit 1 Sep, nothing uncommitted.</td></tr>
+<tr><td>Do next</td><td>Decide whether it is a product, a learning project, or something to fold into Klaros. I did not run it.</td></tr>
+</table>
+
+<h3>Outreach and prospect files</h3>
+<ul>
+<li><b>Dubai automation playbook:</b> 17 prospects with buying signals. The market hook is Dubai's two-year agentic-AI programme. A second batch of LinkedIn invites went out 26 Oct, all pending. Follow up only after acceptance, with a specific 3 to 6 week pilot idea.</li>
+<li><b>AI sales layer prospects:</b> a list with an outreach log for domain brokers.</li>
+<li><b>Website and legal folders:</b> Halla site files, the three legal pages, and MedLuxe site copies (the live site is what counts).</li>
+</ul>
+
+<!-- ============ ACROSS ============ -->
+<h2 id="across">6. Across everything</h2>
+<table>
+<tr><th>Theme</th><th>What it means</th></tr>
+<tr><td>Too many open fronts for two people</td><td>Nine projects plus two live businesses. Hk said on 6 Nov that two people on three services was spreading thin. The same applies across all of this.</td></tr>
+<tr><td>Built a lot, proven little</td><td>Halla, MedLuxe and Clean Room all have far more built than tested with real customers, money or visitors.</td></tr>
+<tr><td>Customers are the bottleneck</td><td>Halla needs clients, MedLuxe needs a hospital, Clean Room needs products, GCO needs a first client.</td></tr>
+<tr><td>You are the single point for deploys and logins</td><td>Render auto-deploy is broken for Halla, Klaros needs a manual merge to the deploy branch, GoDaddy and Stripe sign-ins are yours or Hk's.</td></tr>
+<tr><td>Costs to watch</td><td>Twilio balance (negative), Neon Build $10 a month, Halla Render about $24 a month, Klaros Render in Hk's workspace, domains.</td></tr>
+<tr><td>Uncommitted work</td><td>26 files in GCO, 7 in KBN, 2 in IST Health, about 50 in the Klaros checkout. Commit or branch them so nothing is lost.</td></tr>
+</table>
+
+<h2 id="plan">7. Suggested order for the next two weeks</h2>
+<table>
+<tr><th>When</th><th>What</th><th>Why first</th></tr>
+<tr><td>This week</td><td>Top up Twilio, run the real missed-call test, send one Stripe test event.</td><td>Cheap, and turns "built" into "proven" for Halla.</td></tr>
+<tr><td>This week</td><td>Merge Klaros main and deploy branches; commit loose work in GCO, KBN, IST Health.</td><td>Removes the risk of losing or half-shipping work.</td></tr>
+<tr><td>This week</td><td>Choose a Clean Room supplier and 10 to 20 products.</td><td>Nothing else about the store matters until it has shelves.</td></tr>
+<tr><td>Next week</td><td>Clean Room: one real order end to end. MedLuxe: soften unverified claims or secure a hospital.</td><td>First real proof for both Klaros businesses.</td></tr>
+<tr><td>Next week</td><td>Halla: real audit payment and refund; Hk's decisions on Enterprise, uptime and UAE hosting.</td><td>Closes the biggest open promises.</td></tr>
+<tr><td>Then</td><td>Per-tenant email sender, crew update step, KBN and IST Health hand-over, decide on Friday.</td><td>Platform polish once the businesses move.</td></tr>
+</table>
+
+<h2 id="questions">8. Questions for you</h2>
+<table>
+<tr><th>#</th><th>Question</th></tr>
+<tr><td>1</td><td>Clean Room store: who is the supplier, and what are the first products? Is Clean Room LLC the company running the store, or are they separate?</td></tr>
+<tr><td>2</td><td>MedLuxe: soften "Verified hospitals" and "50 to 70%" now, or wait for the first signed hospital?</td></tr>
+<tr><td>3</td><td>Klaros: may I prepare the merge between main and the deploy branch so you can merge it?</td></tr>
+<tr><td>4</td><td>Halla: after Twilio is topped up, do I switch on the missed-call email for Glow Clinic?</td></tr>
+<tr><td>5</td><td>Friday and CapitalistDomains: continue, or park both so there is more time for the live businesses?</td></tr>
+<tr><td>6</td><td>Do you want me to commit the uncommitted work in GCO, KBN and IST Health? I will not do it unless you say so.</td></tr>
+</table>
+
+<div class="sub" style="margin-top:28px"><b>What I did not check:</b> the Klaros production database (no access from here, so no tenant count, lead counts or revenue), the legal state of Clean Room LLC, whether any real customers or sales exist anywhere, and the internal behaviour of Friday, GCO, IST Health, KBN and CapitalistDomains beyond their docs and commit history. Statuses come from code, earlier tests and today's live checks, not from the businesses' books.</div>
+</body></html>

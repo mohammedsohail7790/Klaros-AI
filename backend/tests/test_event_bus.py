@@ -88,7 +88,9 @@ async def test_duplicate_delivery_does_not_rerun_handler(event_bus: EventBus) ->
 
     # Simulate redelivery of the same message id (e.g. consumer crashed before ack,
     # or an explicit replay) by re-invoking the handler dispatch directly.
-    result = await event_bus._handle_one(event.id, event_bus._subscriptions[EventType.CUSTOMER_CREATED][0])
+    result = await event_bus._handle_one(
+        tenant_id, event.id, event_bus._subscriptions[EventType.CUSTOMER_CREATED][0]
+    )
 
     assert call_count["n"] == 1  # handler body did NOT run again
     assert result is None  # signalled as a detected duplicate
@@ -156,7 +158,7 @@ async def test_replay_reprocesses_a_dead_lettered_event(event_bus: EventBus) -> 
     assert attempts["n"] == 1
 
     should_fail["value"] = False
-    result = await event_bus.replay(event.id, "recoverable_handler")
+    result = await event_bus.replay(tenant_id, event.id, "recoverable_handler")
 
     assert result == ProcessingStatus.SUCCESS
     assert attempts["n"] == 2

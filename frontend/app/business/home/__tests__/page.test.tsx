@@ -13,7 +13,10 @@ const getLeadBoardMock = vi.fn();
 const getMyWebsiteMock = vi.fn();
 const listVersionsMock = vi.fn();
 const publishMock = vi.fn();
+<<<<<<< Updated upstream
 const getModulesMock = vi.fn();
+=======
+>>>>>>> Stashed changes
 vi.mock("@/lib/api", () => ({
   getTenantModules: (...a: unknown[]) => getModulesMock(...a),
   getOperatingCrew: vi.fn().mockRejectedValue(new Error("not under test")),
@@ -43,12 +46,15 @@ vi.mock("@/lib/useAuth", () => ({
 
 import BusinessHomePage from "@/app/business/home/page";
 
+<<<<<<< Updated upstream
 beforeEach(() => {
   getModulesMock.mockReset();
   getModulesMock.mockResolvedValue({ modules: [] });
   sessionStorage.clear();
 });
 
+=======
+>>>>>>> Stashed changes
 const live = { website: { exists: true, published: true, has_draft: false, pages: ["home"] } };
 const launched = (over: Record<string, unknown> = {}) => overviewFixture({ ...live, ...over });
 // Not launched: a draft website exists, nothing else outstanding except what the test adds.
@@ -67,7 +73,11 @@ const draftOverview = (over: Record<string, unknown> = {}) => {
     ...over,
   });
 };
+<<<<<<< Updated upstream
 const board = (rows: unknown[] = [{ id: "l1", name: "Layla Hassan", status: "QUALIFIED", source: "WEB", created_at: new Date().toISOString(), priority: "MEDIUM", assigned_to: null, country: "IN", service: "Dental implants", next_action: { text: "Review provider matches", route: "/leads/l1" }, ai_state: "NOT_CONNECTED", ai_label: "Klaros Voice not connected" }]) => ({ leads: rows, total: rows.length, limit: 20, offset: 0 });
+=======
+const board = (rows: unknown[] = [{ id: "l1", name: "Layla Hassan", status: "QUALIFIED", source: "WEB", created_at: new Date().toISOString(), priority: "MEDIUM", assigned_to: null, country: "IN", service: "Dental implants", next_action: { text: "Review provider matches", route: "/leads/l1" }, ai_state: "NOT_CONNECTED", ai_label: "Halla not connected" }]) => ({ leads: rows, total: rows.length, limit: 20, offset: 0 });
+>>>>>>> Stashed changes
 
 describe("Business Home — the command center", () => {
   beforeEach(() => {
@@ -109,7 +119,11 @@ describe("Business Home — the command center", () => {
     const rows = within(list).getAllByRole("listitem").map((li) => li.textContent);
     expect(rows[0]).toMatch(/1 workflow run failed/);
     expect(rows[1]).toMatch(/2 new leads waiting/);
+<<<<<<< Updated upstream
     expect(rows.join(" ")).toMatch(/Klaros Voice needs to be integrated/);
+=======
+    expect(rows.join(" ")).toMatch(/Halla needs to be integrated/);
+>>>>>>> Stashed changes
     expect(rows.join(" ")).toMatch(/Google Calendar isn.t connected/);
     expect(within(list).getAllByRole("link").every((a) => a.getAttribute("href"))).toBe(true);
   });
@@ -168,11 +182,19 @@ describe("Business Home — the command center", () => {
   it("recent activity is a timeline of what actually happened", async () => {
     getBuilderOverviewMock.mockResolvedValue(launched());
     getBusinessOperationsMock.mockResolvedValue(
+<<<<<<< Updated upstream
       opsFixture({ activity: [{ at: new Date().toISOString(), kind: "ai", text: "Klaros Voice qualified the lead: Omar (simulated)", route: "/leads/l1" }, { at: new Date().toISOString(), kind: "lead", text: "Lead received: Omar", route: "/leads/l1" }] })
     );
     render(<BusinessHomePage />);
     const tl = await screen.findByRole("list", { name: "Recent activity" });
     expect(tl).toHaveTextContent("Klaros Voice qualified the lead: Omar (simulated)");
+=======
+      opsFixture({ activity: [{ at: new Date().toISOString(), kind: "ai", text: "Halla qualified the lead: Omar (simulated)", route: "/leads/l1" }, { at: new Date().toISOString(), kind: "lead", text: "Lead received: Omar", route: "/leads/l1" }] })
+    );
+    render(<BusinessHomePage />);
+    const tl = await screen.findByRole("list", { name: "Recent activity" });
+    expect(tl).toHaveTextContent("Halla qualified the lead: Omar (simulated)");
+>>>>>>> Stashed changes
     expect(tl).toHaveTextContent("Lead received: Omar");
   });
 
@@ -193,11 +215,18 @@ describe("Business Home — the command center", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Aurora Medical Travel" })).toBeInTheDocument();
   });
 
+<<<<<<< Updated upstream
   it("keeps a tenant with no business journey on Home, with the crew and a link to the builder", async () => {
     getBuilderOverviewMock.mockResolvedValue(launched({ journey: null }));
     render(<BusinessHomePage />);
     expect(await screen.findByRole("link", { name: "Open the business builder" })).toHaveAttribute("href", "/business");
     expect(replaceMock).not.toHaveBeenCalled();
+=======
+  it("sends a tenant with no business journey to the builder", async () => {
+    getBuilderOverviewMock.mockResolvedValue(launched({ journey: null }));
+    render(<BusinessHomePage />);
+    await vi.waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/business"));
+>>>>>>> Stashed changes
   });
 
   it("explains a load failure and offers to retry", async () => {
@@ -224,7 +253,11 @@ describe("Business Home — launch readiness and the controlled Launch action", 
     for (const g of ["Business", "Architecture", "Website", "Integrations", "AI workforce", "Workflows", "Data"]) {
       expect(within(panel).getByText(g)).toBeInTheDocument();
     }
+<<<<<<< Updated upstream
     expect(within(panel).getByText("Requires Klaros Voice integration")).toBeInTheDocument();
+=======
+    expect(within(panel).getByText("Requires Halla integration")).toBeInTheDocument();
+>>>>>>> Stashed changes
     expect(screen.getByText(/Setting up|Not launched yet/)).toBeInTheDocument();
     expect(screen.queryByText("Your business is live.")).not.toBeInTheDocument();
   });
@@ -285,6 +318,7 @@ describe("Business Home — launch readiness and the controlled Launch action", 
     expect(screen.queryByRole("button", { name: /Launch Business/ })).not.toBeInTheDocument();
     expect(screen.getByText("Live — launch checklist incomplete")).toBeInTheDocument(); // a data item is still outstanding
   });
+<<<<<<< Updated upstream
 
   it("sends a referral business to its Today page instead of the generic setup console, and leaves everyone else here", async () => {
     getBuilderOverviewMock.mockResolvedValue(launched());
@@ -294,4 +328,6 @@ describe("Business Home — launch readiness and the controlled Launch action", 
     render(<BusinessHomePage />);
     await waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/medical-tourism/overview"));
   });
+=======
+>>>>>>> Stashed changes
 });

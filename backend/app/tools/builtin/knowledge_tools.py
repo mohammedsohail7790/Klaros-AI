@@ -89,8 +89,12 @@ class SetKnowledgeFile(Tool):
         self._service = knowledge_service
 
     async def execute(self, input: SetFileInput, context: ExecutionContext) -> KnowledgeFileRow:
+        # Editing a VERIFIED file through the generic edit path (an agent, or the plain editor) must not leave it marked verified: the
+        # content is no longer what a person attested. Re-verification is an explicit act (PUT /pilots/{key}/knowledge/{category}).
+        existing = await self._service.get_file(context.tenant_id, input.path)
+        extra: dict = {"provenance": None} if existing is not None and existing.provenance == "VERIFIED_BUSINESS" else {}
         file = await self._service.set_file(
-            context.tenant_id, input.path, input.content, actor_id=context.actor_id
+            context.tenant_id, input.path, input.content, actor_id=context.actor_id, **extra
         )
         return _to_row(file)
 

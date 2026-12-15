@@ -62,18 +62,32 @@ SEED_VERTICALS: list[dict] = [
         "key": "dropshipping",
         "name": "Dropshipping",
         "description": (
+<<<<<<< Updated upstream
             "Supplier, product, order and fulfilment domain: a catalog, orders paid through the "
             "core invoice and payment path, supplier orders placed by hand, and tracking."
+=======
+            "Supplier, product catalogue, enquiries, orders, fulfillment, shipping and returns for a dropshipping business. "
+            "Prices, stock and delivery promises are never invented: unknown stays unknown and goes to a person. "
+            "See docs/DROPSHIPPING_PILOT.md."
+>>>>>>> Stashed changes
         ),
         "version": "1.0.0",
         "status": VerticalExtensionStatus.ACTIVE,
         "capabilities": [
             "dropshipping.product_catalog",
+<<<<<<< Updated upstream
             "dropshipping.supplier_connection",
             "dropshipping.inventory",
             "dropshipping.pricing",
             "dropshipping.order_management",
             "dropshipping.fulfilment",
+=======
+            "dropshipping.supplier_directory",
+            "dropshipping.customer_enquiries",
+            "dropshipping.order_management",
+            "dropshipping.fulfillment_tracking",
+            "dropshipping.returns_refunds",
+>>>>>>> Stashed changes
         ],
         "configuration_schema": None,
         "extra_metadata": None,
