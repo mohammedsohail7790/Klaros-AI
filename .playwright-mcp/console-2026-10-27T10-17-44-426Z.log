@@ -1,0 +1,8 @@
+[    2998ms] TypeError: Cannot read properties of undefined (reading 'addMethod')
+    at https://www.memorial.com.tr/LPler/LPDosyalar/static/hair-transplant-turkey/js/script.js?v=6:79:17
+    at https://www.memorial.com.tr/LPler/LPDosyalar/static/hair-transplant-turkey/js/script.js?v=6:292:3
+[    3862ms] [LOG] > longCodeInit @ https://static.getbutton.io/widget-send-button/js/init.js:1
+[    3862ms] [LOG] > try @ https://static.getbutton.io/widget-send-button/js/init.js:1
+[    3862ms] [LOG] config loading.. 10 @ https://static.getbutton.io/widget-send-button/js/init.js:1
+[    3863ms] [LOG] validation... false @ https://static.getbutton.io/widget-send-button/js/init.js:1
+[    4364ms] [LOG] config loading.. 500 @ https://static.getbutton.io/widget-send-button/js/init.js:1

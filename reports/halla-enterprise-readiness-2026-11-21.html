@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halla AI: enterprise readiness (RBAC, audit logs, tenant isolation)</title>
+<style>
+body{font:16px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f;max-width:860px;margin:32px auto;padding:0 20px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px}h3{font-size:16px;margin:18px 0 6px}
+.sub{color:#6b6b70;margin-bottom:24px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e6e6ea;vertical-align:top}
+th{font-size:13px;color:#6b6b70;font-weight:600}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.ok{background:#e3f6e8;color:#14683a}.part{background:#fff3d6;color:#8a5a00}.no{background:#fde4e4;color:#9b1c1c}
+.box{background:#f6f6f8;border-radius:10px;padding:14px 16px;margin:12px 0}
+ul{margin:6px 0 6px 20px;padding:0}
+</style></head><body>
+<h1>Halla AI: enterprise readiness</h1>
+<div class="sub">21 November 2026. The three things the reel says enterprise security reviews check: <b>RBAC</b> (who can do what), <b>audit logs</b> (a record of who did what) and <b>tenant isolation</b> (one client can never see another's data). Checked against the code on the main branch.</div>
+
+<div class="box"><b>Short answer: partly.</b> We have the foundations for all three, and some parts are properly built. Each one also has gaps that a customer's security team would find. None of this is on the Enterprise plan page today (that plan is now "Everything in Professional, plus increased minutes"), so nothing we advertise is untrue. If we start selling to enterprise clients, these three are the work to do first.</div>
+
+<table>
+<tr><th>Feature</th><th>Status</th><th>In one line</th></tr>
+<tr><td>RBAC (roles and permissions)</td><td><span class="tag part">Partly</span></td><td>Six roles and nine permissions exist, but they are only checked on a few actions.</td></tr>
+<tr><td>Audit logs</td><td><span class="tag part">Partly</span></td><td>A real log with 11 kinds of event, visible in the dashboard, but it misses the events a security team asks for first.</td></tr>
+<tr><td>Tenant isolation</td><td><span class="tag part">Partly</span></td><td>The database rules are applied and checked live. But the backend skips them, so inside the backend it relies on every query filtering by client.</td></tr>
+</table>
+
+<h2>1. RBAC: who can do what</h2>
+<h3>What we have</h3>
+<ul>
+<li>Six roles: owner, admin, manager, operator, analyst, read-only. Nine permissions (view and change operations, governance, audit, billing, integrations, AI policy).</li>
+<li>Team members can be invited with a role. If a user's role cannot be found, or the lookup fails, they get read-only. It fails safe.</li>
+<li>Checked on these actions: API keys, team management, integrations, compliance and audit view, AI configuration.</li>
+<li>API keys carry scopes (read, write, webhooks).</li>
+</ul>
+<h3>Gaps</h3>
+<ul>
+<li>Most everyday actions have no role check: leads, knowledge base, phone numbers, automations, outbound calls. I found no check on those routes. A read-only team member may be able to change them. I have not tested that live.</li>
+<li>A team member invited as "manager" ends up read-only, because that role name is not mapped to anything.</li>
+<li>One older guard reads the role from a header the browser sends. That is not a security control, because the user controls the header.</li>
+<li>No custom roles, and one role per person per workspace.</li>
+</ul>
+
+<h2>2. Audit logs: a record of who did what</h2>
+<h3>What we have</h3>
+<ul>
+<li>A log table with 11 kinds of event: compliance settings changed, data export and secure delete requested, session revoked, all sessions revoked, suspicious login, organisation sign-in policy changed, failed-event replay, remediation plan, call start and call end.</li>
+<li>Connect and disconnect of integrations is logged separately.</li>
+<li>The latest events show on the Compliance page. Only roles with the audit permission can read them.</li>
+</ul>
+<h3>Gaps</h3>
+<ul>
+<li>Not logged: inviting or removing team members and changing roles, creating or revoking API keys, plan and billing changes, edits to leads, knowledge or phone numbers.</li>
+<li>A second, more general log table and its read endpoint exist, but nothing ever writes to it. It is empty.</li>
+<li>If writing an event fails, it is skipped and only noted in the technical log.</li>
+<li>The dashboard shows only the latest 20 events. No full history page, search or export.</li>
+<li>Not checked: how long events are kept and whether they can be edited or deleted.</li>
+</ul>
+
+<h2>3. Tenant isolation: one client never sees another's data</h2>
+<h3>What we have</h3>
+<ul>
+<li>The workspace for each request comes from the signed-in user's verified token, and the code filters data by that workspace.</li>
+<li><b>Checked on the live database today (read-only):</b> the October database hardening (migrations 072 and 073) <b>is applied</b>. Every table that holds client data has row-level security on (0 without it). The broken policies that failed for 49 tables are gone, and the open policy that let anyone manage tenants is gone. Only 1 policy is open to a role other than the backend's own, which the runbook allows. The numbers match what the runbook expected after the fix, apart from 159 policies instead of 157 (newer tables added since).</li>
+<li>The newer tables (consultancy, automations) have row-level security on and cannot be reached directly from a browser.</li>
+<li>The project has database tests for tenant isolation, and the API keys are tied to one workspace.</li>
+</ul>
+<h3>Gaps</h3>
+<ul>
+<li>The backend connects to the database with one privileged connection that skips row-level security. So the database rules protect against direct access to the database, but inside the backend isolation depends on every query remembering to filter by workspace. One forgotten filter would be a data leak between clients.</li>
+<li>The October runbook still says "prepared, not executed". It is out of date and should be marked done.</li>
+<li>All clients share one database. That is normal for this kind of product, but some enterprise buyers ask for a dedicated one. Data hosting in the UAE is available on request.</li>
+</ul>
+
+<h2>What I would do first</h2>
+<table>
+<tr><th>#</th><th>Work</th><th>Why</th></tr>
+<tr><td>1</td><td>Enforce roles on everyday write actions and fix the "manager" role</td><td>Makes read-only really read-only. This is the clearest gap a security review would find.</td></tr>
+<tr><td>2</td><td>Log team, API key, billing and settings changes, add a full audit page with export, and stop silently skipping failed writes</td><td>These are the events customers ask to see.</td></tr>
+<tr><td>3</td><td>Automated test that one client can never read another's data through the backend, run on every change</td><td>The backend skips the database rules, so this protects against a forgotten workspace filter.</td></tr>
+<tr><td>4</td><td>Mark the October database runbook as done</td><td>It still says "not executed", which is wrong.</td></tr>
+</table>
+
+<h2>Not verified</h2>
+<ul>
+<li>Roles and audit logs are from reading the code. I did not test them with real accounts.</li>
+<li>The database security state is checked on the live database (read-only, one summary query, 21 November). Isolation inside the backend is from reading the code, not tested with two real clients.</li>
+<li>Audit log retention and export are not checked.</li>
+</ul>
+</body></html>

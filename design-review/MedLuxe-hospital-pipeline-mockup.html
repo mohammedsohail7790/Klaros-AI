@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedLuxe hospital pipeline: design mockup</title>
+<style>
+:root{--bg:#fff;--ink:#1d1d1f;--mut:#6e6e73;--soft:#f5f5f7;--line:#e5e5ea;--acc:#0a63d6;--ok:#1a7f4b;--warn:#b25e00;--bad:#c4261d}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.banner{background:#fff8e6;border-bottom:1px solid #f0dca8;padding:10px 20px;font-size:13px;color:#6b4a00;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.banner b{font-weight:600}
+.seg{display:inline-flex;background:#ece7d6;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;color:#6b4a00}
+.seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);color:#1d1d1f;font-weight:600}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 46px)}
+aside{border-right:1px solid var(--line);padding:18px 12px;background:#fafafa}
+.logo{font-weight:700;font-size:18px;padding:4px 10px 16px}
+.nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;margin-bottom:2px}
+.nav a.on{background:#e8e8ed;font-weight:600}
+.nav small{display:block;color:var(--mut);font-size:11px;margin:14px 10px 4px;text-transform:uppercase;letter-spacing:.06em}
+main{padding:0 28px 40px;min-width:0}
+.tabs{display:flex;gap:4px;padding:18px 0 0}
+.tabs a{padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mut);text-decoration:none}
+.tabs a.on{background:var(--ink);color:#fff}
+h1{font-size:34px;letter-spacing:-.03em;margin:22px 0 4px}
+.lede{color:var(--mut);margin:0 0 20px;max-width:46rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--soft);border-radius:16px;padding:14px 16px}
+.stat .n{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.stat .l{color:var(--mut);font-size:13px}
+.next{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#eef5ff;border-radius:16px;padding:14px 18px;margin-bottom:18px;flex-wrap:wrap}
+.next b{display:block}
+.btn{border:0;background:var(--acc);color:#fff;padding:8px 16px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--line)}
+.btn.ghost{background:none;color:var(--acc);padding:4px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.warn.on{background:var(--warn);border-color:var(--warn)}
+.spacer{flex:1}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:250px;gap:12px;overflow-x:auto;padding-bottom:14px}
+.col{background:var(--soft);border-radius:16px;padding:10px;min-height:120px}
+.col h3{margin:4px 6px 2px;font-size:14px;display:flex;justify-content:space-between;align-items:baseline}
+.col h3 span{color:var(--mut);font-weight:500}
+.col .hint{margin:0 6px 10px;color:var(--mut);font-size:12px;min-height:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 6px 16px rgba(0,0,0,.08);transform:translateY(-1px)}
+.card .t{font-weight:600;font-size:14px}
+.card .s{color:var(--mut);font-size:12px;margin-top:1px}
+.card .a{font-size:12px;margin-top:6px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#eee;color:#444;margin-right:4px}
+.tag.od{background:#fdecea;color:var(--bad)}
+.tag.grp{background:#eef5ff;color:var(--acc)}
+.tag.ok{background:#e6f4ec;color:var(--ok)}
+.empty{color:var(--mut);font-size:12px;padding:10px 6px}
+.more{font-size:12px;color:var(--mut);padding:2px 6px 6px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:22px}
+.drawer.on{transform:none}
+.drawer h2{margin:0 0 2px;font-size:22px;letter-spacing:-.02em}
+.drawer .x{position:absolute;top:14px;right:16px;border:0;background:#eee;border-radius:999px;width:30px;height:30px;cursor:pointer}
+.sec-t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:20px 0 8px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:14px}
+.kv div:nth-child(odd){color:var(--mut)}
+.step{background:#eef5ff;border-radius:12px;padding:12px 14px;margin:12px 0}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tl div{margin-bottom:10px;font-size:14px;position:relative}
+.tl div::before{content:"";position:absolute;left:-20px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tl small{color:var(--mut);display:block}
+.quote{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.rules{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.rules h2{font-size:20px;margin:0 0 10px}
+.rules ul{margin:0;padding-left:18px;color:#333}
+.rules li{margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500;font-size:12px}
+.listview{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <span><b>Design mockup, not the real app.</b> Nothing here saves or sends. Click a card to see what a hospital's page would show. Hospital names and contacts are from your Klaros list (28 Oct 2026).</span>
+  <span class="seg" role="group" aria-label="Data shown">
+    <button id="m-today" class="on">Today (what Klaros has now)</button>
+    <button id="m-example">Example: six weeks later (sample data)</button>
+  </span>
+</div>
+
+<div class="app">
+  <aside>
+    <div class="logo">Klaros</div>
+    <div class="nav">
+      <a>Today</a>
+      <a>CRM</a>
+      <a>Sales</a>
+      <a>Marketing</a>
+      <a>Finance</a>
+      <a>Operations</a>
+      <a class="on">Clinics</a>
+      <a>AI team</a>
+      <a>Website</a>
+      <a>Business</a>
+      <a>Settings</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="tabs"><a class="on">Pipeline</a><a>Providers</a><a>Procedures &amp; offers</a></div>
+    <h1>Hospital pipeline</h1>
+    <p class="lede">Every hospital you want as a referral partner, from "we found them" to "they sent us a patient". Hk works from here: who to contact next, who replied, who is stuck.</p>
+
+    <div class="stats" id="stats"><div class="stat"><div class="n">35</div><div class="l">Hospitals listed</div></div><div class="stat"><div class="n">34</div><div class="l">Not contacted yet</div></div><div class="stat"><div class="n">1</div><div class="l">In conversation</div></div><div class="stat"><div class="n">0</div><div class="l">Verified or further</div></div></div>
+    <div class="next" id="next"><div><b>Nothing can be referred yet: no hospital is verified.</b>12 hospitals have a published contact and are ready for Hk's introduction. 22 still need a contact.</div><div><button class="btn">Open the ready list</button></div></div>
+
+    <div class="bar">
+      <span class="chip on" data-f="all">All countries</span>
+      <span class="chip" data-f="Türkiye">Türkiye</span>
+      <span class="chip" data-f="India">India</span>
+      <span class="chip" data-f="Thailand">Thailand</span>
+      <span class="chip warn" data-f="overdue">Overdue only</span>
+      <span class="spacer"></span>
+      <span class="chip on" data-v="board">Board</span>
+      <span class="chip" data-v="list">List</span>
+    </div>
+
+    <div class="board" id="board" style="display: grid;"><div class="col"><h3>Needs a contact<span>22</span></h3><p class="hint">No published email yet</p><div class="card" data-id="1"><div class="t">Acibadem Atakent</div><div class="s">Istanbul, Türkiye</div><div class="a">Find the hospital's own contact</div><div style="margin-top:6px"><span class="tag grp">Acibadem group</span></div></div><div class="card" data-id="2"><div class="t">Acibadem Atasehir</div><div class="s">Istanbul, Türkiye</div><div class="a">Find the hospital's own contact</div><div style="margin-top:6px"><span class="tag grp">Acibadem group</span></div></div><div class="card" data-id="3"><div class="t">Acibadem Fulya</div><div class="s">Istanbul, Türkiye</div><div class="a">Find the hospital's own contact</div><div style="margin-top:6px"><span class="tag grp">Acibadem group</span></div></div><div class="card" data-id="4"><div class="t">Acibadem Kent</div><div class="s">Izmir, Türkiye</div><div class="a">Find the hospital's own contact</div><div style="margin-top:6px"><span class="tag grp">Acibadem group</span></div></div><div class="card" data-id="5"><div class="t">Acibadem Maslak</div><div class="s">Istanbul, Türkiye</div><div class="a">Find the hospital's own contact</div><div style="margin-top:6px"><span class="tag grp">Acibadem group</span></div></div><div class="card" data-id="6"><div class="t">Acibadem Beauty Centre</div><div class="s">Istanbul, Türkiye</div><div class="a">Find the hospital's own contact</div><div style="margin-top:6px"><span class="tag grp">Acibadem group</span></div></div><div class="more">+ 16 more, open the list</div></div><div class="col"><h3>Ready to contact<span>12</span></h3><p class="hint">Introduction ready for Hk</p><div class="card" data-id="0"><div class="t">Acibadem Altunizade</div><div class="s">Istanbul, Türkiye</div><div class="a">Send the introduction</div><div style="margin-top:6px"><span class="tag grp">Acibadem group</span></div></div><div class="card" data-id="7"><div class="t">Memorial Hospital</div><div class="s">Istanbul, Türkiye</div><div class="a">Send the introduction</div><div style="margin-top:6px"></div></div><div class="card" data-id="8"><div class="t">Memorial Hair Transplant Centre</div><div class="s">Istanbul, Türkiye</div><div class="a">Send the introduction</div><div style="margin-top:6px"></div></div><div class="card" data-id="9"><div class="t">Liv Hospitals</div><div class="s">Türkiye</div><div class="a">Send the introduction</div><div style="margin-top:6px"></div></div><div class="card" data-id="15"><div class="t">Artemis Hospital</div><div class="s">Gurugram, India</div><div class="a">Send the introduction</div><div style="margin-top:6px"></div></div><div class="card" data-id="16"><div class="t">Apollo Hospital Indraprastha</div><div class="s">Delhi, India</div><div class="a">Send the introduction</div><div style="margin-top:6px"><span class="tag grp">Apollo group</span></div></div><div class="more">+ 6 more, open the list</div></div><div class="col"><h3>Contacted<span>1</span></h3><p class="hint">Waiting for a reply</p><div class="card" data-id="26"><div class="t">Bumrungrad Hospital</div><div class="s">Bangkok, Thailand</div><div class="a">Introduction sent, waiting</div><div style="margin-top:6px"></div></div></div><div class="col"><h3>Replied<span>0</span></h3><p class="hint">A person should answer</p><div class="empty">No one here</div></div><div class="col"><h3>Documents received<span>0</span></h3><p class="hint">Licence and accreditation on file</p><div class="empty">No one here</div></div><div class="col"><h3>Verified<span>0</span></h3><p class="hint">Can receive a patient</p><div class="empty">No one here</div></div><div class="col"><h3>Terms agreed<span>0</span></h3><p class="hint">Commission recorded</p><div class="empty">No one here</div></div><div class="col"><h3>First referral<span>0</span></h3><p class="hint">A patient was sent</p><div class="empty">No one here</div></div></div>
+    <div class="listview" id="list" style="display: none;"><table><tbody><tr><th>Hospital</th><th>Country</th><th>Stage</th><th>Contact</th><th>Next step</th></tr><tr data-id="0" style="cursor:pointer"><td><b>Acibadem Altunizade</b> <span class="tag grp">Acibadem group</span></td><td>Türkiye</td><td>Ready to contact</td><td>info@acibademinternational.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="1" style="cursor:pointer"><td><b>Acibadem Atakent</b> <span class="tag grp">Acibadem group</span></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="2" style="cursor:pointer"><td><b>Acibadem Atasehir</b> <span class="tag grp">Acibadem group</span></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="3" style="cursor:pointer"><td><b>Acibadem Fulya</b> <span class="tag grp">Acibadem group</span></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="4" style="cursor:pointer"><td><b>Acibadem Kent</b> <span class="tag grp">Acibadem group</span></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="5" style="cursor:pointer"><td><b>Acibadem Maslak</b> <span class="tag grp">Acibadem group</span></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="6" style="cursor:pointer"><td><b>Acibadem Beauty Centre</b> <span class="tag grp">Acibadem group</span></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="7" style="cursor:pointer"><td><b>Memorial Hospital</b></td><td>Türkiye</td><td>Ready to contact</td><td>internationalpatients@memorial.com.tr</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="8" style="cursor:pointer"><td><b>Memorial Hair Transplant Centre</b></td><td>Türkiye</td><td>Ready to contact</td><td>hairtransplantation@memorial.com.tr</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="9" style="cursor:pointer"><td><b>Liv Hospitals</b></td><td>Türkiye</td><td>Ready to contact</td><td>int@livhospital.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="10" style="cursor:pointer"><td><b>Dentakay Dental Clinics</b></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="11" style="cursor:pointer"><td><b>ISUdent dental hospitals</b></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="12" style="cursor:pointer"><td><b>Esthetica Surgical Medical Center</b></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="13" style="cursor:pointer"><td><b>Kolan International Hospital</b></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="14" style="cursor:pointer"><td><b>MedicalPark Hospitals Group</b></td><td>Türkiye</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="15" style="cursor:pointer"><td><b>Artemis Hospital</b></td><td>India</td><td>Ready to contact</td><td>internationaldesk@artemishospitals.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="16" style="cursor:pointer"><td><b>Apollo Hospital Indraprastha</b> <span class="tag grp">Apollo group</span></td><td>India</td><td>Ready to contact</td><td>internationalcare@apollohospitals.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="17" style="cursor:pointer"><td><b>Apollo Hospital Delhi</b> <span class="tag grp">Apollo group</span></td><td>India</td><td>Ready to contact</td><td>internationalcare@apollohospitals.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="18" style="cursor:pointer"><td><b>Aster Medcity</b></td><td>India</td><td>Ready to contact</td><td>int.medcity@asterhospital.in</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="19" style="cursor:pointer"><td><b>Manipal Hospitals</b></td><td>India</td><td>Ready to contact</td><td>overseas@mipc.manipalhospitals.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="20" style="cursor:pointer"><td><b>BLK Super Speciality Hospital</b></td><td>India</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="21" style="cursor:pointer"><td><b>Fortis Hospital Mulund</b> <span class="tag grp">Fortis group</span></td><td>India</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="22" style="cursor:pointer"><td><b>Fortis Hospital Mohali</b> <span class="tag grp">Fortis group</span></td><td>India</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="23" style="cursor:pointer"><td><b>Wockhardt Hospital</b></td><td>India</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="24" style="cursor:pointer"><td><b>Dr. VJ's Cosmetic Surgery Clinic</b></td><td>India</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="25" style="cursor:pointer"><td><b>Afiya India</b></td><td>India</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="26" style="cursor:pointer"><td><b>Bumrungrad Hospital</b></td><td>Thailand</td><td>Contacted</td><td>info@bumrungrad.com</td><td>Wait for a reply. Remind after 7 days.</td></tr><tr data-id="27" style="cursor:pointer"><td><b>Samitivej Sukhumvit Hospital</b></td><td>Thailand</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="28" style="cursor:pointer"><td><b>Asia Cosmetic Hospital</b></td><td>Thailand</td><td>Ready to contact</td><td>info@asiacosmeticthailand.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="29" style="cursor:pointer"><td><b>Bangpakok 9 International Hospital</b></td><td>Thailand</td><td>Ready to contact</td><td>info@bangpakokhospital.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="30" style="cursor:pointer"><td><b>Bangkok International Dental Center</b></td><td>Thailand</td><td>Ready to contact</td><td>contact@bangkokdentalcenter.com</td><td>Hk sends the introduction (needs your approval in Klaros).</td></tr><tr data-id="31" style="cursor:pointer"><td><b>Chaophya Hospital</b></td><td>Thailand</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="32" style="cursor:pointer"><td><b>Thantakit International Dental Center</b></td><td>Thailand</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="33" style="cursor:pointer"><td><b>PMG Hospital</b></td><td>Thailand</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr><tr data-id="34" style="cursor:pointer"><td><b>Navamin 9 Hospital</b></td><td>Thailand</td><td>Needs a contact</td><td><span style="color:#999">none yet</span></td><td>Find the hospital's published international-patient email, or use its web form.</td></tr></tbody></table></div>
+
+    <section class="rules">
+      <div class="two">
+        <div>
+          <h2>How a hospital moves</h2>
+          <ul>
+            <li><b>Needs a contact:</b> we have no email the hospital itself publishes. Someone finds it, or fills the hospital's web form.</li>
+            <li><b>Ready to contact:</b> a published contact exists. Hk's introduction is ready to send.</li>
+            <li><b>Contacted:</b> the introduction went out. Klaros starts a reply clock (7 days).</li>
+            <li><b>Replied:</b> the hospital answered. The reply is attached to its card.</li>
+            <li><b>Documents received:</b> licence and accreditation certificate are on file.</li>
+            <li><b>Verified:</b> a person checked the evidence. Only now can it receive a patient. Klaros never does this step for you.</li>
+            <li><b>Terms agreed:</b> the commission is recorded. Without it, a referral earns nothing.</li>
+            <li><b>First referral:</b> a patient was sent, with their approval.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What is overdue</h2>
+          <ul>
+            <li>Contacted, no reply for 7 days.</li>
+            <li>Replied, no one has answered back for 3 days.</li>
+            <li>Documents received, not yet checked for 5 days.</li>
+          </ul>
+          <h2 style="margin-top:22px">What does not change</h2>
+          <ul>
+            <li>Nothing is sent without a person pressing Go live.</li>
+            <li>Only the hospital's own published address is used. No staff or personal emails.</li>
+            <li>Accreditation words are the hospital's own claims until a person checks them.</li>
+            <li>The Acibadem group has seven entries but one contact. Klaros groups them so the group is contacted once.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" aria-hidden="true"></div>
+
+<script>
+var STAGES=[
+ {k:"needs",l:"Needs a contact",h:"No published email yet"},
+ {k:"ready",l:"Ready to contact",h:"Introduction ready for Hk"},
+ {k:"contacted",l:"Contacted",h:"Waiting for a reply"},
+ {k:"replied",l:"Replied",h:"A person should answer"},
+ {k:"docs",l:"Documents received",h:"Licence and accreditation on file"},
+ {k:"verified",l:"Verified",h:"Can receive a patient"},
+ {k:"terms",l:"Terms agreed",h:"Commission recorded"},
+ {k:"referral",l:"First referral",h:"A patient was sent"}
+];
+var H=[
+ // name, country, city, email (published by the hospital), group
+ ["Acibadem Altunizade","Türkiye","Istanbul","info@acibademinternational.com","Acibadem group"],
+ ["Acibadem Atakent","Türkiye","Istanbul",null,"Acibadem group"],
+ ["Acibadem Atasehir","Türkiye","Istanbul",null,"Acibadem group"],
+ ["Acibadem Fulya","Türkiye","Istanbul",null,"Acibadem group"],
+ ["Acibadem Kent","Türkiye","Izmir",null,"Acibadem group"],
+ ["Acibadem Maslak","Türkiye","Istanbul",null,"Acibadem group"],
+ ["Acibadem Beauty Centre","Türkiye","Istanbul",null,"Acibadem group"],
+ ["Memorial Hospital","Türkiye","Istanbul","internationalpatients@memorial.com.tr",null],
+ ["Memorial Hair Transplant Centre","Türkiye","Istanbul","hairtransplantation@memorial.com.tr",null],
+ ["Liv Hospitals","Türkiye","","int@livhospital.com",null],
+ ["Dentakay Dental Clinics","Türkiye","Istanbul",null,null],
+ ["ISUdent dental hospitals","Türkiye","",null,null],
+ ["Esthetica Surgical Medical Center","Türkiye","",null,null],
+ ["Kolan International Hospital","Türkiye","Istanbul",null,null],
+ ["MedicalPark Hospitals Group","Türkiye","",null,null],
+ ["Artemis Hospital","India","Gurugram","internationaldesk@artemishospitals.com",null],
+ ["Apollo Hospital Indraprastha","India","Delhi","internationalcare@apollohospitals.com","Apollo group"],
+ ["Apollo Hospital Delhi","India","Delhi","internationalcare@apollohospitals.com","Apollo group"],
+ ["Aster Medcity","India","Kochi","int.medcity@asterhospital.in",null],
+ ["Manipal Hospitals","India","","overseas@mipc.manipalhospitals.com",null],
+ ["BLK Super Speciality Hospital","India","Delhi",null,null],
+ ["Fortis Hospital Mulund","India","Mumbai",null,"Fortis group"],
+ ["Fortis Hospital Mohali","India","Mohali",null,"Fortis group"],
+ ["Wockhardt Hospital","India","Bangalore",null,null],
+ ["Dr. VJ's Cosmetic Surgery Clinic","India","Visakhapatnam",null,null],
+ ["Afiya India","India","",null,null],
+ ["Bumrungrad Hospital","Thailand","Bangkok","info@bumrungrad.com",null],
+ ["Samitivej Sukhumvit Hospital","Thailand","Bangkok",null,null],
+ ["Asia Cosmetic Hospital","Thailand","","info@asiacosmeticthailand.com",null],
+ ["Bangpakok 9 International Hospital","Thailand","","info@bangpakokhospital.com",null],
+ ["Bangkok International Dental Center","Thailand","Bangkok","contact@bangkokdentalcenter.com",null],
+ ["Chaophya Hospital","Thailand","Bangkok",null,null],
+ ["Thantakit International Dental Center","Thailand","",null,null],
+ ["PMG Hospital","Thailand","Bangkok",null,null],
+ ["Navamin 9 Hospital","Thailand","Bangkok",null,null]
+].map(function(r,i){return {id:i,name:r[0],country:r[1],city:r[2],email:r[3],group:r[4]}});
+
+// Stage per hospital. "Today": what Klaros actually shows (one invitation sent to Bumrungrad, the rest ready or without a contact).
+function todayStage(h){ if(h.name==="Bumrungrad Hospital") return {s:"contacted",d:null}; return {s:h.email?"ready":"needs",d:0}; }
+// "Example": sample progression, clearly invented, so the later columns can be reviewed.
+var EX={"Acibadem Altunizade":{s:"replied",d:2},"Memorial Hospital":{s:"docs",d:6},"Memorial Hair Transplant Centre":{s:"contacted",d:9},"Liv Hospitals":{s:"contacted",d:3},
+"Artemis Hospital":{s:"verified",d:1},"Aster Medcity":{s:"terms",d:4},"Manipal Hospitals":{s:"contacted",d:12},"Bumrungrad Hospital":{s:"replied",d:5},
+"Bangkok International Dental Center":{s:"referral",d:2},"Bangpakok 9 International Hospital":{s:"contacted",d:8},"Asia Cosmetic Hospital":{s:"ready",d:0},
+"Apollo Hospital Indraprastha":{s:"contacted",d:2},"Apollo Hospital Delhi":{s:"ready",d:0}};
+function exampleStage(h){ return EX[h.name]||todayStage(h); }
+
+var mode="today", fCountry="all", fOver=false, view="board";
+function st(h){ return (mode==="today"?todayStage(h):exampleStage(h)); }
+function overdue(h){ var x=st(h); return (x.s==="contacted"&&x.d>=7)||(x.s==="replied"&&x.d>=3)||(x.s==="docs"&&x.d>=5); }
+function show(h){ if(fCountry!=="all"&&h.country!==fCountry) return false; if(fOver&&!overdue(h)) return false; return true; }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function stats(){
+ var c={}; STAGES.forEach(function(s){c[s.k]=0}); H.forEach(function(h){c[st(h).s]++});
+ var od=H.filter(overdue).length, listed=H.length;
+ var mid=c.contacted+c.replied+c.docs;
+ document.getElementById("stats").innerHTML=
+  tile(listed,"Hospitals listed")+tile(c.ready+c.needs,"Not contacted yet")+tile(mid,"In conversation")+tile(c.verified+c.terms+c.referral,"Verified or further");
+ var n=document.getElementById("next");
+ var ver=c.verified+c.terms+c.referral;
+ var msg, sub;
+ if(ver===0){ msg="Nothing can be referred yet: no hospital is verified."; sub=c.ready+" hospitals have a published contact and are ready for Hk's introduction. "+c.needs+" still need a contact."; }
+ else { msg=od+" "+(od===1?"hospital is":"hospitals are")+" overdue."; sub=ver+" verified, "+c.referral+" with a first referral."; }
+ n.innerHTML='<div><b>'+esc(msg)+'</b>'+esc(sub)+'</div><div><button class="btn">'+(ver===0?"Open the ready list":"Show overdue")+'</button></div>';
+}
+function tile(n,l){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>'}
+
+function board(){
+ var b=document.getElementById("board"), html="";
+ STAGES.forEach(function(s){
+  var rows=H.filter(function(h){return st(h).s===s.k&&show(h)});
+  var total=H.filter(function(h){return st(h).s===s.k}).length;
+  html+='<div class="col"><h3>'+s.l+'<span>'+total+'</span></h3><p class="hint">'+s.h+'</p>';
+  if(!rows.length) html+='<div class="empty">'+(total?"None match the filter":"No one here")+'</div>';
+  rows.slice(0,6).forEach(function(h){html+=card(h)});
+  if(rows.length>6) html+='<div class="more">+ '+(rows.length-6)+' more, open the list</div>';
+  html+='</div>';
+ });
+ b.innerHTML=html;
+ b.querySelectorAll(".card").forEach(function(c){c.onclick=function(){open(+c.dataset.id)}});
+}
+function card(h){
+ var x=st(h), od=overdue(h), tags='';
+ if(h.group) tags+='<span class="tag grp">'+esc(h.group)+'</span>';
+ if(od) tags+='<span class="tag od">Overdue</span>';
+ var a={needs:"Find the hospital's own contact",ready:"Send the introduction",contacted:(x.d==null?"Introduction sent, waiting":"Sent "+x.d+" days ago"),replied:"Replied "+x.d+" days ago",docs:"Documents in "+x.d+" days ago",verified:"Set the commission terms",terms:"Waiting for a patient",referral:"Referral sent "+x.d+" days ago"}[x.s];
+ return '<div class="card" data-id="'+h.id+'"><div class="t">'+esc(h.name)+'</div><div class="s">'+esc((h.city?h.city+", ":"")+h.country)+'</div><div class="a">'+esc(a)+'</div><div style="margin-top:6px">'+tags+'</div></div>';
+}
+function list(){
+ var rows=H.filter(show), html='<table><tr><th>Hospital</th><th>Country</th><th>Stage</th><th>Contact</th><th>Next step</th></tr>';
+ rows.forEach(function(h){var x=st(h);var s=STAGES.filter(function(q){return q.k===x.s})[0];
+  html+='<tr data-id="'+h.id+'" style="cursor:pointer"><td><b>'+esc(h.name)+'</b>'+(h.group?' <span class="tag grp">'+esc(h.group)+'</span>':'')+(overdue(h)?' <span class="tag od">Overdue</span>':'')+'</td><td>'+esc(h.country)+'</td><td>'+esc(s.l)+'</td><td>'+(h.email?esc(h.email):'<span style="color:#999">none yet</span>')+'</td><td>'+esc(nextStep(h))+'</td></tr>';});
+ html+='</table>';
+ var l=document.getElementById("list"); l.innerHTML=html;
+ l.querySelectorAll("tr[data-id]").forEach(function(r){r.onclick=function(){open(+r.dataset.id)}});
+}
+function nextStep(h){
+ var x=st(h).s;
+ return {needs:"Find the hospital's published international-patient email, or use its web form.",ready:"Hk sends the introduction (needs your approval in Klaros).",contacted:"Wait for a reply. Remind after 7 days.",replied:"Read the reply and answer it.",docs:"A person checks the licence and accreditation, then marks it verified.",verified:"Record the commission terms (percentage or fee, days to pay).",terms:"Match a patient who has said yes.",referral:"Ask for the outcome and record the commission."}[x];
+}
+function open(id){
+ var h=H[id], x=st(h), s=STAGES.filter(function(q){return q.k===x.s})[0];
+ var ex=(mode==="example");
+ var tl='';
+ if(x.s!=="needs"&&x.s!=="ready") tl+='<div>Introduction sent<small>'+(x.d==null?"Date not shown in this mockup":x.d+(x.s==="contacted"?"":"+")+" days ago")+', from info@medluxetravel.com</small></div>';
+ if(ex&&["replied","docs","verified","terms","referral"].indexOf(x.s)>=0) tl+='<div>Hospital replied<small>Sample reply attached below</small></div>';
+ if(ex&&["docs","verified","terms","referral"].indexOf(x.s)>=0) tl+='<div>Licence and accreditation received<small>Two files on record</small></div>';
+ if(ex&&["verified","terms","referral"].indexOf(x.s)>=0) tl+='<div>Verified by a person<small>Evidence checked, not just the hospital\'s own claim</small></div>';
+ if(ex&&["terms","referral"].indexOf(x.s)>=0) tl+='<div>Commission terms recorded<small>Percentage and days to pay</small></div>';
+ if(ex&&x.s==="referral") tl+='<div>First referral sent<small>With the patient\'s approval</small></div>';
+ tl+='<div>Added to your directory<small>From public sources</small></div>';
+ var d=document.getElementById("drawer");
+ d.innerHTML='<button class="x" aria-label="Close">×</button>'+
+ '<h2>'+esc(h.name)+'</h2><div style="color:#6e6e73">'+esc((h.city?h.city+", ":"")+h.country)+(h.group?' · <span class="tag grp">'+esc(h.group)+'</span>':'')+'</div>'+
+ '<div class="step"><b>Next step</b><br>'+esc(nextStep(h))+'<div style="margin-top:10px">'+buttons(h,x.s)+'</div></div>'+
+ '<div class="sec-t">Details</div><div class="kv"><div>Stage</div><div>'+esc(s.l)+(overdue(h)?' <span class="tag od">Overdue</span>':'')+'</div><div>Contact</div><div>'+(h.email?esc(h.email)+'<br><small style="color:#6e6e73">The address the hospital publishes itself</small>':'<span style="color:#999">None yet</span>')+'</div><div>Verification</div><div>'+(["verified","terms","referral"].indexOf(x.s)>=0?'<span class="tag ok">Verified</span>':'Not verified')+'</div><div>Commission</div><div>'+(["terms","referral"].indexOf(x.s)>=0?'Agreed (sample)':'Not agreed yet')+'</div></div>'+
+ (h.group?'<div class="sec-t">Group</div><div class="quote">'+esc(h.group)+' publishes one contact for all its hospitals. Klaros contacts the group once and links the reply to each hospital.</div>':'')+
+ (ex&&["replied","docs","verified","terms","referral"].indexOf(x.s)>=0?'<div class="sec-t">Latest reply (sample)</div><div class="quote">"Thank you for your message. Please send your partnership terms and we will share our international-patient referral conditions."</div>':'')+
+ '<div class="sec-t">History</div><div class="tl">'+tl+'</div>';
+ d.classList.add("on"); document.getElementById("scrim").classList.add("on"); d.setAttribute("aria-hidden","false");
+ d.querySelector(".x").onclick=close;
+}
+function buttons(h,s){
+ var b={needs:'<button class="btn">Add the hospital\'s contact</button> <button class="btn sec">Open its web form</button>',ready:'<button class="btn">Send introduction</button> <button class="btn sec">Preview the email</button>',contacted:'<button class="btn sec">Send a reminder</button> <button class="btn sec">Mark as replied</button>',replied:'<button class="btn">Write back</button> <button class="btn sec">Request documents</button>',docs:'<button class="btn">Review evidence</button>',verified:'<button class="btn">Set commission terms</button>',terms:'<button class="btn sec">Open patients to match</button>',referral:'<button class="btn sec">Record the outcome</button>'};
+ return b[s]+'<div style="font-size:12px;color:#6e6e73;margin-top:8px">Mockup: buttons do nothing. In Klaros, sending needs approval.</div>';
+}
+function close(){document.getElementById("drawer").classList.remove("on");document.getElementById("scrim").classList.remove("on")}
+document.getElementById("scrim").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+
+function render(){stats();board();list();document.getElementById("board").style.display=view==="board"?"grid":"none";document.getElementById("list").style.display=view==="list"?"block":"none";}
+document.querySelectorAll(".chip[data-f]").forEach(function(c){c.onclick=function(){
+ if(c.dataset.f==="overdue"){fOver=!fOver;c.classList.toggle("on",fOver);}
+ else{fCountry=c.dataset.f;document.querySelectorAll(".chip[data-f]").forEach(function(x){if(x.dataset.f!=="overdue")x.classList.toggle("on",x.dataset.f===fCountry)});}
+ render();}});
+document.querySelectorAll(".chip[data-v]").forEach(function(c){c.onclick=function(){view=c.dataset.v;document.querySelectorAll(".chip[data-v]").forEach(function(x){x.classList.toggle("on",x===c)});render();}});
+document.getElementById("m-today").onclick=function(){mode="today";this.classList.add("on");document.getElementById("m-example").classList.remove("on");render();};
+document.getElementById("m-example").onclick=function(){mode="example";this.classList.add("on");document.getElementById("m-today").classList.remove("on");render();};
+render();
+</script>
+
+
+</body></html>
