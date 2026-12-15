@@ -139,7 +139,7 @@ async def test_worker_dead_letter_can_be_replayed_and_becomes_processed(event_bu
     assert attempts["n"] == 1
 
     should_fail["value"] = False
-    result = await event_bus.replay(event.id, "recoverable_worker_handler")
+    result = await event_bus.replay(event.tenant_id, event.id, "recoverable_worker_handler")
     assert result == ProcessingStatus.SUCCESS
 
     async with event_bus.session_factory() as session:
@@ -229,7 +229,7 @@ async def test_concurrent_ticks_do_not_duplicate_side_effects(event_bus: EventBu
         await session.commit()
 
     # "Worker A" now processes the same event, unaware worker B already won.
-    result = await event_bus._handle_one(event.id, sub)
+    result = await event_bus._handle_one(event.tenant_id, event.id, sub)
 
     assert call_count["n"] == 0  # this process's handler never ran
     assert result is None  # detected as an already-succeeded duplicate, not an error
@@ -263,7 +263,7 @@ async def test_concurrent_insert_race_backs_off_instead_of_crashing(event_bus: E
         return await original_commit(self)
 
     monkeypatch.setattr(AsyncSession, "commit", flaky_commit)
-    result = await event_bus._handle_one(event.id, sub)
+    result = await event_bus._handle_one(event.tenant_id, event.id, sub)
 
     # Another writer owns the claim: back off (the handler never ran). The return value is LEASE_HELD (was None): the delivery is "not mine to ack",
     # so a transport that keeps unacked messages leaves it pending for a takeover if that other writer dies.

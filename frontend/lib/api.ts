@@ -4891,16 +4891,42 @@ export function createMedicalTourismOffering(
   });
 }
 
+export interface MedicalTourismPilotStage {
+  stage: string;
+  stage_label: string;
+  escalated: boolean;
+  needs_provider_assignment: boolean;
+  safety_flagged: boolean;
+}
+
 export interface MedicalTourismPatientLead {
   id: string;
   lead_id: string;
   procedure_id: string | null;
   preferred_destination_country: string | null;
-  medical_history_summary: string | null;
   travel_start_date: string | null;
   travel_end_date: string | null;
   has_insurance: boolean | null;
-  insurance_notes: string | null;
+  /** Whether health information is on file — the text itself is only returned by the single-record view, to managers. */
+  has_medical_history?: boolean;
+  patient_country?: string | null;
+  preferred_language?: string | null;
+  preferred_contact_time?: string | null;
+  budget_range?: string | null;
+  inquiry_type?: string | null;
+  urgency_type?: string | null;
+  contact_consent?: boolean | null;
+  contact_preference?: string | null;
+  medical_info_consent?: boolean | null;
+  consent_recorded_at?: string | null;
+  consent_wording_version?: string | null;
+  safety_flagged?: boolean;
+  safety_category?: string | null;
+  preferred_provider_id?: string | null;
+  /** Single-record view for managers only. */
+  medical_history_summary?: string | null;
+  insurance_notes?: string | null;
+  pilot?: MedicalTourismPilotStage | null;
   created_at: string;
 }
 
@@ -4936,6 +4962,15 @@ export function createPatientLead(
     travel_end_date?: string;
     has_insurance?: boolean;
     insurance_notes?: string;
+    patient_country?: string;
+    preferred_language?: string;
+    preferred_contact_time?: string;
+    budget_range?: string;
+    inquiry_type?: string;
+    urgency_type?: string;
+    contact_consent?: boolean;
+    contact_preference?: string;
+    medical_info_consent?: boolean;
   }
 ) {
   return request<{ patient_lead: MedicalTourismPatientLead }>("/api/v1/medical-tourism/patient-leads", {

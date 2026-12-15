@@ -69,6 +69,10 @@ class NotFoundError(Exception):
     pass
 
 
+class InvalidIntakeError(Exception):
+    """A patient intake value is not acceptable (unknown option, missing consent). The message names the field, never the value."""
+
+
 class InvalidRelationshipError(Exception):
     pass
 
@@ -507,7 +511,49 @@ class MedicalTourismService:
         travel_end_date: date | None = None,
         has_insurance: bool | None = None,
         insurance_notes: str | None = None,
+        *,
+        patient_country: str | None = None,
+        preferred_language: str | None = None,
+        preferred_contact_time: str | None = None,
+        budget_range: str | None = None,
+        inquiry_type: str | None = None,
+        urgency_type: str | None = None,
+        contact_consent: bool | None = None,
+        contact_preference: str | None = None,
+        medical_info_consent: bool | None = None,
+        consent_wording_version: str | None = None,
+        preferred_provider_id: uuid.UUID | None = None,
     ) -> PatientLead:
+        from app.services.medical_tourism_pilot import CONSENT_WORDING_VERSION
+        from app.services.medical_tourism_qualification import CONTACT_PREFERENCES, INQUIRY_TYPES, URGENCY_TYPES
+
+        def _choice(value: str | None, allowed: tuple[str, ...], field: str) -> str | None:
+            if value is None or value == "":
+                return None
+            v = str(value).strip().upper()
+            if v not in allowed:
+                raise InvalidIntakeError(f"{field} must be one of: {', '.join(allowed)}")
+            return v
+
+        def _country(value: str | None, field: str) -> str | None:
+            if not value:
+                return None
+            v = str(value).strip().upper()
+            if len(v) != 2 or not v.isalpha():
+                raise InvalidIntakeError(f"{field} must be a two-letter country code")
+            return v
+
+        inquiry_type = _choice(inquiry_type, INQUIRY_TYPES, "inquiry_type")
+        urgency_type = _choice(urgency_type, URGENCY_TYPES, "urgency_type")
+        contact_preference = _choice(contact_preference, CONTACT_PREFERENCES, "contact_preference")
+        patient_country = _country(patient_country, "patient_country")
+        preferred_destination_country = _country(preferred_destination_country, "preferred_destination_country")
+        # Health information is stored only with the patient's explicit consent. Nothing is stored "just in case".
+        if medical_history_summary and medical_info_consent is not True:
+            raise InvalidIntakeError("medical_info_consent must be true to store health information")
+        if not medical_history_summary:
+            medical_history_summary = None
+        consent_given = contact_consent is not None or medical_info_consent is not None
         async with self._session_factory() as session:
             await set_tenant_context(session, tenant_id)
             lead = (
@@ -523,6 +569,14 @@ class MedicalTourismService:
                 ).scalar_one_or_none()
                 if procedure is None:
                     raise NotFoundError(f"Procedure {procedure_id} not found")
+            if preferred_provider_id is not None:
+                provider = (
+                    await session.execute(
+                        select(Provider).where(Provider.id == preferred_provider_id, Provider.tenant_id == tenant_id)
+                    )
+                ).scalar_one_or_none()
+                if provider is None:
+                    raise NotFoundError(f"Provider {preferred_provider_id} not found")
 
             existing = (
                 await session.execute(
@@ -536,14 +590,24 @@ class MedicalTourismService:
                 tenant_id=tenant_id,
                 lead_id=lead_id,
                 procedure_id=procedure_id,
-                preferred_destination_country=(
-                    preferred_destination_country.upper() if preferred_destination_country else None
-                ),
+                preferred_destination_country=preferred_destination_country,
                 medical_history_summary=medical_history_summary,
                 travel_start_date=travel_start_date,
                 travel_end_date=travel_end_date,
                 has_insurance=has_insurance,
                 insurance_notes=insurance_notes,
+                patient_country=patient_country,
+                preferred_language=(preferred_language or None) and preferred_language.strip().lower()[:16],
+                preferred_contact_time=(preferred_contact_time or None) and preferred_contact_time.strip()[:64],
+                budget_range=(budget_range or None) and budget_range.strip()[:64],
+                inquiry_type=inquiry_type,
+                urgency_type=urgency_type,
+                contact_consent=contact_consent,
+                contact_preference=contact_preference,
+                medical_info_consent=medical_info_consent,
+                consent_recorded_at=datetime.now(timezone.utc) if consent_given else None,
+                consent_wording_version=(consent_wording_version or CONSENT_WORDING_VERSION).strip()[:32] if consent_given else None,
+                preferred_provider_id=preferred_provider_id,
             )
             session.add(patient_lead)
             await session.commit()

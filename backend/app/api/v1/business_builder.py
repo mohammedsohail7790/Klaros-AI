@@ -117,6 +117,7 @@ async def get_workflow(
 async def get_workforce_setup(
     current_user: CurrentUser = Depends(require_permission(Permission.READ_BUSINESS_JOURNEY)),
     builder: BusinessBuilderService = Depends(get_business_builder_service),
+    journeys: BusinessJourneyService = Depends(get_business_journey_service),
     workforce: BusinessWorkforceService = Depends(get_business_workforce_service),
     halla: HallaIntegrationService = Depends(get_halla_integration_service),
 ) -> dict[str, Any]:

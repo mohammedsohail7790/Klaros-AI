@@ -19,7 +19,8 @@ from app.events.bus import EventBus
 from app.models.crm import Lead, LeadStatus, QualificationStatus
 from app.models.event import EventType
 from app.services.enrichment_service import LeadEnrichmentService
-from app.services.scoring import score_lead
+from app.services.qualification_policies import decide as decide_with_policies
+from app.services.scoring import ScoreResult, score_lead
 
 
 @dataclass
@@ -78,6 +79,12 @@ class LeadQualificationService:
             final_status = lead.qualification_status
 
             await session.commit()
+
+        for etype, payload in extra_events:
+            await self._bus.publish(
+                tenant_id=tenant_id, event_type=EventType(etype), source="crm.qualification", entity_type="lead",
+                entity_id=lead_id, payload=payload, idempotency_key=f"qualification-policy:{lead_id}:{etype}:{payload.get('category', '')}",
+            )
 
         if decided:
             # A neutral update: announcing "qualified"/"unqualified" here would be a claim about a decision this step did not make.

@@ -176,7 +176,7 @@ async def test_duplicate_event_delivered_twice_executes_action_once(event_bus, t
     # And even a raw re-delivery of the same message to the handler (bypassing
     # publish-level dedup entirely) is caught at the handler level:
     result = await event_bus._handle_one(
-        event.id, event_bus._subscriptions[EventType.INVOICE_CREATED][0]
+        event.tenant_id, event.id, event_bus._subscriptions[EventType.INVOICE_CREATED][0]
     )
     assert result is None
     assert len(notification_ids) == 1  # still exactly one notification created

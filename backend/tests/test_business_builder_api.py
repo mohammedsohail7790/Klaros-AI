@@ -51,6 +51,19 @@ async def _seed_registry() -> None:
         await session.commit()
 
 
+async def _seed_registry_only_module() -> None:
+    """A registry row with NO capabilities: Medical Tourism and Dropshipping both have domain functionality now,
+    so the "nothing to enable" behaviour is exercised with a purpose-made empty module."""
+    import uuid
+
+    from app.db.session import async_session_maker
+    from app.models.vertical_extension import VerticalExtension
+
+    async with async_session_maker() as session:
+        session.add(VerticalExtension(id=uuid.uuid4(), key="registry_only_demo", name="Registry Only Demo", description="Test fixture with no capabilities.", version="0.0.0-registry-only", status="BETA", capabilities=[], configuration_schema=None, extra_metadata=None))
+        await session.commit()
+
+
 async def _seed_catalog() -> None:
     """Insert the real platform provider catalog (the test DB has no migration seed)."""
     from app.data.integration_provider_catalog_seed import SEED_PROVIDERS
@@ -215,6 +228,7 @@ async def test_requires_authentication_and_rbac(client) -> None:
 
 async def test_enable_module_is_explicit_idempotent_and_honest_about_empty_modules(client) -> None:
     await _seed_registry()
+    await _seed_registry_only_module()
     token = await _register(client, "Module Co", "module@example.com")
     h = {"Authorization": f"Bearer {token}"}
     r1 = await client.post("/api/v1/business-builder/modules/medical_tourism/enable", headers=h)
@@ -249,6 +263,7 @@ _REFERRAL = (
 
 async def test_industry_module_suggested_then_enabled_adds_registry_requirements(client) -> None:
     await _seed_registry()
+    await _seed_registry_only_module()
     token = await _register(client, "Referral Co", "referral@example.com")
     h = {"Authorization": f"Bearer {token}"}
     await _journey_via_fallback(client, h, *_REFERRAL)
@@ -258,7 +273,7 @@ async def test_industry_module_suggested_then_enabled_adds_registry_requirements
     assert suggest and suggest[0]["kind"] == "enable_vertical"
     assert next(m for m in before["modules"] if m["key"] == "medical_tourism")["enabled"] is False
     # Registry-only module is never suggested as enable-able.
-    assert not [a for a in before["next_actions"] if a["id"] == "enable-module:dropshipping"]
+    assert not [a for a in before["next_actions"] if a["id"] == "enable-module:registry_only_demo"]
 
     assert (await client.post("/api/v1/business-builder/modules/medical_tourism/enable", headers=h)).status_code == 200
     after = (await client.get("/api/v1/business-builder/overview", headers=h)).json()

@@ -855,7 +855,7 @@ async def test_replaying_dead_lettered_refund_sync_succeeds_once_payment_is_sync
 
     monkeypatch.setattr(QuickBooksClient, "create_refund_receipt", _fake_create_refund_receipt)
 
-    result = await event_bus.replay(event.id, "finance_quickbooks_refund_sync")
+    result = await event_bus.replay(event.tenant_id, event.id, "finance_quickbooks_refund_sync")
     assert result == ProcessingStatus.SUCCESS
 
     async with async_session_maker() as session:

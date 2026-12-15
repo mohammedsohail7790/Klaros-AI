@@ -18,12 +18,17 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.deps import CurrentUser, get_current_user
-from app.api.tool_deps import execution_context, get_tool_registry, raise_http_for_tool_error
+from app.api.tool_deps import execution_context, get_tool_registry, get_wired_event_bus, raise_http_for_tool_error
 from app.db.session import async_session_maker
 from app.models.medical_tourism import ReferralCommissionBasis
 from app.models.rbac import Permission, role_has_permission
-from app.services import medical_tourism_operations
-from app.services.medical_tourism_service import InvalidRelationshipError, MedicalTourismService, NotFoundError
+from app.events.bus import EventBus
+from app.services import medical_tourism_appointments, medical_tourism_knowledge, medical_tourism_operations, medical_tourism_pilot
+from app.services.medical_tourism_qualification import requalify
+from app.services.medical_tourism_safety import classify
+from app.services.medical_tourism_stages import as_dict as stage_dict
+from app.services.medical_tourism_stages import load_pilot_states
+from app.services.medical_tourism_service import InvalidIntakeError, InvalidRelationshipError, MedicalTourismService, NotFoundError
 from app.tools.errors import ToolError
 from app.tools.registry import ToolRegistry
 
@@ -99,19 +104,41 @@ def _credential_to_dict(c) -> dict[str, Any]:
     }
 
 
-def _patient_lead_to_dict(pl) -> dict[str, Any]:
-    return {
+def _patient_lead_to_dict(pl, *, include_sensitive: bool = False, stage: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Operational fields only by default. The two free-text health fields (`medical_history_summary`, `insurance_notes`) are
+    returned ONLY when `include_sensitive` is set (the single-record view for a person who manages the module); lists and
+    summaries carry just whether health information exists and whether the patient consented to its storage."""
+    out: dict[str, Any] = {
         "id": str(pl.id),
         "lead_id": str(pl.lead_id),
         "procedure_id": str(pl.procedure_id) if pl.procedure_id else None,
         "preferred_destination_country": pl.preferred_destination_country,
-        "medical_history_summary": pl.medical_history_summary,
         "travel_start_date": pl.travel_start_date.isoformat() if pl.travel_start_date else None,
         "travel_end_date": pl.travel_end_date.isoformat() if pl.travel_end_date else None,
         "has_insurance": pl.has_insurance,
-        "insurance_notes": pl.insurance_notes,
+        "has_medical_history": bool(pl.medical_history_summary),
+        "patient_country": pl.patient_country,
+        "preferred_language": pl.preferred_language,
+        "preferred_contact_time": pl.preferred_contact_time,
+        "budget_range": pl.budget_range,
+        "inquiry_type": pl.inquiry_type,
+        "urgency_type": pl.urgency_type,
+        "contact_consent": pl.contact_consent,
+        "contact_preference": pl.contact_preference,
+        "medical_info_consent": pl.medical_info_consent,
+        "consent_recorded_at": pl.consent_recorded_at.isoformat() if pl.consent_recorded_at else None,
+        "consent_wording_version": pl.consent_wording_version,
+        "safety_flagged": bool(pl.safety_category),
+        "safety_category": pl.safety_category,
+        "preferred_provider_id": str(pl.preferred_provider_id) if pl.preferred_provider_id else None,
         "created_at": pl.created_at.isoformat(),
     }
+    if include_sensitive:
+        out["medical_history_summary"] = pl.medical_history_summary
+        out["insurance_notes"] = pl.insurance_notes
+    if stage is not None:
+        out["pilot"] = stage
+    return out
 
 
 def _consultation_to_dict(c) -> dict[str, Any]:
@@ -366,8 +393,15 @@ async def list_patient_leads(
     patient_leads, total = await service.list_patient_leads(
         current_user.tenant_id, procedure_id=procedure_id, limit=limit, offset=offset
     )
+    from app.db.session import set_tenant_context
+
+    async with async_session_maker() as session:
+        await set_tenant_context(session, current_user.tenant_id)
+        states = await load_pilot_states(session, current_user.tenant_id, [pl.lead_id for pl in patient_leads])
     return {
-        "patient_leads": [_patient_lead_to_dict(pl) for pl in patient_leads],
+        "patient_leads": [
+            _patient_lead_to_dict(pl, stage=stage_dict(states[pl.lead_id]) if pl.lead_id in states else None) for pl in patient_leads
+        ],
         "total": total,
         "limit": limit,
         "offset": offset,
@@ -432,7 +466,14 @@ async def get_patient_lead(
         patient_lead = await service.get_patient_lead(current_user.tenant_id, patient_lead_id)
     except NotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    return {"patient_lead": _patient_lead_to_dict(patient_lead)}
+    from app.db.session import set_tenant_context
+
+    can_see_health_text = current_user.role is not None and role_has_permission(current_user.role, Permission.MANAGE_MEDICAL_TOURISM)
+    async with async_session_maker() as session:
+        await set_tenant_context(session, current_user.tenant_id)
+        states = await load_pilot_states(session, current_user.tenant_id, [patient_lead.lead_id])
+    st = states.get(patient_lead.lead_id)
+    return {"patient_lead": _patient_lead_to_dict(patient_lead, include_sensitive=can_see_health_text, stage=stage_dict(st) if st else None)}
 
 
 async def _require_consent_for_patient_lead(tenant_id: uuid.UUID, lead_id: uuid.UUID, body: dict) -> None:
@@ -460,6 +501,7 @@ async def _require_consent_for_patient_lead(tenant_id: uuid.UUID, lead_id: uuid.
 async def create_patient_lead(
     body: dict,
     current_user: CurrentUser = Depends(get_current_user),
+    bus: EventBus = Depends(get_wired_event_bus),
 ) -> dict[str, Any]:
     """body = {lead_id, procedure_id?, preferred_destination_country?, medical_history_summary?,
     travel_start_date?, travel_end_date?, has_insurance?, insurance_notes?}"""
@@ -479,11 +521,25 @@ async def create_patient_lead(
             travel_end_date=travel_end_date,
             has_insurance=body.get("has_insurance"),
             insurance_notes=body.get("insurance_notes"),
+            patient_country=body.get("patient_country"),
+            preferred_language=body.get("preferred_language"),
+            preferred_contact_time=body.get("preferred_contact_time"),
+            budget_range=body.get("budget_range"),
+            inquiry_type=body.get("inquiry_type"),
+            urgency_type=body.get("urgency_type"),
+            contact_consent=body.get("contact_consent"),
+            contact_preference=body.get("contact_preference"),
+            medical_info_consent=body.get("medical_info_consent"),
+            consent_wording_version=body.get("consent_wording_version"),
+            preferred_provider_id=uuid.UUID(body["preferred_provider_id"]) if body.get("preferred_provider_id") else None,
         )
     except NotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except InvalidRelationshipError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except InvalidIntakeError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    await requalify(bus, current_user.tenant_id, patient_lead.lead_id)
     return {"patient_lead": _patient_lead_to_dict(patient_lead)}
 
 
@@ -650,3 +706,63 @@ async def update_referral_commission_status(
     except InvalidRelationshipError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     return {"referral_commission": _referral_commission_to_dict(commission)}
+
+
+# --- Pilot: blueprint, readiness, knowledge, safety, provider assignment -----------------------------------
+
+
+@router.get("/pilot/blueprint")
+async def pilot_blueprint(current_user: CurrentUser = Depends(get_current_user)) -> dict[str, Any]:
+    """The pilot blueprint (configuration and platform rules). Static structure; no tenant data and no clinical content."""
+    _require_read(current_user)
+    return medical_tourism_pilot.pilot_blueprint()
+
+
+@router.get("/pilot/readiness")
+async def pilot_readiness(current_user: CurrentUser = Depends(get_current_user)) -> dict[str, Any]:
+    """What is really in place for this tenant, including what is still missing. Never reports the AI workforce as live."""
+    _require_read(current_user)
+    from app.services import pilot_activation
+
+    result = await medical_tourism_pilot.pilot_readiness(current_user.tenant_id)
+    result["demo_mode"] = await pilot_activation.demo_label(current_user.tenant_id, "medical_tourism")
+    return result
+
+
+@router.post("/pilot/knowledge/seed")
+async def seed_pilot_knowledge(current_user: CurrentUser = Depends(get_current_user)) -> dict[str, Any]:
+    """Create the missing knowledge templates (placeholders). Existing files are never overwritten. Idempotent."""
+    _require_manage(current_user)
+    return await medical_tourism_knowledge.seed_templates(async_session_maker, current_user.tenant_id, actor_id=current_user.id)
+
+
+@router.post("/safety/classify")
+async def classify_text(body: dict, current_user: CurrentUser = Depends(get_current_user)) -> dict[str, Any]:
+    """Classify a piece of text with the deterministic safety policy. The text is never stored, logged or echoed back."""
+    _require_read(current_user)
+    text = body.get("text")
+    if not isinstance(text, str) or len(text) > 5000:
+        raise HTTPException(status_code=422, detail="text must be a string of at most 5000 characters")
+    r = classify(text)
+    return {
+        "category": r.category.value, "matched": r.matched, "severity": r.severity, "requires_human": r.requires_human,
+        "safe_response_policy": r.safe_response_policy, "categories": [c.value for c in r.categories], "flags": list(r.flags),
+        "emergency_instruction": r.emergency_instruction,
+    }
+
+
+@router.put("/patient-leads/{patient_lead_id}/provider")
+async def assign_patient_provider(
+    patient_lead_id: uuid.UUID, body: dict, current_user: CurrentUser = Depends(get_current_user)
+) -> dict[str, Any]:
+    """A person chooses the provider for a patient (and any waiting appointment gets its consultation). The system never
+    infers this on its own beyond the documented deterministic cases."""
+    _require_manage(current_user)
+    try:
+        provider_id = uuid.UUID(str(body.get("provider_id")))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="provider_id must be a UUID") from exc
+    try:
+        return await medical_tourism_appointments.assign_provider(async_session_maker, current_user.tenant_id, patient_lead_id, provider_id)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

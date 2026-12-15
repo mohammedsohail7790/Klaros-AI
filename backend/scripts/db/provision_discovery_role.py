@@ -109,13 +109,17 @@ _VALID_IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # are consumed directly by dispatch without a second per-tenant re-fetch).
 _TABLE_COLUMN_GRANTS: dict[str, tuple[str, ...]] = {
     # EventBus.reconcile_stuck_events (backend/app/events/bus.py) — real
-    # current usage is id/tenant_id/event_type (re-enqueue + logging);
-    # status and created_at are also granted since they are the query's
-    # own WHERE-clause filter columns (status = PUBLISHED, created_at <
-    # cutoff) — a column used only to filter, never returned, still needs
-    # SELECT privilege on it under Postgres's column-privilege model.
-    # `payload` and every other column are deliberately NOT granted.
-    "events": ("id", "tenant_id", "event_type", "status", "created_at"),
+    # current usage is id/tenant_id/event_type/correlation_id (re-enqueue +
+    # logging — `correlation_id` added when round 9 of the staging-
+    # readiness task actually wired this method up to read through this
+    # role, which this grant had been provisioned for but unused until
+    # then); status and created_at are also granted since they are the
+    # query's own WHERE-clause filter columns (status = PUBLISHED,
+    # created_at < cutoff) — a column used only to filter, never returned,
+    # still needs SELECT privilege on it under Postgres's column-privilege
+    # model. `payload` and every other column are deliberately NOT
+    # granted.
+    "events": ("id", "tenant_id", "event_type", "correlation_id", "status", "created_at"),
     # AutomationService.check_and_dispatch_scheduled (backend/app/services/
     # automation_service.py) — discovery query joins Automation +
     # AutomationVersion, filtering on Automation.status/AutomationVersion.

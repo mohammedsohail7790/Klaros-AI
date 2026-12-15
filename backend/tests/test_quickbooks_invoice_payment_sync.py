@@ -843,7 +843,7 @@ async def test_replaying_dead_lettered_invoice_payment_sync_succeeds_once_invoic
 
     monkeypatch.setattr(QuickBooksClient, "create_payment", _fake_create_payment)
 
-    result = await event_bus.replay(event.id, "finance_quickbooks_invoice_payment_sync")
+    result = await event_bus.replay(event.tenant_id, event.id, "finance_quickbooks_invoice_payment_sync")
     assert result == ProcessingStatus.SUCCESS
 
     async with async_session_maker() as session:
