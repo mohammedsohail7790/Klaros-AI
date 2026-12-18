@@ -399,6 +399,16 @@ const PAGE: ServicePageProps = {
       ]
     },
     {
+      "kind": "gallery",
+      "eyebrow": "See it live",
+      "title": "Real screens from the Klaros AI dashboard.",
+      "intro": "Every call the AI receptionist takes becomes a lead here automatically, and every booking lands straight on your calendar.",
+      "items": [
+        { "src": "/screenshots/dashboard/overview.png", "alt": "Klaros AI leads dashboard with calls automatically turned into leads" },
+        { "src": "/screenshots/dashboard/calendar.png", "alt": "Klaros AI calendar showing appointments booked by the AI receptionist" }
+      ]
+    },
+    {
       "kind": "faq",
       "title": "Frequently Asked Questions",
       "items": [
