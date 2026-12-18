@@ -56,6 +56,19 @@ const PAGE: ServicePageProps = {
       ],
     },
     {
+      kind: "gallery",
+      eyebrow: "See a real audit",
+      title: "A real 4-page sample report.",
+      intro: "Generated from the same engine we use for a real client, with placeholder business data, so you know exactly what you're paying for.",
+      items: [
+        { src: "/sample-audit/preview-1-cover.png", alt: "Sample Klaros AI Opportunity Audit — cover page" },
+        { src: "/sample-audit/preview-2-findings.png", alt: "Sample Klaros AI Opportunity Audit — findings and opportunities" },
+        { src: "/sample-audit/preview-3-roadmap.png", alt: "Sample Klaros AI Opportunity Audit — proposed roadmap" },
+        { src: "/sample-audit/preview-4-investment.png", alt: "Sample Klaros AI Opportunity Audit — project investment" },
+      ],
+      downloadCta: { label: "Download the full sample PDF", href: "/sample-audit/klaros-ai-sample-opportunity-audit.pdf" },
+    },
+    {
       kind: "faq",
       title: "Questions owners ask before they start.",
       items: [

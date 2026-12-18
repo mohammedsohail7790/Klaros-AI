@@ -90,6 +90,16 @@ export type ServiceBlock =
       eyebrow?: string;
       title: string;
       items: { quote: string; name: string; role: string }[];
+    }
+  | {
+      kind: "gallery";
+      id?: string;
+      eyebrow?: string;
+      title: string;
+      intro?: string;
+      items: { src: string; alt: string; caption?: string }[];
+      /** A link under the gallery, e.g. to download the full sample PDF. */
+      downloadCta?: ServiceCta;
     };
 
 export interface ServicePageProps {
@@ -418,6 +428,46 @@ function Block({ block }: { block: ServiceBlock }) {
               </li>
             ))}
           </ul>
+        </>
+      );
+    case "gallery":
+      return (
+        <>
+          <Heading
+            eyebrow={block.eyebrow}
+            title={block.title}
+            intro={block.intro}
+          />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+            {block.items.map((item) => (
+              <li
+                key={item.src}
+                className="overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-card"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+                {item.caption && (
+                  <p className="px-4 py-3 text-sm text-muted">
+                    {item.caption}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+          {block.downloadCta && (
+            <Link
+              href={block.downloadCta.href}
+              className="mt-6 inline-flex items-center gap-1 text-[15px] font-medium text-accent hover:underline"
+            >
+              {block.downloadCta.label}{" "}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
         </>
       );
     case "faq":
