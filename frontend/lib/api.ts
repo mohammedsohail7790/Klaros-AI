@@ -6589,3 +6589,147 @@ export function goLiveOutreachCampaign(token: string, campaignId: string) {
     body: JSON.stringify({ confirm: true }),
   });
 }
+
+// --- Generic pilot control center (/api/v1/pilots) -----------------------------------------------------------
+
+export type PilotStatus = "READY" | "BLOCKED" | "NOT_READY" | "DEMO_ONLY";
+
+export interface PilotDimension {
+  status: PilotStatus;
+  reasons: string[];
+}
+
+export interface PilotBlocker {
+  key: string;
+  blocker: string;
+  why: string;
+  owner: string;
+  what_is_needed: string;
+  status: string;
+}
+
+export interface PilotChainNode {
+  key: string;
+  label: string;
+  status: PilotStatus;
+  detail?: string;
+}
+
+export interface PilotOverviewEntry {
+  key: string;
+  title: string;
+  enabled: boolean;
+  mode: string;
+  demo_label: string | null;
+  status: PilotStatus;
+  dimensions: Record<string, PilotDimension>;
+  blockers: PilotBlocker[];
+}
+
+export interface PilotsOverview {
+  pilots: PilotOverviewEntry[];
+  production_ready_count: number;
+  halla_limitation: string;
+}
+
+export interface PilotReport extends PilotOverviewEntry {
+  demo_seeded_at: string | null;
+  demo_summary: Record<string, unknown> | null;
+  evidence: Record<string, unknown>;
+  halla_limitation: string;
+  checks: { key: string; dimension: string; status: PilotStatus; reason: string }[];
+  chain: PilotChainNode[];
+  facts: Record<string, unknown>;
+}
+
+export function getPilotsOverview(token: string) {
+  return request<PilotsOverview>("/api/v1/pilots", { headers: authHeaders(token) });
+}
+
+export function getPilotReport(token: string, key: string) {
+  return request<PilotReport>(`/api/v1/pilots/${key}`, { headers: authHeaders(token) });
+}
+
+export function seedPilotDemo(token: string, key: string) {
+  return request<{ already_seeded: boolean; demo_seeded_at?: string | null; summary: Record<string, unknown> | null }>(
+    `/api/v1/pilots/${key}/demo/seed`,
+    { method: "POST", headers: authHeaders(token) }
+  );
+}
+
+// --- Medical Tourism pilot setup (/api/v1/medical-tourism/pilot) ---------------------------------------------
+
+export interface MedicalTourismPilotBlueprint {
+  version: string;
+  business_objective: { statement: string; needs_business_data: string[] };
+  target_customer: { description: string; needs_business_data: string[] };
+  services: { source: string; knowledge_categories: string[] };
+  lead_sources: { configured: string[]; note: string };
+  qualification_criteria: Record<string, unknown>;
+  customer_journey: string[];
+  ai_workforce: {
+    deployment_status: string;
+    halla_side_gap: string;
+    agents: {
+      key: string;
+      name: string;
+      purpose: string;
+      responsibilities: string[];
+      never: string[];
+      hands_over_when: string[];
+      knowledge_categories: string[];
+      klaros_outputs: string[];
+      deployment_status: string;
+    }[];
+  };
+  human_escalation: { triggers: string[]; needs_business_data: string[] };
+  appointment_flow: { rules: string[]; provider_assignment: string };
+  follow_up: { first_contact_target_hours: number; note: string };
+  analytics: { stages: string[]; never_aggregated: string[] };
+  kpis: string[];
+  knowledge_categories: string[];
+  consent: { version: string; wording: Record<string, string> };
+}
+
+export interface MedicalTourismKnowledgeCategoryStatus {
+  key: string;
+  title: string;
+  path: string;
+  exists: boolean;
+  provenance: string | null;
+  placeholder: boolean;
+  verified: boolean;
+}
+
+export interface MedicalTourismPilotReadiness {
+  providers: number;
+  procedures: number;
+  patient_leads: number;
+  knowledge: {
+    categories: MedicalTourismKnowledgeCategoryStatus[];
+    total: number;
+    seeded: number;
+    verified: number;
+    placeholders: number;
+  };
+  workforce_status: string;
+  ready_for_live_patients: boolean;
+  blockers: string[];
+  halla_side_gap: string;
+  demo_mode: string | null;
+}
+
+export function getPilotBlueprint(token: string) {
+  return request<MedicalTourismPilotBlueprint>("/api/v1/medical-tourism/pilot/blueprint", { headers: authHeaders(token) });
+}
+
+export function getPilotReadiness(token: string) {
+  return request<MedicalTourismPilotReadiness>("/api/v1/medical-tourism/pilot/readiness", { headers: authHeaders(token) });
+}
+
+export function seedPilotKnowledge(token: string) {
+  return request<{ created: string[]; existing: string[] }>("/api/v1/medical-tourism/pilot/knowledge/seed", {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+}

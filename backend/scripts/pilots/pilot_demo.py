@@ -1,4 +1,4 @@
-"""Local synthetic pilot demo runner: drives BOTH pilots end to end through a locally running Klaros API.
+"""Local synthetic pilot demo runner: drives every registered pilot end to end through a locally running Klaros API.
 
     python -m scripts.pilots.pilot_demo [--base http://127.0.0.1:8000]
 
@@ -83,7 +83,6 @@ def main() -> int:
     ap.add_argument("--base", default="http://127.0.0.1:8000")
     args = ap.parse_args()
     run_pilot(args.base, "medical_tourism", "Medical Tourism")
-    run_pilot(args.base, "dropshipping", "Dropshipping")
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
 

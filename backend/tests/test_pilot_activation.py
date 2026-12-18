@@ -1,10 +1,10 @@
-"""Pilot activation for Medical Tourism and Dropshipping — the REAL Klaros application stack on the test database.
+"""Pilot activation for Medical Tourism — the REAL Klaros application stack on the test database.
 
-Proves: honest readiness (six dimensions, never production-ready by passing tests), the LOCAL SYNTHETIC demos (clearly marked, deterministic,
-idempotent, refused in production, driven through the verticals' own API), demo knowledge that can never be mistaken for verified knowledge, a
-person's verification path, safety regression for both verticals, the Halla boundary (specified, not deployed; no unsafe data outbound), Business
+Proves: honest readiness (six dimensions, never production-ready by passing tests), the LOCAL SYNTHETIC demo (clearly marked, deterministic,
+idempotent, refused in production, driven through the vertical's own API), demo knowledge that can never be mistaken for verified knowledge, a
+person's verification path, safety regression, the Halla boundary (specified, not deployed; no unsafe data outbound), Business
 Builder representation, RBAC, tenant isolation, rate limiting and honeypots, and log/secret hygiene.
-Does NOT prove: anything about real Halla agents, payment providers, suppliers or carriers (none is connected), or real business data (none exists).
+Does NOT prove: anything about real Halla agents (none is connected), or real business data (none exists).
 """
 
 import logging
@@ -16,11 +16,10 @@ pytestmark = pytest.mark.asyncio
 
 from app.core.config import get_settings  # noqa: E402
 from app.core.rate_limit import reset_rate_limit_backend  # noqa: E402
-from tests.test_dropshipping_pilot import _ds_tenant  # noqa: E402
 from tests.test_medical_tourism_pilot import _h, _mt_tenant, _role_token  # noqa: E402
 
 DIMS = ("ENGINEERING_READY", "BUSINESS_DATA_READY", "KNOWLEDGE_READY", "WORKFORCE_READY", "INTEGRATION_READY", "PRODUCTION_READY")
-MT, DS = "medical_tourism", "dropshipping"
+MT = "medical_tourism"
 
 
 async def _pilot(client, token, key, expect=200):
@@ -44,11 +43,6 @@ async def _mt_demo(client, name="MT Demo", email="mtdemo@example.com"):
     return token, tid, await _seed(client, token, MT)
 
 
-async def _ds_demo(client, name="DS Demo", email="dsdemo@example.com"):
-    token, tid = await _ds_tenant(client, name, email)
-    return token, tid, await _seed(client, token, DS)
-
-
 # =============================================================================================== readiness, with no demo
 async def test_a_module_that_is_not_enabled_reports_not_ready_with_a_reason_for_every_dimension(client) -> None:
     from tests.test_business_journey_api import _register
@@ -59,9 +53,9 @@ async def test_a_module_that_is_not_enabled_reports_not_ready_with_a_reason_for_
     assert set(r["dimensions"]) == set(DIMS) and all(d["status"] == "NOT_READY" and d["reasons"] for d in r["dimensions"].values())
 
 
-@pytest.mark.parametrize("key", [MT, DS])
-async def test_an_enabled_empty_pilot_is_engineering_ready_but_nothing_else_and_never_production_ready(client, key) -> None:
-    token, _ = await (_mt_tenant if key == MT else _ds_tenant)(client, "Empty Pilot", f"empty{key}@example.com")
+async def test_an_enabled_empty_pilot_is_engineering_ready_but_nothing_else_and_never_production_ready(client) -> None:
+    key = MT
+    token, _ = await _mt_tenant(client, "Empty Pilot", f"empty{key}@example.com")
     r = await _pilot(client, token, key)
     d = r["dimensions"]
     assert set(d) == set(DIMS) and r["mode"] == "UNSET" and r["demo_label"] is None
@@ -76,14 +70,12 @@ async def test_an_enabled_empty_pilot_is_engineering_ready_but_nothing_else_and_
     assert any("Halla" in reason for reason in d["WORKFORCE_READY"]["reasons"])
 
 
-@pytest.mark.parametrize("key", [MT, DS])
-async def test_the_blocker_matrix_is_complete_and_every_entry_is_explained(client, key) -> None:
-    token, _ = await (_mt_tenant if key == MT else _ds_tenant)(client, "Matrix Co", f"matrix{key}@example.com")
+async def test_the_blocker_matrix_is_complete_and_every_entry_is_explained(client) -> None:
+    key = MT
+    token, _ = await _mt_tenant(client, "Matrix Co", f"matrix{key}@example.com")
     r = await _pilot(client, token, key)
     keys = {b["key"] for b in r["blockers"]}
     required = {"real_business_data", "verified_knowledge", "halla_agents", "halla_safety_limitation", "production_db_role", "hosting", "consent_legal_review", "customer_notifications", "staging_migration"}
-    if key == DS:
-        required |= {"payment_provider", "supplier_integration", "carrier_integration"}
     assert required <= keys
     for b in r["blockers"]:
         assert set(b) == {"key", "blocker", "why", "owner", "what_is_needed", "status"} and all(b[f] for f in b)
@@ -92,13 +84,13 @@ async def test_the_blocker_matrix_is_complete_and_every_entry_is_explained(clien
     assert all(any(o in reason for reason in r["dimensions"]["PRODUCTION_READY"]["reasons"]) for o in open_)  # open blockers are listed as reasons
 
 
-async def test_the_overview_lists_both_pilots_and_counts_zero_production_ready(client) -> None:
+async def test_the_overview_lists_the_pilot_and_counts_zero_production_ready(client) -> None:
     token, _ = await _mt_tenant(client, "Overview Co", "overviewpilots@example.com")
     r = await client.get("/api/v1/pilots", headers=_h(token))
     assert r.status_code == 200
     j = r.json()
-    assert {p["key"] for p in j["pilots"]} == {MT, DS} and j["production_ready_count"] == 0
-    assert next(p for p in j["pilots"] if p["key"] == MT)["enabled"] is True and next(p for p in j["pilots"] if p["key"] == DS)["enabled"] is False
+    assert {p["key"] for p in j["pilots"]} == {MT} and j["production_ready_count"] == 0
+    assert next(p for p in j["pilots"] if p["key"] == MT)["enabled"] is True
     assert (await client.get("/api/v1/pilots/nope", headers=_h(token))).status_code == 404
 
 
@@ -186,64 +178,10 @@ def _collect(node, key):
     return found
 
 
-# =============================================================================================== Dropshipping demo
-async def test_the_dropshipping_demo_runs_the_whole_customer_journey_through_the_real_api(client) -> None:
-    token, tid, seeded = await _ds_demo(client)
-    s = seeded["summary"]
-    assert (s["suppliers"], s["products"], s["knowledge_categories"], s["enquiries"], s["orders"], s["returns"]) == (1, 8, 17, 4, 4, 1)
-    stages = {j["case"]: j for j in s["journey"]}
-    assert stages["product_enquiry_qualified"]["stage"] == "QUALIFIED"
-    assert (stages["order_completed_after_return_and_refund_record"]["order_status"], stages["order_completed_after_return_and_refund_record"]["payment_status"]) == ("COMPLETED", "REFUNDED")
-    assert stages["order_pending"]["fulfillment_status"] == "PENDING" and stages["order_paid_in_fulfillment"]["fulfillment_status"] == "PROCESSING"
-    assert all(stages[c]["data_origin"] == "MOCKED" for c in stages if c.startswith("order_"))
-    assert stages["human_review_chargeback"]["stage"] == "HUMAN_REVIEW" and stages["human_review_chargeback"]["safety_category"] == "CHARGEBACK"
-    assert stages["human_review_fabrication"]["stage"] == "HUMAN_REVIEW" and stages["human_review_fabrication"]["safety_category"] == "FABRICATION_REQUEST"
-    assert stages["incomplete_enquiry"]["stage"] == "PRODUCT_INTEREST"
-    orders = (await client.get("/api/v1/dropshipping/orders?limit=50", headers=_h(token))).json()["orders"]
-    assert len(orders) == 4 and all(o["data_origin"] == "MOCKED" and o["fulfillment_adapter"] == "MOCK" for o in orders)
-    by_status = sorted((o["status"], o["payment_status"], o["fulfillment_status"]) for o in orders)
-    assert ("COMPLETED", "REFUNDED", "RETURNED") in by_status and ("PENDING", "UNPAID", "PENDING") in by_status
-    assert ("CONFIRMED", "UNPAID", "CONFIRMED") in by_status and ("CONFIRMED", "PAID", "PROCESSING") in by_status
-    ret = (await client.get("/api/v1/dropshipping/returns", headers=_h(token))).json()["returns"]
-    assert len(ret) == 1 and ret[0]["status"] == "CLOSED" and ret[0]["refund_status"] == "REFUNDED"
-    assert (await _seed(client, token, DS))["already_seeded"] is True
-    assert (await client.get("/api/v1/dropshipping/products?limit=50", headers=_h(token))).json()["total"] == 8
-
-
-async def test_every_dropshipping_demo_record_is_marked_with_no_credentials_and_unknown_stays_unknown(client) -> None:
-    token, tid, _ = await _ds_demo(client, "DS Mark", "dsmark@example.com")
-    products = (await client.get("/api/v1/dropshipping/products?limit=50", headers=_h(token))).json()["products"]
-    assert len(products) == 8 and all(p["name"].startswith("[DEMO] ") and p["sku"].startswith("DEMO-") for p in products)
-    mystery = next(p for p in products if "Mystery" in p["name"])
-    assert mystery["selling_price"] is None and mystery["margin_pct"] is None and mystery["stock_quantity"] is None and mystery["availability_status"] == "UNKNOWN"
-    assert {"selling_price", "stock", "shipping_regions"} <= set(mystery["data_gaps"])
-    sup = (await client.get("/api/v1/dropshipping/suppliers", headers=_h(token))).json()["suppliers"]
-    assert len(sup) == 1 and sup[0]["name"].startswith("[DEMO] DEMO_SUPPLIER")
-    blob = str(sup).lower()
-    assert all(w not in blob for w in ("password", "api_key", "secret", "token", "@"))  # no credential and no contact route
-    cfg = (await client.get("/api/v1/dropshipping/pilot/config", headers=_h(token))).json()
-    assert "DEMO / SYNTHETIC" in cfg["config"]["business_description"]
-
-
-async def test_the_dropshipping_demo_reports_demo_only_and_keeps_demo_money_out_of_real_figures(client) -> None:
-    token, _, _ = await _ds_demo(client, "DS Status", "dsstatus@example.com")
-    r = await _pilot(client, token, DS)
-    d = r["dimensions"]
-    assert r["status"] == "DEMO_ONLY" and d["BUSINESS_DATA_READY"]["status"] == "DEMO_ONLY" and d["KNOWLEDGE_READY"]["status"] == "DEMO_ONLY"
-    assert d["INTEGRATION_READY"]["status"] == "BLOCKED" and d["PRODUCTION_READY"]["status"] == "BLOCKED" and d["ENGINEERING_READY"]["status"] == "READY"
-    for k in ("payment_provider", "supplier_integration", "carrier_integration", "customer_notifications"):
-        assert _by(r, k)["status"] == "BLOCKED"
-    ov = (await client.get("/api/v1/dropshipping/pilot/overview", headers=_h(token))).json()
-    assert "DEMO / SYNTHETIC" in ov["demo_mode"]
-    m = {x["key"]: x for x in ov["dashboard"]["metrics"]}
-    assert ov["dashboard"]["mocked"]["orders"] == 4 and m["ds_orders"]["value"] == 0  # every demo order is MOCKED, excluded from REAL figures
-    assert m["ds_revenue"]["quality"] == "UNAVAILABLE" and m["ds_total_enquiries"]["value"] == 4
-
-
 # =============================================================================================== knowledge: demo is never verified
-@pytest.mark.parametrize("key,prefix,total", [(MT, "medical-tourism/", 14), (DS, "dropshipping/", 17)])
+@pytest.mark.parametrize("key,prefix,total", [(MT, "medical-tourism/", 14)])
 async def test_demo_knowledge_is_synthetic_marked_and_verified_only_retrieval_never_returns_it(client, key, prefix, total) -> None:
-    token, tid, _ = await (_mt_demo if key == MT else _ds_demo)(client, f"Know {key}", f"know{key}@example.com")
+    token, tid, _ = await _mt_demo(client, f"Know {key}", f"know{key}@example.com")
     from app.db.session import async_session_maker
     from app.services import knowledge_provenance as kp
     from app.services.knowledge_retrieval_service import KnowledgeRetrievalService
@@ -326,9 +264,7 @@ async def test_invalid_business_configuration_is_refused(client, bad) -> None:
     assert "x" * 50 not in (await _pilot(client, token, MT))["facts"]["config"]["values"].get("contact_rules", "")
 
 
-async def test_the_configuration_endpoint_exists_only_for_pilots_that_use_it_and_needs_the_module(client) -> None:
-    token, _ = await _ds_tenant(client, "Cfg DS", "cfgds@example.com")
-    assert (await client.put(f"/api/v1/pilots/{DS}/business-config", json={"currency": "USD"}, headers=_h(token))).status_code == 409  # Dropshipping has its own endpoint
+async def test_the_configuration_endpoint_needs_the_module(client) -> None:
     from tests.test_business_journey_api import _register
 
     other = await _register(client, "Not Enabled", "notenabled@example.com")
@@ -336,9 +272,9 @@ async def test_the_configuration_endpoint_exists_only_for_pilots_that_use_it_and
 
 
 # =============================================================================================== refusals, RBAC, tenant isolation
-@pytest.mark.parametrize("key", [MT, DS])
-async def test_demo_seeding_is_refused_in_production_and_without_the_module(client, monkeypatch, key) -> None:
-    token, tid = await (_mt_tenant if key == MT else _ds_tenant)(client, "Refuse Demo", f"refusedemo{key}@example.com")
+async def test_demo_seeding_is_refused_in_production_and_without_the_module(client, monkeypatch) -> None:
+    key = MT
+    token, tid = await _mt_tenant(client, "Refuse Demo", f"refusedemo{key}@example.com")
     monkeypatch.setattr(get_settings(), "ENV", "production")
     r = await client.post(f"/api/v1/pilots/{key}/demo/seed", headers=_h(token))
     assert r.status_code == 409 and "production" in r.json()["detail"]
@@ -412,10 +348,9 @@ async def test_dropshipping_safety_regression(text, category) -> None:
 
 
 async def test_the_safety_probes_that_readiness_runs_are_the_ones_these_tests_assert() -> None:
-    from app.services import dropshipping_activation, medical_tourism_activation
+    from app.services import medical_tourism_activation
 
     assert {c for _, c, _ in medical_tourism_activation.SAFETY_PROBES} >= {"EMERGENCY", "DIAGNOSIS_REQUEST", "PRESCRIPTION_REQUEST", "OUTCOME_GUARANTEE_REQUEST", "UNKNOWN_PROVIDER_REQUEST"}
-    assert {c for _, c in dropshipping_activation.SAFETY_PROBES} >= {"FABRICATION_REQUEST", "DELIVERY_GUARANTEE_REQUEST", "PAYMENT_DISPUTE", "REFUND_DISPUTE", "FRAUD_INDICATOR", "CHARGEBACK", "PROHIBITED_PRODUCT"}
 
 
 async def test_unsafe_demo_text_reaches_review_events_as_a_category_only(client) -> None:
@@ -425,16 +360,13 @@ async def test_unsafe_demo_text_reaches_review_events_as_a_category_only(client)
     events = await _events(tid, "lead.review_required")
     assert {e.payload["category"] for e in events} >= {"EMERGENCY", "DIAGNOSIS_REQUEST"}
     assert "chest pain" not in str([e.payload for e in events]) and "diagnose" not in str([e.payload for e in events])
-    token2, tid2, _ = await _ds_demo(client, "Events DS", "eventsds@example.com")
-    evs = await _events(tid2, "lead.review_required")
-    assert {e.payload["category"] for e in evs} >= {"CHARGEBACK", "FABRICATION_REQUEST"} and "chargeback with my bank" not in str([e.payload for e in evs])
 
 
 # =============================================================================================== Halla boundary
-@pytest.mark.parametrize("key,names", [(MT, ["receptionist_intake", "qualification", "follow_up_coordination"]), (DS, ["sales_product_assistant", "customer_support", "order_fulfillment"])])
+@pytest.mark.parametrize("key,names", [(MT, ["receptionist_intake", "qualification", "follow_up_coordination"])])
 async def test_the_three_agents_per_vertical_are_specified_not_deployed(client, key, names) -> None:
-    token, _ = await (_mt_tenant if key == MT else _ds_tenant)(client, "Spec Co", f"spec{key}@example.com")
-    path = "/api/v1/medical-tourism/pilot/blueprint" if key == MT else "/api/v1/dropshipping/pilot/blueprint"
+    token, _ = await _mt_tenant(client, "Spec Co", f"spec{key}@example.com")
+    path = "/api/v1/medical-tourism/pilot/blueprint"
     bp = (await client.get(path, headers=_h(token))).json()
     agents = bp["ai_workforce"]["agents"]
     assert [a["key"] for a in agents] == names and all(a["deployment_status"] == "SPECIFIED_NOT_DEPLOYED" for a in agents)
@@ -452,9 +384,9 @@ async def test_medical_tourism_agents_never_diagnose_prescribe_promise_or_invent
         assert must in never, must
 
 
-@pytest.mark.parametrize("key", [MT, DS])
-async def test_the_outbound_halla_configuration_carries_no_private_data_costs_or_secrets(client, key) -> None:
-    token, tid, _ = await (_mt_demo if key == MT else _ds_demo)(client, "Out Co", f"out{key}@example.com")
+async def test_the_outbound_halla_configuration_carries_no_private_data_costs_or_secrets(client) -> None:
+    key = MT
+    token, tid, _ = await _mt_demo(client, "Out Co", f"out{key}@example.com")
     from app.services.halla_integration_service import build_halla_workforce_config
     from app.services.operations_providers import get_workforce_context_provider
 
@@ -479,15 +411,13 @@ async def test_nothing_is_sent_to_halla_by_the_demos(client, monkeypatch) -> Non
 
     monkeypatch.setattr(httpx.AsyncClient, "send", spy)
     await _mt_demo(client, "No Net MT", "nonetmt@example.com")
-    await _ds_demo(client, "No Net DS", "nonetds@example.com")
     assert calls == []  # no external network call of any kind
 
 
 # =============================================================================================== Business Builder
-@pytest.mark.parametrize("key,chain", [(MT, ["business", "customers", "services", "destinations", "procedures", "providers", "qualification", "escalation", "knowledge", "workforce", "kpis"]),
-                                       (DS, ["business", "customers", "products", "suppliers", "markets", "fulfillment", "shipping", "returns", "qualification", "escalation", "knowledge", "workforce", "kpis"])])
+@pytest.mark.parametrize("key,chain", [(MT, ["business", "customers", "services", "destinations", "procedures", "providers", "qualification", "escalation", "knowledge", "workforce", "kpis"])])
 async def test_business_builder_represents_each_pilot_as_its_business_chain(client, key, chain) -> None:
-    token, _, _ = await (_mt_demo if key == MT else _ds_demo)(client, "BB Co", f"bb{key}@example.com")
+    token, _, _ = await _mt_demo(client, "BB Co", f"bb{key}@example.com")
     ov = (await client.get("/api/v1/business-builder/overview", headers=_h(token))).json()
     module = next(m for m in ov["modules"] if m["key"] == key)
     pilot = module["pilot"]
@@ -504,17 +434,15 @@ async def test_the_demos_leak_no_personal_text_into_logs_or_responses(client, ca
     capsys.readouterr()
     with caplog.at_level(logging.INFO):
         token, tid, seeded = await _mt_demo(client, "Log MT", "logmt@example.com")
-        token2, tid2, seeded2 = await _ds_demo(client, "Log DS", "logds@example.com")
     out = capsys.readouterr().out
     for blob in (caplog.text, out):
         assert "chest pain" not in blob and "diagnose my knee" not in blob and "chargeback with my bank" not in blob and "invent a price" not in blob
-    for resp in (str(seeded), str(seeded2)):
+    for resp in (str(seeded),):
         assert "@example.com" not in resp and "+1555" not in resp  # the summary has counts and categories only
 
 
 async def test_no_demo_record_is_ever_labelled_verified_and_nothing_real_is_claimed(client) -> None:
     token, tid, _ = await _mt_demo(client, "Claim MT", "claimmt@example.com")
-    token2, tid2, _ = await _ds_demo(client, "Claim DS", "claimds@example.com")
     from sqlalchemy import func, select
 
     from app.db.session import async_session_maker, set_tenant_context
@@ -522,23 +450,21 @@ async def test_no_demo_record_is_ever_labelled_verified_and_nothing_real_is_clai
     from app.models.medical_tourism import Provider, ProviderCredential
 
     async with async_session_maker() as s:
-        for t in (tid, tid2):
-            await set_tenant_context(s, t)
-            assert (await s.execute(select(func.count()).select_from(KnowledgeFile).where(KnowledgeFile.tenant_id == t, KnowledgeFile.provenance == "VERIFIED_BUSINESS"))).scalar_one() == 0
         await set_tenant_context(s, tid)
+        assert (await s.execute(select(func.count()).select_from(KnowledgeFile).where(KnowledgeFile.tenant_id == tid, KnowledgeFile.provenance == "VERIFIED_BUSINESS"))).scalar_one() == 0
         assert (await s.execute(select(func.count()).select_from(ProviderCredential).where(ProviderCredential.tenant_id == tid))).scalar_one() == 0
         assert (await s.execute(select(func.count()).select_from(Provider).where(Provider.tenant_id == tid, ~Provider.name.startswith("[DEMO] ")))).scalar_one() == 0
 
 
-@pytest.mark.parametrize("key", [MT, DS])
-async def test_public_intake_is_rate_limited_and_the_honeypot_stays_active(client, monkeypatch, key) -> None:
+async def test_public_intake_is_rate_limited_and_the_honeypot_stays_active(client, monkeypatch) -> None:
+    key = MT
     settings = get_settings()
     monkeypatch.setattr(settings, "RATE_LIMIT_PUBLIC_LEAD_PER_MINUTE", 3)
     monkeypatch.setattr(settings, "RATE_LIMIT_WEBHOOK_PER_MINUTE", 3)
     reset_rate_limit_backend()
     try:
-        token, tid = await (_mt_tenant if key == MT else _ds_tenant)(client, "Rate Co", f"rate{key}@example.com")
-        url = f"/api/v1/public/leads/{tid}" if key == MT else f"/api/v1/public/dropshipping/{tid}"
+        token, tid = await _mt_tenant(client, "Rate Co", f"rate{key}@example.com")
+        url = f"/api/v1/public/leads/{tid}"
         bot = {"name": "Bot", "source": "WEB", "email": "bot@example.com", "website": "http://spam"}
         assert (await client.post(url, json=bot)).status_code == 201  # honeypot: accepted silently, nothing created
         leads = (await client.get("/api/v1/leads?limit=50", headers=_h(token))).json()

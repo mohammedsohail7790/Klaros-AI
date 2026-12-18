@@ -7,10 +7,10 @@
     demo_seeded_at    when the synthetic demo set was created (NULL = never)
     demo_summary      counts only, never personal data
 
-Real row-level security (four per-command policies on `current_tenant_id()`), PostgreSQL only, as in 0066.
+Real row-level security (four per-command policies on `current_tenant_id()`), PostgreSQL only, as in 0065.
 
 Revision ID: 0067
-Revises: 0066
+Revises: 0065
 Create Date: 2026-10-05
 
 """
@@ -20,7 +20,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0067"
-down_revision: Union[str, None] = "0066"
+down_revision: Union[str, None] = "0065"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
