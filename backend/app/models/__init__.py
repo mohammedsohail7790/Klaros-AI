@@ -119,16 +119,6 @@ from app.models.medical_tourism import (
     ProviderProcedure,
     ReferralCommission,
 )
-from app.models.dropshipping import (  # noqa: F401  (registers the Dropshipping pilot tables with the metadata)
-    Enquiry as DropshippingEnquiry,
-    Order as DropshippingOrder,
-    OrderItem as DropshippingOrderItem,
-    PilotConfig as DropshippingPilotConfig,
-    Product as DropshippingProduct,
-    ReturnRequest as DropshippingReturn,
-    Shipment as DropshippingShipment,
-    Supplier as DropshippingSupplier,
-)
 from app.models.pilot_activation import PilotActivation  # noqa: F401  (registers the generic pilot activation table)
 from app.models.website import Website, WebsitePage, WebsiteSection, WebsiteVersion
 from app.models.builder import BuilderFile, BuilderMessage, BuilderProject, BuilderRun, BuilderVersion  # noqa: F401
