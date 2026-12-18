@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import MarketingHeader from "@/components/MarketingHeader";
 import MarketingFooter from "@/components/MarketingFooter";
@@ -90,6 +91,16 @@ export type ServiceBlock =
       eyebrow?: string;
       title: string;
       items: { quote: string; name: string; role: string }[];
+    }
+  | {
+      kind: "gallery";
+      id?: string;
+      eyebrow?: string;
+      title: string;
+      intro?: string;
+      href: string;
+      items: { src: string; alt: string; label: string }[];
+      downloadLabel: string;
     };
 
 export interface ServicePageProps {
@@ -418,6 +429,40 @@ function Block({ block }: { block: ServiceBlock }) {
               </li>
             ))}
           </ul>
+        </>
+      );
+    case "gallery":
+      return (
+        <>
+          <Heading eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {block.items.map((item) => (
+              <Link
+                key={item.src}
+                href={block.href}
+                target="_blank"
+                rel="noopener"
+                className="block"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={400}
+                  height={520}
+                  className="w-full rounded-lg border border-border shadow-card"
+                />
+                <span className="mt-2 block text-center text-sm text-muted-foreground">
+                  {item.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Link href={block.href} target="_blank" rel="noopener" className={buttonSecondary}>
+              {block.downloadLabel}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </>
       );
     case "faq":
