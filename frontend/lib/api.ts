@@ -6589,3 +6589,200 @@ export function goLiveOutreachCampaign(token: string, campaignId: string) {
     body: JSON.stringify({ confirm: true }),
   });
 }
+
+// section: pilot activation (`/api/v1/pilots`) — one generic surface over every registered vertical pilot's readiness.
+export type PilotStatus = "READY" | "BLOCKED" | "NOT_READY" | "DEMO_ONLY";
+
+export interface PilotDimension {
+  status: PilotStatus;
+  reasons: string[];
+}
+
+export interface PilotBlocker {
+  key: string;
+  blocker: string;
+  why: string;
+  owner: string;
+  what_is_needed: string;
+  status: string;
+}
+
+export interface PilotChainNode {
+  key: string;
+  label: string;
+  status: PilotStatus;
+  detail: string;
+}
+
+export interface PilotCheck {
+  key: string;
+  dimension: string;
+  status: PilotStatus;
+  reason: string;
+}
+
+export interface PilotOverviewEntry {
+  key: string;
+  title: string;
+  enabled: boolean;
+  mode: string;
+  demo_label: string | null;
+  status: PilotStatus;
+  dimensions: Record<string, PilotDimension>;
+  blockers: PilotBlocker[];
+}
+
+export interface PilotReport extends PilotOverviewEntry {
+  demo_seeded_at: string | null;
+  demo_summary: string | null;
+  evidence: Record<string, unknown>;
+  halla_limitation: string;
+  checks: PilotCheck[];
+  chain: PilotChainNode[];
+  facts: Record<string, unknown>;
+}
+
+export function getPilotsOverview(token: string) {
+  return request<{ pilots: PilotOverviewEntry[]; production_ready_count: number; halla_limitation: string }>(
+    "/api/v1/pilots",
+    { headers: authHeaders(token) }
+  );
+}
+
+export function getPilotReport(token: string, key: string) {
+  return request<PilotReport>(`/api/v1/pilots/${key}`, { headers: authHeaders(token) });
+}
+
+export function seedPilotDemo(token: string, key: string) {
+  return request<{ status: string; summary?: string }>(`/api/v1/pilots/${key}/demo/seed`, {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+}
+
+// section: Medical Tourism pilot setup page — static blueprint + per-tenant readiness.
+export interface MedicalTourismPilotKnowledgeCategory {
+  key: string;
+  title: string;
+  path: string;
+  exists: boolean;
+  provenance: string | null;
+  placeholder: boolean;
+  verified: boolean;
+}
+
+export interface MedicalTourismPilotReadiness {
+  providers: number;
+  procedures: number;
+  patient_leads: number;
+  knowledge: {
+    categories: MedicalTourismPilotKnowledgeCategory[];
+    total: number;
+    seeded: number;
+    verified: number;
+    placeholders: number;
+  };
+  workforce_status: string;
+  ready_for_live_patients: boolean;
+  blockers: string[];
+  halla_side_gap: string;
+  demo_mode: string | null;
+}
+
+export interface MedicalTourismWorkforceAgent {
+  key: string;
+  name: string;
+  purpose: string;
+  never: string[];
+  deployment_status: string;
+}
+
+export interface MedicalTourismPilotBlueprint {
+  version: string;
+  ai_workforce: { deployment_status: string; agents: MedicalTourismWorkforceAgent[]; halla_side_gap: string };
+  human_escalation: { triggers: string[]; needs_business_data: string[] };
+  [key: string]: unknown;
+}
+
+export function getPilotReadiness(token: string) {
+  return request<MedicalTourismPilotReadiness>("/api/v1/medical-tourism/pilot/readiness", { headers: authHeaders(token) });
+}
+
+export function getPilotBlueprint(token: string) {
+  return request<MedicalTourismPilotBlueprint>("/api/v1/medical-tourism/pilot/blueprint", { headers: authHeaders(token) });
+}
+
+export function seedPilotKnowledge(token: string) {
+  return request<{ created: number }>("/api/v1/medical-tourism/pilot/knowledge/seed", {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+}
+
+// section: Dropshipping store — the real staff catalog surface (`/api/v1/dropshipping/*`). No enquiries, orders,
+// returns or AI workforce endpoints exist for this vertical yet; this intentionally covers only what is real today.
+export interface DropshippingSupplier {
+  id: string;
+  name: string;
+  integration_type: string;
+  contact_email: string | null;
+  contact_phone: string | null;
+  notes: string | null;
+  status: string;
+  sync: {
+    feed_url: string | null;
+    markup_percent: string | null;
+    stock_buffer: number;
+    max_price_change_percent: string;
+    sync_enabled: boolean;
+    last_sync_at: string | null;
+    last_sync_summary: string | null;
+  };
+}
+
+export interface DropshippingSku {
+  id: string;
+  sku_code: string;
+  supplier_id: string;
+  supplier: string | null;
+  supplier_sku: string | null;
+  price: string;
+  supplier_cost: string | null;
+  margin: string | null;
+  currency: string;
+  weight_grams: number | null;
+  availability: string;
+  status: string;
+}
+
+export interface DropshippingProduct {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  image_url: string | null;
+  is_non_perishable: boolean;
+  status: string;
+  skus: DropshippingSku[];
+  publish_problems: string[];
+}
+
+export function listDropshippingSuppliers(token: string) {
+  return request<{ suppliers: DropshippingSupplier[] }>("/api/v1/dropshipping/suppliers", { headers: authHeaders(token) });
+}
+
+export function listDropshippingProducts(token: string, params?: { q?: string; status?: string }) {
+  const qs = new URLSearchParams();
+  if (params?.q) qs.set("q", params.q);
+  if (params?.status) qs.set("status", params.status);
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return request<{ products: DropshippingProduct[] }>(`/api/v1/dropshipping/products${suffix}`, { headers: authHeaders(token) });
+}
+
+export function previewDropshippingDigest(token: string) {
+  return request<{ subject: string; body: string; quiet_day: boolean; recipients: number; already_sent_today: boolean }>(
+    "/api/v1/dropshipping/digest/preview",
+    { headers: authHeaders(token) }
+  );
+}
