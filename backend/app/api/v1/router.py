@@ -64,6 +64,7 @@ from app.api.v1 import (
     operations,
     organizations,
     payments,
+    pilots,
     profitability,
     public_contracts,
     public_contact,
@@ -193,6 +194,7 @@ api_router.include_router(mt_referrals.router)
 api_router.include_router(dropshipping.router)
 api_router.include_router(dropshipping_orders.router)
 api_router.include_router(dropshipping_store_settings.router)
+api_router.include_router(pilots.router)
 api_router.include_router(public_store.router)
 api_router.include_router(business_setup.router)
 api_router.include_router(websites.router)

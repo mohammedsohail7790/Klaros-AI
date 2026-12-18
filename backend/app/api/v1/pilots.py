@@ -19,8 +19,13 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from app.api.deps import CurrentUser, get_current_user
 from app.db.session import async_session_maker
 from app.models.rbac import role_has_permission
-from app.services import dropshipping_activation, medical_tourism_activation  # noqa: F401  (registers the two pilot adapters)
+from app.services import medical_tourism_activation  # noqa: F401  (registers the pilot adapter)
 from app.services import pilot_activation as pa
+
+# dropshipping_activation (the other pilot adapter) is NOT imported here: it is written against the pre-Phase-A
+# dropshipping schema (app.models.dropshipping.Enquiry and friends), which no longer exists — superseded by the
+# real catalog store (Supplier/Product/Sku/Order/OrderLine/SupplierOrder/Shipment, see 0080_dropshipping_store).
+# Re-enable it once it is rewritten against that schema; until then it would fail to import.
 from app.services.knowledge_provenance import PLACEHOLDER_MARKER, VERIFIED_BUSINESS
 from app.services.knowledge_service import KnowledgeService
 
