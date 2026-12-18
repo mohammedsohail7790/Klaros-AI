@@ -143,6 +143,28 @@ const PAGE: ServicePageProps = {
           "body": "An HVAC company was re-entering the same job details three separate times — once in their CRM, once in their invoicing tool, once in a spreadsheet for weekly reporting. We built a connected workflow that captures the job once and pushes it everywhere automatically, saving the office manager roughly 12 hours a week — time now spent following up with customers instead of paperwork."
         }
       ]
+    },
+    {
+      "kind": "table",
+      "id": "pricing",
+      "eyebrow": "Pricing",
+      "title": "Fixed price. Fixed timeline. In writing.",
+      "intro": "All prices are in US dollars. You approve the exact price in writing before any build starts.",
+      "head": ["Service", "What you get", "Timeline", "Price"],
+      "rows": [
+        ["Automation build", "A workflow built on our proven core, customised to how you run, connected to your tools and handed over.", "About 10 days", "$3,000 one-time, per automation"],
+        ["Monthly support", "Bug fixes are free for the first 30 days. After that, monitoring, fixes and small changes.", "From month 2", "$1,500 per month"]
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions owners ask before they start.",
+      "items": [
+        { "q": "Is this a subscription?", "a": "No. The automation build is a one-time fixed price. Ongoing monthly support is optional and only starts after your first 30 days of free bug fixes." },
+        { "q": "What if nothing off the shelf fits how we work?", "a": "We build a custom automation around your own processes instead. Our AI engineer maps how the job runs today before anything gets built." },
+        { "q": "How long does a build take?", "a": "About 10 days once we have mapped the job and agreed the scope and price in writing." },
+        { "q": "What happens after launch?", "a": "We monitor it and handle bug fixes free for the first 30 days. After that, ongoing monitoring, fixes and small changes are available for $1,500 a month." }
+      ]
     }
   ],
   "closing": {

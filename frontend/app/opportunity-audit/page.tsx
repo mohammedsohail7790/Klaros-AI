@@ -56,6 +56,21 @@ const PAGE: ServicePageProps = {
       ],
     },
     {
+      kind: "gallery",
+      id: "audit-sample",
+      eyebrow: "See it for yourself",
+      title: "A real sample of the audit you receive.",
+      intro: "Built on a fictional business so you can see the exact format, before you pay a dollar. Your own audit follows the same structure, with your numbers.",
+      href: "/sample-audit/klaros-ai-sample-opportunity-audit.pdf",
+      downloadLabel: "Download the Full Sample (PDF)",
+      items: [
+        { src: "/sample-audit/preview-1-cover.jpg", alt: "Sample Klaros AI Opportunity Audit — cover page", label: "Cover" },
+        { src: "/sample-audit/preview-2-findings.jpg", alt: "Sample Klaros AI Opportunity Audit — findings and opportunities", label: "Findings & Opportunities" },
+        { src: "/sample-audit/preview-3-roadmap.jpg", alt: "Sample Klaros AI Opportunity Audit — proposed roadmap", label: "Proposed Roadmap" },
+        { src: "/sample-audit/preview-4-investment.jpg", alt: "Sample Klaros AI Opportunity Audit — project investment", label: "Project Investment" },
+      ],
+    },
+    {
       kind: "faq",
       title: "Questions owners ask before they start.",
       items: [
