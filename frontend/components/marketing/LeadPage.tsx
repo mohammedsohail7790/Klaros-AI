@@ -16,7 +16,7 @@ export default function LeadPage({
   title: string;
   lead: string;
   children: ReactNode;
-  note?: string;
+  note?: ReactNode;
 }) {
   return (
     <main className="min-h-screen overflow-x-hidden">

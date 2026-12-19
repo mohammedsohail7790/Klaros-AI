@@ -74,7 +74,12 @@ export default function FitCheckPage() {
       eyebrow="Klaros AI · Consultancy"
       title="Is Klaros a fit for your business?"
       lead="Answer a few quick questions about your company. It takes about three minutes, with no account and no password. We reply by email."
-      note="No obligation · No slide deck · We reply within 3 business days"
+      note={
+        <>
+          No obligation · No slide deck · We reply within 3 business days · Only have 10 seconds?{" "}
+          <a href="/mini-audit" className="underline">Try the free instant mini-audit</a> instead.
+        </>
+      }
     >
       <LeadForm
         subject="FIT CHECK request"

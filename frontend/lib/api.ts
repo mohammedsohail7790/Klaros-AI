@@ -5930,6 +5930,23 @@ export function sendContactMessage(body: { name: string; email: string; message:
   return request<{ message: string }>("/api/v1/public/contact", { method: "POST", body: JSON.stringify(body) });
 }
 
+export interface MiniAuditFinding {
+  title: string;
+  body: string;
+}
+
+export interface MiniAuditResult {
+  mode: "ai" | "deterministic";
+  findings: MiniAuditFinding[];
+  closing: string;
+}
+
+/** The free instant mini-audit (app/mini-audit) — a real, narrow AI pipeline, distinct from the paid,
+ * human-delivered Opportunity Audit. Always labels its own `mode`; never pretends. */
+export function runMiniAudit(body: { industry: string; team_size: string; bottleneck: string; tools?: string }) {
+  return request<MiniAuditResult>("/api/v1/public/mini-audit", { method: "POST", body: JSON.stringify(body) });
+}
+
 // --- Commission desk (backend mt_commission.py) ---
 export interface DeskCommission {
   id: string;

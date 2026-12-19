@@ -57,6 +57,7 @@ function marketingSitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/industries/dropshipping`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/opportunity-audit`, lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/fit-check`, lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/mini-audit`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/consult-signup`, lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/blog`, lastModified: new Date("2026-12-06"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/blog/emergency-calls`, lastModified: new Date("2026-12-06"), changeFrequency: "monthly", priority: 0.5 },
