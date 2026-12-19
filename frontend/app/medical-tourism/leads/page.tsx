@@ -95,6 +95,7 @@ export default function MedicalTourismPatientLeadsPage() {
               <thead>
                 <tr>
                   <th className="px-5 py-4">Patient</th>
+                  <th className="px-5 py-4">Stage</th>
                   <th className="px-5 py-4">Destination</th>
                   <th className="px-5 py-4">Travel window</th>
                   <th className="px-5 py-4">Insurance</th>
@@ -108,6 +109,15 @@ export default function MedicalTourismPatientLeadsPage() {
                       <Link href={`/leads/${pl.lead_id}`} className="font-medium underline-offset-2 hover:underline">
                         {leadNames[pl.lead_id] ?? "Patient enquiry"}
                       </Link>
+                    </td>
+                    <td className="px-5 py-4 text-muted" data-testid={`stage-${pl.id}`}>
+                      <div className="font-medium text-foreground">{pl.pilot?.stage_label ?? "New"}</div>
+                      {(pl.pilot?.safety_flagged || pl.pilot?.escalated) && (
+                        <div className="text-xs text-danger">Needs a person</div>
+                      )}
+                      {pl.pilot?.needs_provider_assignment && (
+                        <div className="text-xs text-muted">Provider to be assigned</div>
+                      )}
                     </td>
                     <td className="px-5 py-4 text-muted">{pl.preferred_destination_country || "—"}</td>
                     <td className="px-5 py-4 text-muted">
