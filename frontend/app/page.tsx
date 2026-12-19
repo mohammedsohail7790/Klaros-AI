@@ -50,6 +50,18 @@ const PAGE: ServicePageProps = {
       ],
     },
     {
+      kind: "cards",
+      id: "mini-audit",
+      eyebrow: "Not sure yet?",
+      title: "Two free ways to find out, before you spend anything.",
+      intro: "No email, no account, no obligation.",
+      columns: 2,
+      items: [
+        { title: "Free instant mini-audit", body: "Answer 3 quick questions and get an instant, automated first read on where AI pays back first. For the full picture, it funnels into the $1,500 Opportunity Audit.", href: "/mini-audit", linkLabel: "Get my free take" },
+        { title: "3-minute fit check", body: "A short questionnaire and a direct, human-reviewed answer on where AI pays back first in your business.", href: "/fit-check", linkLabel: "Start the fit check" },
+      ],
+    },
+    {
       kind: "stats",
       items: [
         { value: "10 days", label: "To build one automation" },
