@@ -112,9 +112,12 @@ def get_morning_brief_service(
 
 @lru_cache
 def get_voice_call_service():
+    # Called both as a FastAPI dependency (app/api/v1/voice.py) and as a plain function
+    # (app/api/v1/voice_stream.py, and twice below) — get_wired_event_bus() directly, not
+    # Depends(...), since a bare call here would otherwise bind `bus` to the Depends marker itself.
     from app.services.voice_call_service import VoiceCallService
 
-    return VoiceCallService(async_session_maker)
+    return VoiceCallService(async_session_maker, get_wired_event_bus())
 
 
 @lru_cache

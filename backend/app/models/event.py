@@ -34,6 +34,8 @@ class EventType(StrEnum):
     # Payload carries a category/severity only — never personal or medical text.
     LEAD_REVIEW_REQUIRED = "lead.review_required"
 
+    CALL_COMPLETED = "call.completed"
+
     QUOTE_CREATED = "quote.created"
     QUOTE_SENT = "quote.sent"
     QUOTE_VIEWED = "quote.viewed"

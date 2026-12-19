@@ -27,6 +27,7 @@ class NotificationType(StrEnum):
     JOB_DELAYED = "JOB_DELAYED"
     NEGATIVE_FEEDBACK = "NEGATIVE_FEEDBACK"
     NEW_LEAD = "NEW_LEAD"
+    CALL_COMPLETED = "CALL_COMPLETED"
     MORNING_BRIEF_READY = "MORNING_BRIEF_READY"
     SYSTEM_ERROR = "SYSTEM_ERROR"
     GENERAL = "GENERAL"  # pre-Phase-10 rows (crm_handlers.py appointment notice) land here
