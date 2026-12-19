@@ -21,6 +21,12 @@ const PAGE: ServicePageProps = {
   chips: ["Fixed price", "Fixed timeline", "In writing"],
   ctas: [BOOK, { label: "See pricing", href: "#pricing" }],
   showIdeaForm: true,
+  heroAside: [
+    { label: "Who is it for", value: "Owner-led businesses · $1.5M–$15M revenue · 10–50 staff" },
+    { label: "How it starts", value: "A 3 minute fit check, then a fixed-price audit and a roadmap you own" },
+    { label: "What we build", value: "An AI receptionist, workflow automation and the roadmap behind both" },
+    { label: "What you keep", value: "Everything. Code, data, accounts, documentation" },
+  ],
   service: {
     name: "Klaros AI — AI Receptionist, Automation and Consultancy",
     description:
