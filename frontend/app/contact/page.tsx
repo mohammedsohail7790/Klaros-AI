@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { sendContactMessage } from "@/lib/api";
+import { KLAROS_OWN_TENANT_ID, sendContactMessage, submitPublicWebsiteLead } from "@/lib/api";
 import { friendlyAuthError } from "@/lib/authErrors";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Input";
@@ -31,6 +31,16 @@ export default function ContactPage() {
         message: message.trim(),
         website: trap || undefined,
       });
+      // Dogfooding: feed this same enquiry through the real lead/qualification pipeline every tenant's
+      // website uses, once Klaros runs itself as a tenant of its own product. Best-effort and silent —
+      // never lets a pipeline hiccup stop a real visitor's message from going through above.
+      if (KLAROS_OWN_TENANT_ID) {
+        submitPublicWebsiteLead(KLAROS_OWN_TENANT_ID, {
+          name: name.trim(),
+          email: email.trim(),
+          description: message.trim(),
+        }).catch(() => {});
+      }
       setSent(true);
     } catch (err) {
       setError(friendlyAuthError(err));

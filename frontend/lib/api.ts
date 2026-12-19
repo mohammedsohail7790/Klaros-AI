@@ -2,6 +2,11 @@ import { clearSession, getRefreshToken, setSession } from "@/lib/session";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+/** Klaros' own organization id, once it runs itself as a tenant of its own product (dogfooding: our own site's public forms feed the same
+ * lead/qualification pipeline a customer's website does). Unset until that tenant exists and this is pointed at it; every call site below
+ * treats an empty value as "dogfooding isn't set up yet" and skips the pipeline call rather than failing the visitor's submission. */
+export const KLAROS_OWN_TENANT_ID = process.env.NEXT_PUBLIC_KLAROS_OWN_TENANT_ID ?? "";
+
 export class ApiError extends Error {
   status: number;
   /** The backend's closed error code for a {error, message} detail (for example "no_share_consent"), when it sent one. */
