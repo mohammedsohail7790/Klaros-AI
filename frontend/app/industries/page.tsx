@@ -33,6 +33,8 @@ const PAGE: ServicePageProps = {
         { title: "Automotive", body: "Test drives, rentals, service bookings.", href: "/industries/automotive" },
         { title: "Schools & Training", body: "Admissions inquiries, school tours.", href: "/industries/education" },
         { title: "Insurance & Mortgage", body: "Quote requests, renewals, callbacks.", href: "/industries/insurance" },
+        { title: "Medical Tourism", body: "24/7 international patient intake, package questions.", href: "/industries/medical-tourism" },
+        { title: "Dropshipping & E-commerce", body: "Order-status, returns, product questions.", href: "/industries/dropshipping" },
       ],
     },
   ],

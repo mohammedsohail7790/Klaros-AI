@@ -138,6 +138,8 @@ import IndEducation from "@/app/industries/education/page";
 import IndHospitality from "@/app/industries/hospitality/page";
 import IndAutomotive from "@/app/industries/automotive/page";
 import IndHvac from "@/app/industries/hvac/page";
+import IndMedicalTourism from "@/app/industries/medical-tourism/page";
+import IndDropshipping from "@/app/industries/dropshipping/page";
 
 const INDUSTRY_PAGES = [
   ["Industries", IndustriesPage],
@@ -149,6 +151,8 @@ const INDUSTRY_PAGES = [
   ["hospitality", IndHospitality],
   ["automotive", IndAutomotive],
   ["hvac", IndHvac],
+  ["medical-tourism", IndMedicalTourism],
+  ["dropshipping", IndDropshipping],
 ] as const;
 
 describe("Klaros industry pages", () => {
