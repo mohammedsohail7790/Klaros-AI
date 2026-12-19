@@ -89,11 +89,12 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
         # (EVENT_TRANSPORT=redis) this task is NOT started; a separate
         # `event-worker` Docker Compose service consumes the same Redis
         # Streams the API publishes to, genuinely out-of-process.
-        from app.api.tool_deps import get_automation_service, get_morning_brief_service
+        from app.api.tool_deps import get_automation_service, get_morning_brief_service, get_weekly_digest_service
         from app.api.tool_deps_agents import get_agent_recovery_service, get_agent_trigger_service
         from app.events.worker import EventWorker, combine_on_tick
 
         morning_brief_service = get_morning_brief_service(tool_registry, bus)
+        weekly_digest_service = get_weekly_digest_service()
         automation_service = get_automation_service(tool_registry)
         # Phase 6 (Agent Runtime Reliability): same piggyback-on-this-tick
         # mechanism as the Automation Engine/Morning Brief above — see
@@ -105,6 +106,7 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
             poll_interval_seconds=settings.EVENT_WORKER_POLL_SECONDS,
             on_tick=combine_on_tick(
                 morning_brief_service.check_and_generate_scheduled,
+                weekly_digest_service.check_and_send_scheduled,
                 automation_service.check_and_dispatch_scheduled,
                 agent_trigger_service.check_and_dispatch_scheduled,
                 agent_recovery_service.sweep_once,

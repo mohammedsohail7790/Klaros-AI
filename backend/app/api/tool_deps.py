@@ -111,6 +111,13 @@ def get_morning_brief_service(
 
 
 @lru_cache
+def get_weekly_digest_service():
+    from app.services.weekly_digest_service import WeeklyDigestService
+
+    return WeeklyDigestService(async_session_maker)
+
+
+@lru_cache
 def get_voice_call_service():
     # Called both as a FastAPI dependency (app/api/v1/voice.py) and as a plain function
     # (app/api/v1/voice_stream.py, and twice below) — get_wired_event_bus() directly, not
