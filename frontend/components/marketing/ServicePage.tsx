@@ -526,10 +526,10 @@ export default function ServicePage({
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
             {eyebrow}
           </p>
-          <h1 className="mt-3 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-6xl lg:text-7xl">
+          <h1 className="mt-3 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
             {title}
           </h1>
-          <p className="mt-6 max-w-2xl text-balance text-lg leading-snug text-muted sm:text-2xl">
+          <p className="mt-6 max-w-2xl text-balance text-lg leading-snug text-muted sm:text-xl">
             {lead}
           </p>
           {chips && chips.length > 0 && (
