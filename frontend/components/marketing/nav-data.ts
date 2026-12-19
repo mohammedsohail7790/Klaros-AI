@@ -89,6 +89,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Legal", href: "/industries/legal" },
       { label: "Hospitality", href: "/industries/hospitality" },
       { label: "Home services", href: "/industries/hvac" },
+      { label: "Medical tourism", href: "/industries/medical-tourism" },
+      { label: "Dropshipping", href: "/industries/dropshipping" },
       { label: "All industries", href: "/industries" },
     ],
   },
