@@ -25,23 +25,11 @@ const PAGE: ServicePageProps = {
       kind: "cards",
       columns: 2,
       eyebrow: "At a glance",
-      title: "Price, time, what you get and how it starts.",
+      title: "Time, what you get and how it starts.",
       items: [
-        { title: "Price", body: "$1,500, fixed" },
         { title: "Time", body: "About one week" },
         { title: "You get", body: "A roadmap you own" },
         { title: "How it starts", body: "The 3 minute fit check" },
-      ],
-    },
-    {
-      kind: "steps",
-      eyebrow: "How it works",
-      title: "Four steps, from first question to roadmap.",
-      items: [
-        { title: "The fit check", body: "Three minutes, a few questions about your business. We reply by email within 3 business days." },
-        { title: "Your questionnaire", body: "If we are a good match, we email you a longer questionnaire about how your operations run. It takes about 20 minutes." },
-        { title: "We prepare your audit", body: "We study your answers and conduct your audit. It takes about a week. If we need more detail to complete it, we may ask you for a short virtual meeting. A meeting is not mandatory, and you do not need to prepare anything." },
-        { title: "You receive your audit", body: "A prioritised roadmap with a payoff estimate and a fixed build price for every opportunity, or a plain \"not worth it\". The roadmap is yours." },
       ],
     },
     {
@@ -53,6 +41,17 @@ const PAGE: ServicePageProps = {
         { title: "What AI can take over", body: "Each opportunity is rated for payoff and effort, and the ones that are not viable are marked as such." },
         { title: "A fixed price for every line", body: "Builds are priced per item, from $3,000 up to $20,000 depending on scope, and valid for 30 days." },
         { title: "An order to build in", body: "What to do first, what can wait, and what to leave alone. You can build it with us, with another vendor or with your own team." },
+      ],
+    },
+    {
+      kind: "steps",
+      eyebrow: "How it works",
+      title: "Four steps, from first question to roadmap.",
+      items: [
+        { title: "The fit check", body: "Three minutes, a few questions about your business. We reply by email within 3 business days." },
+        { title: "Your questionnaire", body: "If we are a good match, we email you a longer questionnaire about how your operations run. It takes about 20 minutes." },
+        { title: "We prepare your audit", body: "We study your answers and conduct your audit. It takes about a week. If we need more detail to complete it, we may ask you for a short virtual meeting. A meeting is not mandatory, and you do not need to prepare anything." },
+        { title: "You receive your audit", body: "A prioritised roadmap with a payoff estimate and a fixed build price for every opportunity, or a plain \"not worth it\". The roadmap is yours." },
       ],
     },
     {
