@@ -142,7 +142,7 @@ function Heading({
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-2 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+      <h2 className="mt-2 text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">
         {title}
       </h2>
       {intro && <p className="mt-4 text-lg leading-snug text-muted">{intro}</p>}
@@ -295,7 +295,7 @@ function Block({ block }: { block: ServiceBlock }) {
         <ul className="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
           {block.items.map((x) => (
             <li key={x.label}>
-              <span className="block font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              <span className="block font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 {x.value}
               </span>
               <span className="mt-1 block text-[15px] text-muted">
@@ -474,7 +474,7 @@ function Block({ block }: { block: ServiceBlock }) {
       return (
         <div className="mx-auto max-w-3xl">
           <Reveal>
-            <h2 className="text-balance text-center font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+            <h2 className="text-balance text-center font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">
               {block.title}
             </h2>
           </Reveal>
@@ -578,7 +578,7 @@ export default function ServicePage({
         className={`bg-background px-6 py-24 text-center text-foreground sm:py-32 ${closingDark ? "klaros-dark" : ""}`}
       >
         <Reveal>
-          <h2 className="mx-auto max-w-3xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+          <h2 className="mx-auto max-w-3xl text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">
             {closing.title}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-snug text-muted">
