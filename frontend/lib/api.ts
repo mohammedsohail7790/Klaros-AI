@@ -2,6 +2,11 @@ import { clearSession, getRefreshToken, setSession } from "@/lib/session";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+/** Klaros' own organization id, once it runs itself as a tenant of its own product (dogfooding: our own site's public forms feed the same
+ * lead/qualification pipeline a customer's website does). Unset until that tenant exists and this is pointed at it; every call site below
+ * treats an empty value as "dogfooding isn't set up yet" and skips the pipeline call rather than failing the visitor's submission. */
+export const KLAROS_OWN_TENANT_ID = process.env.NEXT_PUBLIC_KLAROS_OWN_TENANT_ID ?? "";
+
 export class ApiError extends Error {
   status: number;
   /** The backend's closed error code for a {error, message} detail (for example "no_share_consent"), when it sent one. */
@@ -3856,6 +3861,8 @@ export interface BillingStatus {
   current_period_end: string | null;
   ai_usage_this_month: number;
   ai_usage_limit: number | null;
+  /** False when this Klaros is run for the owner's own businesses: no trial, no subscription, nothing is gated. Missing (an older backend) means it is enforced. */
+  enforced?: boolean;
 }
 
 export function getBillingStatus(token: string) {
@@ -4889,16 +4896,42 @@ export function createMedicalTourismOffering(
   });
 }
 
+export interface MedicalTourismPilotStage {
+  stage: string;
+  stage_label: string;
+  escalated: boolean;
+  needs_provider_assignment: boolean;
+  safety_flagged: boolean;
+}
+
 export interface MedicalTourismPatientLead {
   id: string;
   lead_id: string;
   procedure_id: string | null;
   preferred_destination_country: string | null;
-  medical_history_summary: string | null;
   travel_start_date: string | null;
   travel_end_date: string | null;
   has_insurance: boolean | null;
-  insurance_notes: string | null;
+  /** Whether health information is on file — the text itself is only returned by the single-record view, to managers. */
+  has_medical_history?: boolean;
+  patient_country?: string | null;
+  preferred_language?: string | null;
+  preferred_contact_time?: string | null;
+  budget_range?: string | null;
+  inquiry_type?: string | null;
+  urgency_type?: string | null;
+  contact_consent?: boolean | null;
+  contact_preference?: string | null;
+  medical_info_consent?: boolean | null;
+  consent_recorded_at?: string | null;
+  consent_wording_version?: string | null;
+  safety_flagged?: boolean;
+  safety_category?: string | null;
+  preferred_provider_id?: string | null;
+  /** Single-record view for managers only. */
+  medical_history_summary?: string | null;
+  insurance_notes?: string | null;
+  pilot?: MedicalTourismPilotStage | null;
   created_at: string;
 }
 
@@ -4934,6 +4967,15 @@ export function createPatientLead(
     travel_end_date?: string;
     has_insurance?: boolean;
     insurance_notes?: string;
+    patient_country?: string;
+    preferred_language?: string;
+    preferred_contact_time?: string;
+    budget_range?: string;
+    inquiry_type?: string;
+    urgency_type?: string;
+    contact_consent?: boolean;
+    contact_preference?: string;
+    medical_info_consent?: boolean;
   }
 ) {
   return request<{ patient_lead: MedicalTourismPatientLead }>("/api/v1/medical-tourism/patient-leads", {
@@ -5888,6 +5930,23 @@ export function sendContactMessage(body: { name: string; email: string; message:
   return request<{ message: string }>("/api/v1/public/contact", { method: "POST", body: JSON.stringify(body) });
 }
 
+export interface MiniAuditFinding {
+  title: string;
+  body: string;
+}
+
+export interface MiniAuditResult {
+  mode: "ai" | "deterministic";
+  findings: MiniAuditFinding[];
+  closing: string;
+}
+
+/** The free instant mini-audit (app/mini-audit) — a real, narrow AI pipeline, distinct from the paid,
+ * human-delivered Opportunity Audit. Always labels its own `mode`; never pretends. */
+export function runMiniAudit(body: { industry: string; team_size: string; bottleneck: string; tools?: string }) {
+  return request<MiniAuditResult>("/api/v1/public/mini-audit", { method: "POST", body: JSON.stringify(body) });
+}
+
 // --- Commission desk (backend mt_commission.py) ---
 export interface DeskCommission {
   id: string;
@@ -6065,6 +6124,21 @@ export function getOperatingCrew(token: string) {
   return request<OperatingCrew>("/api/v1/operating-crew", { headers: authHeaders(token) });
 }
 
+export type CrewActivityMember = {
+  key: string;
+  name: string;
+  agent_id: string | null;
+  runs: number;
+  failed: number;
+  last: { status: string; at: string; trigger: string; summary: string | null } | null;
+};
+export type CrewActivity = { days: number; members: CrewActivityMember[] };
+
+/** What each crew member last did and how its recent runs went (read-only). */
+export function getCrewActivity(token: string, days = 7) {
+  return request<CrewActivity>(`/api/v1/operating-crew/activity?days=${days}`, { headers: authHeaders(token) });
+}
+
 // --- Setup plan: what it takes to run this business on Klaros, the same for every business ---
 export type SetupStep = { key: string; title: string; why: string; owner: "klaros" | "you"; state: "done" | "todo" | "platform"; href: string | null };
 export type SetupPlan = { verticals: string[]; crew: { running: number; total: number }; steps: SetupStep[]; todo: number; activated?: string[] };
@@ -6156,6 +6230,26 @@ export type OnboardingStage = "needs_contact" | "ready_to_invite" | "awaiting_re
 export interface ClinicAgreementRow { provider_id: string; name: string; country: string; verification_status: string; referrals_sent: number; terms: ClinicTerms; stage?: OnboardingStage; next_step?: string; scorecard?: ClinicScorecard }
 export function getClinicAgreements(token: string) {
   return request<{ clinics: ClinicAgreementRow[]; with_terms: number; without_terms: number; stages?: Record<OnboardingStage, number> }>(`${MTR}/agreements`, { headers: authHeaders(token) });
+}
+
+export interface QuoteCommission { agreed: boolean; basis: string | null; percentage: string | null; flat_amount: string | null; currency: string | null; estimated: string | null; estimated_currency: string | null }
+export interface ClinicQuoteRow {
+  id: string; provider_id: string; provider_name: string; country: string | null; verified: boolean; procedure: string | null;
+  amount: string; currency: string; includes: string; excludes: string | null; valid_until: string | null; expired: boolean; reference: string | null;
+  recorded_at: string | null; lowest_in_currency: boolean; disclosure: string;
+  /** Present for managers only. */
+  commission?: QuoteCommission;
+}
+export interface LeadQuotes { lead_id: string; quotes: ClinicQuoteRow[]; order_note: string; general_disclosure: string; currencies: string[] }
+export interface NewClinicQuote { provider_id: string; procedure_id?: string; amount: string; currency: string; includes: string; excludes?: string; valid_until?: string; reference?: string }
+export function getLeadQuotes(token: string, leadId: string) {
+  return request<LeadQuotes>(`${MTR}/leads/${leadId}/quotes`, { headers: authHeaders(token) });
+}
+export function recordLeadQuote(token: string, leadId: string, body: NewClinicQuote) {
+  return request<LeadQuotes>(`${MTR}/leads/${leadId}/quotes`, { method: "POST", headers: authHeaders(token), body: JSON.stringify(body) });
+}
+export function withdrawLeadQuote(token: string, quoteId: string) {
+  return request<LeadQuotes>(`${MTR}/quotes/${quoteId}/withdraw`, { method: "POST", headers: authHeaders(token) });
 }
 
 export function getBusinessName(token: string) {
@@ -6516,4 +6610,201 @@ export function goLiveOutreachCampaign(token: string, campaignId: string) {
     headers: authHeaders(token),
     body: JSON.stringify({ confirm: true }),
   });
+}
+
+// section: pilot activation (`/api/v1/pilots`) — one generic surface over every registered vertical pilot's readiness.
+export type PilotStatus = "READY" | "BLOCKED" | "NOT_READY" | "DEMO_ONLY";
+
+export interface PilotDimension {
+  status: PilotStatus;
+  reasons: string[];
+}
+
+export interface PilotBlocker {
+  key: string;
+  blocker: string;
+  why: string;
+  owner: string;
+  what_is_needed: string;
+  status: string;
+}
+
+export interface PilotChainNode {
+  key: string;
+  label: string;
+  status: PilotStatus;
+  detail: string;
+}
+
+export interface PilotCheck {
+  key: string;
+  dimension: string;
+  status: PilotStatus;
+  reason: string;
+}
+
+export interface PilotOverviewEntry {
+  key: string;
+  title: string;
+  enabled: boolean;
+  mode: string;
+  demo_label: string | null;
+  status: PilotStatus;
+  dimensions: Record<string, PilotDimension>;
+  blockers: PilotBlocker[];
+}
+
+export interface PilotReport extends PilotOverviewEntry {
+  demo_seeded_at: string | null;
+  demo_summary: string | null;
+  evidence: Record<string, unknown>;
+  halla_limitation: string;
+  checks: PilotCheck[];
+  chain: PilotChainNode[];
+  facts: Record<string, unknown>;
+}
+
+export function getPilotsOverview(token: string) {
+  return request<{ pilots: PilotOverviewEntry[]; production_ready_count: number; halla_limitation: string }>(
+    "/api/v1/pilots",
+    { headers: authHeaders(token) }
+  );
+}
+
+export function getPilotReport(token: string, key: string) {
+  return request<PilotReport>(`/api/v1/pilots/${key}`, { headers: authHeaders(token) });
+}
+
+export function seedPilotDemo(token: string, key: string) {
+  return request<{ status: string; summary?: string }>(`/api/v1/pilots/${key}/demo/seed`, {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+}
+
+// section: Medical Tourism pilot setup page — static blueprint + per-tenant readiness.
+export interface MedicalTourismPilotKnowledgeCategory {
+  key: string;
+  title: string;
+  path: string;
+  exists: boolean;
+  provenance: string | null;
+  placeholder: boolean;
+  verified: boolean;
+}
+
+export interface MedicalTourismPilotReadiness {
+  providers: number;
+  procedures: number;
+  patient_leads: number;
+  knowledge: {
+    categories: MedicalTourismPilotKnowledgeCategory[];
+    total: number;
+    seeded: number;
+    verified: number;
+    placeholders: number;
+  };
+  workforce_status: string;
+  ready_for_live_patients: boolean;
+  blockers: string[];
+  halla_side_gap: string;
+  demo_mode: string | null;
+}
+
+export interface MedicalTourismWorkforceAgent {
+  key: string;
+  name: string;
+  purpose: string;
+  never: string[];
+  deployment_status: string;
+}
+
+export interface MedicalTourismPilotBlueprint {
+  version: string;
+  ai_workforce: { deployment_status: string; agents: MedicalTourismWorkforceAgent[]; halla_side_gap: string };
+  human_escalation: { triggers: string[]; needs_business_data: string[] };
+  [key: string]: unknown;
+}
+
+export function getPilotReadiness(token: string) {
+  return request<MedicalTourismPilotReadiness>("/api/v1/medical-tourism/pilot/readiness", { headers: authHeaders(token) });
+}
+
+export function getPilotBlueprint(token: string) {
+  return request<MedicalTourismPilotBlueprint>("/api/v1/medical-tourism/pilot/blueprint", { headers: authHeaders(token) });
+}
+
+export function seedPilotKnowledge(token: string) {
+  return request<{ created: number }>("/api/v1/medical-tourism/pilot/knowledge/seed", {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+}
+
+// section: Dropshipping store — the real staff catalog surface (`/api/v1/dropshipping/*`). No enquiries, orders,
+// returns or AI workforce endpoints exist for this vertical yet; this intentionally covers only what is real today.
+export interface DropshippingSupplier {
+  id: string;
+  name: string;
+  integration_type: string;
+  contact_email: string | null;
+  contact_phone: string | null;
+  notes: string | null;
+  status: string;
+  sync: {
+    feed_url: string | null;
+    markup_percent: string | null;
+    stock_buffer: number;
+    max_price_change_percent: string;
+    sync_enabled: boolean;
+    last_sync_at: string | null;
+    last_sync_summary: string | null;
+  };
+}
+
+export interface DropshippingSku {
+  id: string;
+  sku_code: string;
+  supplier_id: string;
+  supplier: string | null;
+  supplier_sku: string | null;
+  price: string;
+  supplier_cost: string | null;
+  margin: string | null;
+  currency: string;
+  weight_grams: number | null;
+  availability: string;
+  status: string;
+}
+
+export interface DropshippingProduct {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  image_url: string | null;
+  is_non_perishable: boolean;
+  status: string;
+  skus: DropshippingSku[];
+  publish_problems: string[];
+}
+
+export function listDropshippingSuppliers(token: string) {
+  return request<{ suppliers: DropshippingSupplier[] }>("/api/v1/dropshipping/suppliers", { headers: authHeaders(token) });
+}
+
+export function listDropshippingProducts(token: string, params?: { q?: string; status?: string }) {
+  const qs = new URLSearchParams();
+  if (params?.q) qs.set("q", params.q);
+  if (params?.status) qs.set("status", params.status);
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return request<{ products: DropshippingProduct[] }>(`/api/v1/dropshipping/products${suffix}`, { headers: authHeaders(token) });
+}
+
+export function previewDropshippingDigest(token: string) {
+  return request<{ subject: string; body: string; quiet_day: boolean; recipients: number; already_sent_today: boolean }>(
+    "/api/v1/dropshipping/digest/preview",
+    { headers: authHeaders(token) }
+  );
 }

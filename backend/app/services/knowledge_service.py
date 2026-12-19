@@ -6,6 +6,7 @@ exactly one place.
 """
 
 import uuid
+from typing import Any
 from datetime import datetime, timezone
 
 import structlog
@@ -16,6 +17,7 @@ from app.db.session import set_tenant_context
 from app.models.actor import ActorType
 from app.models.audit_log import AuditLog
 from app.models.knowledge import KnowledgeChunk, KnowledgeFile
+from app.services.knowledge_provenance import validate as validate_provenance
 
 logger = structlog.get_logger(__name__)
 
@@ -24,6 +26,8 @@ logger = structlog.get_logger(__name__)
 # gets these seeded with short, honest placeholder content — never fake
 # "already configured" data — so the concept and the UI are immediately
 # visible, not an empty page nobody knows to use.
+_KEEP: Any = object()  # "leave provenance as it is" (distinct from an explicit None)
+
 DEFAULT_FILES: dict[str, str] = {
     "office/service-catalog.md": "# Service Catalog\n\nList the services you offer here — one per line or section.\n",
     "office/pricing-rules.md": "# Pricing Rules\n\nDescribe how you price jobs: base rates, minimums, travel fees, "
@@ -77,8 +81,13 @@ class KnowledgeService:
         return file.content if file is not None else None
 
     async def set_file(
-        self, tenant_id: uuid.UUID, path: str, content: str, *, actor_id: uuid.UUID | None
+        self, tenant_id: uuid.UUID, path: str, content: str, *, actor_id: uuid.UUID | None, provenance: str | None = _KEEP
     ) -> KnowledgeFile:
+        """`provenance`: omit it to keep what the file already says (None for a new file); pass one of the three values in
+        knowledge_provenance (or None) to set it. AI-written content must be written as AI_GENERATED — it can never be
+        verified by being saved."""
+        if provenance is not _KEEP:
+            provenance = validate_provenance(provenance)
         now = datetime.now(timezone.utc)
         async with self._session_factory() as session:
             await set_tenant_context(session, tenant_id)
@@ -91,9 +100,14 @@ class KnowledgeService:
                 existing.content = content
                 existing.updated_by = actor_id
                 existing.updated_at = now
+                if provenance is not _KEEP:
+                    existing.provenance = provenance
                 file = existing
             else:
-                file = KnowledgeFile(tenant_id=tenant_id, path=path, content=content, updated_by=actor_id)
+                file = KnowledgeFile(
+                    tenant_id=tenant_id, path=path, content=content, updated_by=actor_id,
+                    provenance=None if provenance is _KEEP else provenance,
+                )
                 session.add(file)
             session.add(
                 AuditLog(
@@ -104,7 +118,7 @@ class KnowledgeService:
                     tool=None,
                     entity_type="knowledge_file",
                     entity_id=None,
-                    input_summary={"path": path, "content_length": len(content)},
+                    input_summary={"path": path, "content_length": len(content), "provenance": None if provenance is _KEEP else provenance},
                     result="success",
                 )
             )

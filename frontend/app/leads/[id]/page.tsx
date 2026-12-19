@@ -199,7 +199,7 @@ export default function LeadDetailPage() {
               <div className="rounded-3xl bg-surface-muted p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-5">
-                    <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xl font-semibold text-white">
+                    <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xl font-semibold text-accent-foreground">
                       {lead.name.trim().charAt(0).toUpperCase()}
                     </span>
                     <div className="min-w-0">

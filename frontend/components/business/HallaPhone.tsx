@@ -31,7 +31,7 @@ export function formatPhone(n: string | null | undefined): string {
 
 /**
  * The business's phone line for its AI receptionist. Two separate things, both optional:
- *  - the AI number: one number per business, bought through Halla. It costs money, so the price is shown and has to be accepted before anything is bought.
+ *  - the AI number: one number per business, bought through Klaros Voice. It costs money, so the price is shown and has to be accepted before anything is bought.
  *  - the business's own existing number: where hard cases are handed to a person, and the line to forward to the AI number if every call should reach the AI.
  * Nothing here ever shows a credential, and nothing is bought without the owner ticking the price.
  */
@@ -86,7 +86,7 @@ export function HallaPhonePanel({ token, connected }: { token: string | null; co
             ? "Your AI receptionist is already up to date."
             : r.configured
               ? "Your AI receptionist is updated and your business details were sent to it again."
-              : "Your AI receptionist is updated, but your business details did not reach it. Use “Send business context to Halla” above.",
+              : "Your AI receptionist is updated, but your business details did not reach it. Use “Send business context to Klaros Voice” above.",
         });
       } catch (err) {
         setNotice({ kind: "danger", text: fail(err, "We couldn't update the receptionist. Nothing was changed.") });

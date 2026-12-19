@@ -60,7 +60,7 @@ describe("Create account", () => {
 
   it("links to the terms and privacy policy before the person agrees", () => {
     render(<RegisterPage />);
-    expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/terms");
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
   });
 });

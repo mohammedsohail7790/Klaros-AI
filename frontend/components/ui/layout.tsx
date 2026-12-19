@@ -229,7 +229,7 @@ export function DetailHeader({ initial, icon: Icon, title, subtitle, chips, acti
   return (
     <header className="mb-10 flex flex-col gap-6 rounded-3xl bg-surface-muted p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
       <div className="flex min-w-0 items-center gap-5">
-        <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xl font-semibold text-white">
+        <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xl font-semibold text-accent-foreground">
           {Icon ? <Icon className="h-7 w-7" strokeWidth={1.5} /> : (initial ?? "•").slice(0, 1).toUpperCase()}
         </span>
         <div className="min-w-0">

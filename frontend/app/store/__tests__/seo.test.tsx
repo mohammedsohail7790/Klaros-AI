@@ -42,7 +42,7 @@ describe("robots.txt", () => {
     host.value = "meetklaros.com";
     const r = await robots();
     expect(String(r.sitemap)).not.toContain("yourcleanroom");
-    expect(JSON.stringify(r.rules)).toContain("/pricing");
+    expect(JSON.stringify(r.rules)).toContain("/privacy");
   });
 });
 
@@ -60,7 +60,7 @@ describe("sitemap.xml", () => {
   it("on any other host is the Klaros marketing sitemap, unchanged", async () => {
     host.value = "meetklaros.com";
     const urls = (await sitemap()).map((s) => s.url);
-    expect(urls.some((u) => u.endsWith("/pricing"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/consultancy"))).toBe(true);
     expect(urls.some((u) => u.includes("yourcleanroom"))).toBe(false);
     expect(api.listAllStoreProducts).not.toHaveBeenCalled();
   });

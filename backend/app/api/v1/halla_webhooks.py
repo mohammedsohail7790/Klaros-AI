@@ -88,6 +88,8 @@ async def halla_webhook(
         logger.warning("halla_webhook_envelope_rejected", tenant_id=str(tenant_id), reason=exc.reason)
         raise HTTPException(status_code=exc.status, detail=exc.reason.replace("_", " ")) from exc
 
+    request.state.halla_event_id = env.id[:100]  # for the non-2xx diagnostics line (app.core.webhook_observability); the id only
+
     if env.tenant_id != str(mapped):
         # Authentic delivery, but for a different Halla tenant than the one connected to this Klaros tenant.
         logger.warning("halla_webhook_tenant_mismatch", tenant_id=str(tenant_id), event_id=env.id, event_type=env.type)

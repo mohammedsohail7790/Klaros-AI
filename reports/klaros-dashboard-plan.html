@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaros dashboard and site: what Hk asked, what the code shows, what we can do</title>
+<style>
+  :root { --ink:#1b2236; --muted:#5b6275; --line:#e3e0d6; --paper:#faf8f3; --card:#fff; --gold:#9a7a2e; --ok:#1f7a4d; --warn:#a15c00; --bad:#b3261e; --blue:#1f4aa8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Inter, sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  h2 { font-size:21px; margin:44px 0 12px; padding-top:8px; border-top:2px solid var(--ink); }
+  h3 { font-size:16px; margin:0 0 6px; }
+  p { margin:6px 0; }
+  .sub { color:var(--muted); margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .ask { font-weight:600; }
+  .quote { color:var(--muted); font-style:italic; border-left:3px solid var(--line); padding-left:10px; margin:6px 0 10px; }
+  .row { display:grid; grid-template-columns:150px 1fr; gap:6px 14px; margin:4px 0; }
+  .row b { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.03em; padding-top:2px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; border:1px solid currentColor; margin-right:6px; }
+  .done { color:var(--ok); } .partial { color:var(--warn); } .todo { color:var(--bad); } .info { color:var(--blue); }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; background:var(--card); }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1eee4; }
+  .msg { background:#fff; border:1px solid var(--gold); border-radius:12px; padding:14px 18px; white-space:pre-wrap; font-size:15px; }
+  button { font:inherit; font-size:13px; padding:5px 12px; border-radius:8px; border:1px solid var(--ink); background:#fff; cursor:pointer; margin-top:8px; }
+  .foot { background:#1f2a44; color:#e9e6dc; border-radius:12px; padding:22px; font-size:13px; }
+  .foot a { color:#e9e6dc; margin-right:14px; }
+  .note { background:#fff6e0; border:1px solid #ecd39a; border-radius:10px; padding:10px 14px; margin:12px 0; font-size:14px; }
+  ol li, ul li { margin:4px 0; }
+  code { background:#f1eee4; padding:1px 5px; border-radius:4px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Klaros dashboard and site: Hk's asks, what the code shows, what we can do</h1>
+<p class="sub">Prepared 5 Dec 2026. Nothing in this file has been built or deployed. It is the plan to agree on before any more implementation.</p>
+
+<h2>1. The short version</h2>
+<div class="card">
+  <ul>
+    <li><b>The dashboard Hk means is the Halla receptionist dashboard.</b> Yes. It is not receptionist-only: it also has Automations and Consultancy sections.</li>
+    <li><b>Done and in review:</b> Business Builder and its pricing are removed from the Klaros public site, and the footer now matches Halla's (PR #105, waiting for backend tests).</li>
+    <li><b>Audit report:</b> Vertex Connect and Clean Room LLC are already out of the audit report PDF. They are still in the website footer and in the Privacy and Terms pages, as on Halla.</li>
+    <li><b>Audit meeting wording:</b> not in the code today. Hk's wording is proposed in section 5.</li>
+    <li><b>The big open item:</b> "same backend, two brands" is possible, but the backend today is Halla-branded in emails, PDFs, pages, Google sign-in and prices. Section 3 lists exactly where, and the options.</li>
+    <li><b>One correction to my own work:</b> the private Klaros copy I built renamed internal names as well as visible text, so it cannot use Halla's live database as built. Details in section 3.</li>
+  </ul>
+</div>
+
+<h2>2. Everything Hk said, one by one</h2>
+
+<div class="card">
+  <h3>2.1 "Am I referring to the Halla receptionist dashboard? Is the dashboard only for the receptionist, or is there one for automation?"</h3>
+  <div class="row"><b>Answer</b><div>Yes, the Halla receptionist dashboard. It is one dashboard with these sections: Agent, Agents, Analytics, Automations, Billing, Business profile, Calendar, Calls, Compliance, Consultancy, CRM, Integrations, Knowledge, Leads, Outbound, Phone numbers, Quality, Settings, Support, Team, WhatsApp. So automation and consultancy are in the same dashboard. Klaros does not need a separate automation dashboard.</div></div>
+  <div class="row"><b>Status</b><div><span class="tag partial">Built locally, not deployed</span> A Klaros-branded copy exists in <code>~/Desktop/Klaros-Dashboard</code>.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.2 "Didn't our Call IQ dashboard have more stuff on it?"</h3>
+  <div class="row"><b>What the code shows</b><div>I compared the Call IQ dashboard (last changed 5 Sep 2026) with Halla's. The only section Call IQ had that Halla does not is <b>SMS</b>. Halla replaced it with <b>WhatsApp</b> and added Business profile, CRM, Consultancy and Outbound. Call IQ has about 216 code files and Halla about 419, so Halla has more, not less.</div></div>
+  <div class="row"><b>Can we do</b><div>If Hk wants SMS back, it can be ported from the Call IQ code. Needs his decision. It also needs an SMS provider setup, which is not in place.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.3 "I've not tested the Stripe payment yet. I will test it later."</h3>
+  <div class="row"><b>Status</b><div><span class="tag info">Noted</span> Hk tests it. The audit payment is the one still untested. I tested only the steps before it, with test companies.</div></div>
+  <div class="row"><b>Watch out</b><div>The audit price lives in the backend (currently AED 5,000). Klaros needs $1,500, so the price has to depend on the brand before Klaros sells audits through the shared backend.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.4 "How do clients sign up for the Halla receptionist right now? Do the same for Klaros."</h3>
+  <div class="row"><b>How it works today</b><div>
+    <ol>
+      <li>The visitor presses "Start free trial" on the website, which opens the sign-up page in the dashboard app.</li>
+      <li>Sign-up with email or Google. The page says 14 days free, no credit card.</li>
+      <li>A setup wizard: business details, language and voice, name the AI receptionist and launch it, claim a US phone line by area code, paste Q&amp;A for the knowledge base, then finish.</li>
+      <li>The dashboard.</li>
+    </ol>
+    Consultancy has its own path: fit check, confirmation, audit questionnaire, payment, audit (section 5).
+  </div></div>
+  <div class="row"><b>Klaros today</b><div>The Klaros receptionist page buttons go to the contact page. There is no receptionist sign-up yet.</div></div>
+  <div class="row"><b>Can we do</b><div>Point the Klaros receptionist "Start free trial" at the Klaros copy of the same sign-up. Needs a Klaros address for the dashboard (suggest <code>app.meetklaros.com</code>) and the section 3 decisions.</div></div>
+  <div class="note">Important: meetklaros.com already runs the Klaros business app that real tenants log in to (MedLuxe and others). The new voice dashboard must live at its own address so those logins are not touched.</div>
+</div>
+
+<div class="card">
+  <h3>2.5 "Klaros can use the same backend as Halla. Only the front end differs. Nobody on Klaros should see Halla stuff, and nobody on Halla should see Klaros stuff."</h3>
+  <div class="quote">This is the main design question. Details and options are in section 3.</div>
+  <div class="row"><b>Status</b><div><span class="tag partial">Possible, with work</span> The front end is easy. The backend is where Halla's name still shows.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.6 "Sort out the Google thing: the 'we don't trust this app' warning when connecting Google, HubSpot, Zapier."</h3>
+  <div class="row"><b>Google, last checked 27 Nov</b><div>
+    Branding (name, logo, links, domain) is verified. The calendar permission is still unverified, which is what causes the warning. "Prepare for verification" was enabled but not clicked. Still needed: a 2 to 3 minute demo video, a YouTube link, and Hk submitting the form himself. Calendar tokens are now stored encrypted, which Google may ask about. I have not re-checked today.
+  </div></div>
+  <div class="row"><b>HubSpot, Zapier</b><div>Not checked. HubSpot is a connected developer app in the backend; whether HubSpot shows a warning for it is unknown to me. Zapier is connected through Zapier's own side and I have not confirmed it shows no warning.</div></div>
+  <div class="row"><b>The Klaros catch</b><div>The Google consent screen shows the project name, which is "Halla AI". A Klaros user would see Halla there. To avoid that, Klaros needs its own Google project and its own verification (own domain, privacy page, video). The backend would then pick the Google project by brand.</div></div>
+  <div class="row"><b>Can we do</b><div>I can prepare the demo video script and the test steps, and re-check the Verification Center. Submitting is Hk's (his Google login).</div></div>
+  <div class="row"><b>Status</b><div><span class="tag todo">Not solved</span></div></div>
+</div>
+
+<div class="card">
+  <h3>2.7 "On the Klaros side there is a Business Builder. Remove it, and the pricing that belongs to it."</h3>
+  <div class="row"><b>Done</b><div><span class="tag done">PR #105</span> Removed from the header, footer, landing page and sitemap. The old pricing page is gone, and old links redirect to the home page and its pricing table. The header button is now "Book a Call". Tests pass; waiting for the backend tests, then it merges.</div></div>
+  <div class="row"><b>Still there</b><div>The sign-in and register pages and the signed-in Klaros app still carry Business Builder wording. Those are used by existing tenants, so they need a decision, not a quiet delete.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.8 "Put the same footer: Powered by Vertex Connect, DBA Kingdom LLC."</h3>
+  <div class="row"><b>What Halla's footer says</b><div>"© 2026 Halla AI – End-to-End AI Systems &amp; Implementation Agency. All rights reserved." and "Powered by Clean Room LLC (dba Vertex Connect)". "Kingdom LLC" does not appear anywhere in the code or on the live site. I think it is a mishearing, but Hk should confirm the exact company name.</div></div>
+  <div class="row"><b>Done</b><div><span class="tag done">PR #105</span> The Klaros footer now has the same two lines.</div></div>
+  <div class="row"><b>Sample</b><div>
+    <div class="foot">
+      <div style="font-weight:700;font-size:16px;margin-bottom:8px">Klaros</div>
+      <div>© 2026 Klaros AI – End-to-End AI Systems &amp; Implementation Agency. All rights reserved.</div>
+      <div style="margin:2px 0 12px">Powered by Clean Room LLC (dba Vertex Connect)</div>
+      <div><a>Receptionist</a><a>Automation</a><a>Consultancy</a><a>Pricing</a><a>About</a><a>Contact</a><a>Security</a><a>Privacy</a><a>Terms of Use</a><a>Sign in</a></div>
+    </div>
+  </div></div>
+</div>
+
+<div class="card">
+  <h3>2.9 "I asked you to remove Vertex Connect and Kingdom LLC from the audit report. Is that removed?"</h3>
+  <div class="row"><b>Answer</b><div><span class="tag done">Yes</span> The audit report PDF code has neither name, and a test checks that "Vertex Connect" never appears in it. The cover shows "HALLA AI", the date and the contact email only. The names remain in the footer and in Privacy and Terms, as on Halla.</div></div>
+  <div class="row"><b>Klaros</b><div>The Klaros audit report will show "KLAROS AI" and the Klaros contact email, with prices in dollars.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.10 "Send me a sample of what you will upload."</h3>
+  <div class="row"><b>Status</b><div><span class="tag partial">Partly</span> Footer sample is above. The landing page is live at meetklaros.com. A sample of the audit report in Klaros branding is not made yet. I can generate one once he confirms the company name.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.11 "The two sites should be identical. Only the name changes, and GCC/UAE/other currencies become USA and US dollars."</h3>
+  <div class="row"><b>Where we are</b><div>Halla's site has 50 pages. Klaros has about 9 of them. See the gap list in section 4.</div></div>
+  <div class="row"><b>Status</b><div><span class="tag todo">Not done</span> This is the largest piece of work.</div></div>
+</div>
+
+<div class="card">
+  <h3>2.12 Audit: "Is it mentioned that further questions may need a virtual meeting? And mention the audit takes place after the questionnaire is filled out."</h3>
+  <div class="row"><b>Answer</b><div><span class="tag todo">Not mentioned</span> I searched all audit emails, the questionnaire page and the site copy. There is no mention of a virtual meeting or follow-up questions. Proposed wording and placement in section 5.</div></div>
+</div>
+
+<h2>3. Same backend, two brands: where Halla's name shows, and the options</h2>
+
+<div class="card">
+  <h3>What a Klaros customer would see that says Halla if we change nothing in the backend</h3>
+  <table>
+    <tr><th>Where</th><th>What shows</th></tr>
+    <tr><td>Emails from the system</td><td>Audit emails (confirmation, questionnaire, payment), team invites, alerts, call summaries, proposal and support emails: Halla name, hello@hallaai.com</td></tr>
+    <tr><td>Audit questionnaire and payment pages</td><td>Served by the backend, titled "Halla AI Consultancy"</td></tr>
+    <tr><td>Audit report PDF and compliance PDF</td><td>"HALLA AI", www.hallaai.com</td></tr>
+    <tr><td>Google sign-in and calendar connect</td><td>Consent screen says "Halla AI"</td></tr>
+    <tr><td>Plans and prices</td><td>The catalog comes live from the backend and Stripe. It is Halla's (currency switch AED, SAR, USD). Klaros receptionist should show $39 and $149 as Hk agreed earlier.</td></tr>
+    <tr><td>Stripe checkout, card statement</td><td>Halla's Stripe account and name</td></tr>
+    <tr><td>Phone numbers, WhatsApp, Twilio</td><td>Halla's accounts</td></tr>
+    <tr><td>Sign-in emails from Supabase</td><td>Halla's templates and redirect addresses. The Klaros address must be added to the allowed list in Halla's Supabase project (Hk's side).</td></tr>
+  </table>
+  <p>About 105 backend files contain the Halla name. Many are only integration descriptions, but the emails, pages and PDFs above are the ones customers see.</p>
+</div>
+
+<div class="card">
+  <h3>The correction about my copy</h3>
+  <p>The private copy in <code>~/Desktop/Klaros-Dashboard</code> renamed everything, including internal names such as database columns, event names and storage keys. The <b>front end</b> copy is probably safe to point at the live gateway (the internal names I found are browser storage keys only). The <b>backend</b> copy is not: it would look for database names that do not exist in Halla's database. So the backend copy only works with its own new database. If we share Halla's database, I must redo the backend copy and change visible text only.</p>
+</div>
+
+<div class="card">
+  <h3>Options</h3>
+  <table>
+    <tr><th></th><th>A. One backend, brand decided per customer</th><th>B. Second backend, same database, Klaros brand</th><th>C. Fully separate Klaros backend</th></tr>
+    <tr><td><b>What it means</b></td><td>Change the live Halla backend so each customer has a brand (Halla or Klaros). Emails, pages, PDFs, prices and Google client follow the brand.</td><td>Run a second copy of the backend with the Klaros wording, pointing to the same database. Redo the copy so only visible text is renamed.</td><td>New database, Stripe, Twilio, email and Google project for Klaros.</td></tr>
+    <tr><td><b>Matches Hk's words</b></td><td>Yes, exactly</td><td>Mostly (two backends, one database)</td><td>No, he said same backend</td></tr>
+    <tr><td><b>Touches Halla live</b></td><td>Yes, needs Hk's Render deploy and care</td><td>No code change to Halla. Needs the database and a second Render service</td><td>No</td></tr>
+    <tr><td><b>Customers separated</b></td><td>By brand field</td><td>By tenant, brand by which backend served them</td><td>Completely</td></tr>
+    <tr><td><b>Effort</b></td><td>Largest code change, safest long term</td><td>Medium</td><td>Medium code, most setup and cost</td></tr>
+    <tr><td><b>Main risk</b></td><td>A mistake affects live Halla customers</td><td>A Halla customer logging in on the Klaros address, or the reverse, would see the wrong brand</td><td>Two systems to keep updated</td></tr>
+  </table>
+  <p><b>My lean:</b> A, because it is what Hk described and it keeps one codebase. Do it carefully on a branch and test with a Klaros test tenant before Hk deploys. B is the quick route if he wants Klaros live sooner. I would not pick C unless the two businesses must be fully separate.</p>
+</div>
+
+<h2>4. The Klaros site is not yet identical to Halla's</h2>
+<div class="card">
+  <p>Halla's site has 50 pages. Klaros has: Home, Receptionist, Automation, Consultancy, About, Contact, Security, Privacy, Terms. Missing on Klaros:</p>
+  <table>
+    <tr><th>Group</th><th>Halla pages not on Klaros</th></tr>
+    <tr><td>Receptionist</td><td>Pricing (plans), Features, How it works, Integrations, FAQ, Compliance, ROI calculator, AI vs live agents, Call forwarding guide</td></tr>
+    <tr><td>Solutions (8)</td><td>All solutions, After hours, Answering, Lead capture, Message taking, Multilingual, Call routing, Scheduling, Screening</td></tr>
+    <tr><td>Industries (9)</td><td>All industries, Clinics, Real estate, Legal, HVAC and facilities, Hospitality, Automotive, Education, Insurance</td></tr>
+    <tr><td>Consultancy</td><td>Opportunity Audit info, Fit check, Consultancy sign-up, Audit questionnaire, Audit payment pages, Intelligence</td></tr>
+    <tr><td>Comparisons and blog</td><td>vs Ruby, vs Smith, and four blog articles</td></tr>
+  </table>
+  <h3 style="margin-top:12px">Gulf content to convert to US</h3>
+  <ul>
+    <li>Currency switch (AED, SAR, USD): remove, show USD only.</li>
+    <li>Arabic language and right-to-left pages: remove.</li>
+    <li>Gulf industries, time zones, data-law text (UAE and Saudi privacy laws), Gulf pricing: replace with US equivalents.</li>
+    <li>Customer revenue bands in AED: replace with USD.</li>
+  </ul>
+  <p><b>Two ways to do it</b></p>
+  <ul>
+    <li><b>Swap Halla's own pages:</b> convert Halla's site file with a script (names, USD, remove Arabic and Gulf), as I did for MedLuxe. Fastest and truly identical. Would need to be served from the new Klaros dashboard app, which means meetklaros.com's current home would move or the new site would take another address.</li>
+    <li><b>Rebuild page by page in the current Klaros site:</b> safe for existing tenants, slower, and may drift from Halla's look.</li>
+  </ul>
+  <p><b>My lean:</b> the swap, but only after Hk decides where the Klaros business app (MedLuxe tenants) lives.</p>
+</div>
+
+<h2>5. Audit: proposed wording about the meeting</h2>
+<div class="card">
+  <p>The flow today: fit check, confirmation email, questionnaire link, client submits, thank-you, team review, payment link, payment, audit delivered. Hk's addition fits into four places:</p>
+  <table>
+    <tr><th>Where</th><th>Add</th></tr>
+    <tr><td>Fit-check confirmation email and audit info page</td><td>How the audit works, in three steps</td></tr>
+    <tr><td>Questionnaire page, top</td><td>What happens after you submit</td></tr>
+    <tr><td>Thank-you page and email after submitting</td><td>Audit starts now, possible meeting</td></tr>
+    <tr><td>Sample audit page</td><td>Same short explanation</td></tr>
+  </table>
+  <p><b>Proposed text (English):</b></p>
+  <div class="msg">How the audit works
+1. You fill in the questionnaire. Answer what you can; "not sure" is fine.
+2. We conduct the audit based on your answers.
+3. If we need more detail to complete it, we will ask you for a short virtual meeting. You don't need to prepare anything.</div>
+  <p style="margin-top:10px"><b>Shorter line for emails:</b> "Once you send the questionnaire, we conduct the audit. If we need more detail to complete it, we will ask you for a short virtual meeting."</p>
+  <div class="note"><b>Question for Hk:</b> where does the meeting sit relative to payment? Today the payment link goes out after the team reviews the answers, and the analysis is done after payment. Should the meeting happen before the payment link, or after payment as part of completing the audit?</div>
+</div>
+
+<h2>6. Messages for Hk (copy and send)</h2>
+
+<div class="card">
+  <h3>Message 1: answers to what he asked</h3>
+  <div class="msg" id="m1">Hey Hk, answers to your questions:
+
+Yes, the Halla receptionist dashboard. It also has Automations and Consultancy in it, so one dashboard covers all of it for Klaros.
+
+Call IQ's dashboard only had one thing Halla doesn't: SMS. Halla replaced it with WhatsApp and added a lot more (CRM, outbound, business profile, consultancy).
+
+Sign-up today: website "Start free trial" -> sign up with email or Google (14 days free, no card) -> setup wizard (business, voice, name the receptionist, pick a US number, add Q&A) -> dashboard. Klaros will use the same flow.
+
+Business Builder and its pricing are removed from the Klaros site. Footer now matches Halla's. The audit report already has no Vertex or Clean Room name; it's only in the footer and in Privacy and Terms.
+
+Google warning: not solved yet. Branding is verified, but the calendar permission still needs Google's review. It needs a 2-3 minute demo video and you to submit the form from your Google login.</div>
+  <button onclick="copy('m1')">Copy</button>
+</div>
+
+<div class="card">
+  <h3>Message 2: questions only he can answer</h3>
+  <div class="msg" id="m2">A few things I need from you:
+
+1. Footer: you said "Vertex Connect, DBA Kingdom LLC". Halla's footer says "Powered by Clean Room LLC (dba Vertex Connect)". Which exact company name should Klaros show, and is Klaros operated by that same company?
+2. Same backend: it works, but the emails, audit pages, PDFs, prices and the Google sign-in screen are Halla-branded. To keep Klaros customers from seeing Halla I either (a) make the live backend pick the brand per customer (needs a Render deploy from you), or (b) run a second Klaros-branded copy on the same database. Which do you prefer?
+3. Google: Klaros users would see "Halla AI" on the Google permission screen. OK to create a separate Google project for Klaros and verify it too?
+4. Where should the Klaros dashboard live? I suggest app.meetklaros.com. The current meetklaros.com has real client logins, so I don't want to replace it.
+5. Do you want the whole Halla site copied to Klaros (all 50 pages) or just receptionist, automation and consultancy?
+6. Audit: should the virtual meeting happen before the payment link goes out, or after payment as part of completing the audit?
+7. Do you want SMS back from Call IQ?
+8. I need you to add the Klaros address to the allowed sign-in redirect list in your Supabase project when we're ready.</div>
+  <button onclick="copy('m2')">Copy</button>
+</div>
+
+<h2>7. Proposed order of work (after you approve)</h2>
+<div class="card">
+  <ol>
+    <li>Merge PR #105 (waiting for tests).</li>
+    <li>Add the audit wording to the Klaros pages and emails, and to Halla's if Hk approves.</li>
+    <li>Get Hk's answers to messages 1 and 2.</li>
+    <li>Redo the backend copy (visible text only) or build per-brand support, depending on his choice.</li>
+    <li>Klaros dashboard on its own address, sign-up flow, Klaros receptionist buttons pointed at it.</li>
+    <li>Convert the rest of Halla's site pages to Klaros in USD.</li>
+    <li>Google project and verification for Klaros, with Hk.</li>
+    <li>Sample audit report in Klaros branding for Hk to review before anything goes live.</li>
+  </ol>
+  <p><b>Needs approval from you at each deploy:</b> new Vercel project, any change to Halla's backend or database, Render deploys. Nothing here has been done without that.</p>
+</div>
+
+</div>
+<script>
+function copy(id){ navigator.clipboard.writeText(document.getElementById(id).innerText); }
+</script>
+</body>
+</html>

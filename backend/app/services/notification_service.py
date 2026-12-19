@@ -53,6 +53,8 @@ _DEFAULT_ENABLED: dict[str, set[str]] = {
     NotificationType.JOB_DELAYED: {NotificationChannelName.IN_APP},
     NotificationType.NEGATIVE_FEEDBACK: {NotificationChannelName.IN_APP, NotificationChannelName.EMAIL},
     NotificationType.NEW_LEAD: {NotificationChannelName.IN_APP},
+    NotificationType.CALL_COMPLETED: {NotificationChannelName.IN_APP, NotificationChannelName.EMAIL},
+    NotificationType.WEEKLY_DIGEST: {NotificationChannelName.IN_APP, NotificationChannelName.EMAIL},
     NotificationType.MORNING_BRIEF_READY: {NotificationChannelName.IN_APP},
     NotificationType.SYSTEM_ERROR: {NotificationChannelName.IN_APP, NotificationChannelName.EMAIL},
 }

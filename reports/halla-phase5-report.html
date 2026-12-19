@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halla AI: Phase 5 report</title>
+<style>
+body{font:16px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f;max-width:860px;margin:32px auto;padding:0 20px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px}
+.sub{color:#6b6b70;margin-bottom:24px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e6e6ea;vertical-align:top}
+th{font-size:13px;color:#6b6b70;font-weight:600}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.ok{background:#e3f6e8;color:#14683a}.part{background:#fff3d6;color:#8a5a00}.no{background:#fde4e4;color:#9b1c1c}.wait{background:#e8eaf6;color:#303f9f}
+.box{background:#f6f6f8;border-radius:10px;padding:14px 16px;margin:12px 0}
+</style></head><body>
+<h1>Halla AI: Phase 5 report</h1>
+<div class="sub">14 November 2026. What is proven on the live platform, what is only tested in code, and what is blocked.</div>
+
+<div class="box"><b>Short version.</b> Phases 1 to 4 are built and deployed. The security review is done and its fixes are live. The audit flow is proven live up to the AED 5,000 pay page. Real calls, a real card payment, WhatsApp and the CRM and spreadsheet automations are not proven yet, so the receptionist is not yet production ready end to end.</div>
+
+<h2>1. Proven live</h2>
+<table>
+<tr><th>Item</th><th>Status</th><th>How it was checked</th></tr>
+<tr><td>Gateway on paid hosting, 2 servers</td><td><span class="tag ok">Live</span></td><td>Render shows both instances live; health and readiness answer 200; uptime check passes.</td></tr>
+<tr><td>Connection leak fixed</td><td><span class="tag ok">Live</span></td><td>Readiness check no longer opens new Redis connections.</td></tr>
+<tr><td>Automations page (5 automations)</td><td><span class="tag ok">Live</span></td><td>Signed in as the test tenant: all five listed; switched one on, saved, survived a reload, switched off.</td></tr>
+<tr><td>Security fixes (PR #135)</td><td><span class="tag ok">Live</span></td><td>A forged calendar-connect state is refused on the live gateway.</td></tr>
+<tr><td>Audit flow up to payment</td><td><span class="tag ok">Live</span></td><td>Fit check, team email, questionnaire, AI draft, approval, payment email and pay page (AED 5,000) all worked on the live site.</td></tr>
+<tr><td>Consultancy team screens</td><td><span class="tag ok">Live</span></td><td>Pages load; adding a prospect writes to the production database.</td></tr>
+</table>
+
+<h2>2. Built and tested in code, not proven live</h2>
+<table>
+<tr><th>Item</th><th>Status</th><th>What is missing</th></tr>
+<tr><td>AI receptionist on a real call</td><td><span class="tag part">Not proven</span></td><td>No real call has been made through the live system. Answering, scoring, Calendly booking, language detection and Arabic dialects are untested on a real call. The test tenant has no phone number.</td></tr>
+<tr><td>Missed-call text-back</td><td><span class="tag part">Not proven</span></td><td>Needs a status callback set on the Twilio numbers. That changes live numbers and needs approval.</td></tr>
+<tr><td>CRM, spreadsheet and document automations</td><td><span class="tag part">Not proven</span></td><td>Need a real CRM, a webhook address and a real file. Only the hot-lead alert was switched on.</td></tr>
+<tr><td>Real audit payment, PDF delivery and refund</td><td><span class="tag part">Not proven</span></td><td>No card payment was made. Payment recording, the audit PDF email and the refund are untested.</td></tr>
+<tr><td>Proposal accept, support plan checkout, project status email</td><td><span class="tag part">Not proven</span></td><td>Built and tested in code; not run live.</td></tr>
+</table>
+
+<h2>3. Blocked or waiting on others</h2>
+<table>
+<tr><th>Item</th><th>Status</th><th>Needs</th></tr>
+<tr><td>Billing going live</td><td><span class="tag no">Blocked</span></td><td>STRIPE_WEBHOOK_SECRET is missing on Render, and the webhook needs 3 events enabled (invoice.payment_failed, invoice.paid, customer.subscription.deleted).</td></tr>
+<tr><td>WhatsApp</td><td><span class="tag wait">Waiting</span></td><td>Meta approval. The paid add-on gate stays off until then.</td></tr>
+<tr><td>UAE and Saudi numbers, UAE hosting</td><td><span class="tag wait">Waiting</span></td><td>Hk's input.</td></tr>
+<tr><td>Enterprise, 99.9% uptime and WhatsApp add-on claims on the site</td><td><span class="tag wait">Decision</span></td><td>Hk to say build or remove. Uptime is unproven and there were real slowdowns this week.</td></tr>
+<tr><td>Render auto-deploy, GitHub uptime workflow</td><td><span class="tag no">Broken</span></td><td>Render GitHub reconnect; GitHub does not list the new uptime workflow.</td></tr>
+</table>
+
+<h2>4. Security review</h2>
+<p>Read-only review of the Phase 1 to 4 code. Confirmed sound: tenant isolation, outbound-address protection, signed-link checks, SQL, Stripe signature checks and approval handling. Fixed and live:</p>
+<table>
+<tr><th>Severity</th><th>Finding</th><th>Fix</th></tr>
+<tr><td>High</td><td>Calendar connect trusted an unsigned workspace id (Google, Outlook, Calendly, Acuity, Square).</td><td>Signed state, 10-minute expiry; unsigned states refused.</td></tr>
+<tr><td>Medium</td><td>Two quick retries could send a message twice.</td><td>Failed run is claimed in one step.</td></tr>
+<tr><td>Medium</td><td>Uploaded document text and photo were kept in the run log.</td><td>Not saved any more.</td></tr>
+<tr><td>Medium</td><td>Calendly webhook check let everything through when the key was unset.</td><td>Fails closed; 5-minute timestamp window.</td></tr>
+<tr><td>Medium</td><td>Consultancy admin access did not check the email was confirmed.</td><td>Confirmed email required.</td></tr>
+<tr><td>Low</td><td>AI settings could be changed by viewers; payment on a cancelled plan was silent; proposal page sent a referrer.</td><td>All three fixed.</td></tr>
+</table>
+<p><b>Left on purpose:</b> an approved action re-reads settings when it runs; project links cannot be revoked one by one; team and client link types share one secret; no per-tenant limit on document uploads.</p>
+
+<h2>5. Cleanup</h2>
+<p>The audit test lead and draft ("TEST Payment Check Co", reference 9e035858) were deleted from production, so the unused pay link no longer points to anything. Still in production: the "TEST Wizard Check" tenant, one test alert and one test question. Hk also received the test lead email.</p>
+
+<h2>6. What to do next</h2>
+<table>
+<tr><th>Who</th><th>Action</th></tr>
+<tr><td>You</td><td>Create the Stripe webhook secret and enable the 3 events; reconnect Render auto-deploy.</td></tr>
+<tr><td>Hk</td><td>Decide build or remove for Enterprise, 99.9% uptime, UAE hosting and the WhatsApp add-on; UAE and Saudi numbers.</td></tr>
+<tr><td>Both</td><td>One live test call on a real number, then a real audit payment and refund, before calling the receptionist production ready.</td></tr>
+<tr><td>Later</td><td>WhatsApp after Meta approves; CRM and spreadsheet automations with real connections.</td></tr>
+</table>
+</body></html>

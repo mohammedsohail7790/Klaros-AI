@@ -10,7 +10,7 @@ import { AiStatePill } from "./AiState";
 /**
  * "AI interaction" for one lead: the state Klaros derived from what the AI workforce has
  * actually reported — and, when it has reported nothing, the plain truth about the workforce
- * (e.g. "Halla not connected"). It never shows a conversation that did not happen.
+ * (e.g. "Klaros Voice not connected"). It never shows a conversation that did not happen.
  */
 export function LeadAiInteraction({
   token,
@@ -54,7 +54,7 @@ export function LeadAiInteraction({
   if (!data) return null;
 
   const simulated = data.workforce.mode === "development";
-  // These actions exist only when the backend reports a REAL, currently-connected Halla.
+  // These actions exist only when the backend reports a REAL, currently-connected Klaros Voice.
   const canAct = data.workforce.mode === "live" && data.workforce.status === "CONNECTED";
 
   async function act(kind: "sync" | "call") {
@@ -64,10 +64,10 @@ export function LeadAiInteraction({
     try {
       if (kind === "sync") {
         const r = await syncLeadToHalla(token, leadId);
-        setActionNote({ ok: true, text: r.created ? "Sent to Halla." : "Halla's copy of this lead was updated." });
+        setActionNote({ ok: true, text: r.created ? "Sent to Klaros Voice." : "Klaros Voice's copy of this lead was updated." });
       } else {
         await askHallaToCall(token, leadId, { reason: "follow_up" });
-        setActionNote({ ok: true, text: "Halla has been asked to call this customer." });
+        setActionNote({ ok: true, text: "Klaros Voice has been asked to call this customer." });
       }
     } catch (err) {
       setActionNote({ ok: false, text: err instanceof ApiError ? err.message : "That didn't go through. Nothing was changed." });
@@ -88,7 +88,7 @@ export function LeadAiInteraction({
       {noConversation ? (
         <p className="mt-2 text-sm text-muted">
           {data.workforce.status === "CONNECTED"
-            ? "Halla hasn't spoken with this customer yet."
+            ? "Klaros Voice hasn't spoken with this customer yet."
             : "No AI conversation has taken place with this customer — your team handles this lead."}{" "}
           <Link href="/workforce" className="underline underline-offset-2">AI workforce</Link>
         </p>
@@ -116,24 +116,24 @@ export function LeadAiInteraction({
         <div className="mt-4 border-t border-border pt-3">
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="klaros-btn-secondary !px-3 !py-1.5 text-sm" onClick={() => act("sync")} disabled={busy !== null}>
-              <Send className="h-3.5 w-3.5" aria-hidden="true" /> {busy === "sync" ? "Sending…" : "Send to Halla"}
+              <Send className="h-3.5 w-3.5" aria-hidden="true" /> {busy === "sync" ? "Sending…" : "Send to Klaros Voice"}
             </button>
             {confirmCall ? (
               <span role="alertdialog" aria-label="Confirm call" className="inline-flex flex-wrap items-center gap-2 text-sm">
-                Halla will call this customer now.
+                Klaros Voice will call this customer now.
                 <button type="button" className="klaros-btn-primary !px-3 !py-1 text-xs" onClick={() => act("call")} disabled={busy !== null}>{busy === "call" ? "Requesting…" : "Yes, call"}</button>
                 <button type="button" className="klaros-btn-secondary !px-3 !py-1 text-xs" onClick={() => setConfirmCall(false)}>Cancel</button>
               </span>
             ) : (
               <button type="button" className="klaros-btn-secondary !px-3 !py-1.5 text-sm" onClick={() => setConfirmCall(true)} disabled={busy !== null}>
-                <PhoneOutgoing className="h-3.5 w-3.5" aria-hidden="true" /> Ask Halla to call
+                <PhoneOutgoing className="h-3.5 w-3.5" aria-hidden="true" /> Ask Klaros Voice to call
               </button>
             )}
           </div>
           {actionNote && <p role={actionNote.ok ? "status" : "alert"} className={`mt-2 text-xs ${actionNote.ok ? "text-success" : "text-danger"}`}>{actionNote.text}</p>}
         </div>
       )}
-      {simulated && <p className="mt-3 text-xs text-muted">Development simulator — these events are simulated. This is not a live Halla connection.</p>}
+      {simulated && <p className="mt-3 text-xs text-muted">Development simulator — these events are simulated. This is not a live Klaros Voice connection.</p>}
     </section>
   );
 }

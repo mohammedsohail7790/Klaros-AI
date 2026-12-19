@@ -63,10 +63,10 @@ export function buildActionCenter(overview: BuilderOverview, ops: BusinessOperat
       id: "workforce",
       severity: "info",
       text: !overview.workforce.adapter_implemented
-        ? "Halla needs to be integrated before your AI workforce can talk to customers"
+        ? "Klaros Voice needs to be integrated before your AI workforce can talk to customers"
         : overview.workforce.status === "ERROR" || overview.workforce.status === "NEEDS_ATTENTION"
-          ? "The connection to Halla needs attention"
-          : "Halla isn't connected yet",
+          ? "The connection to Klaros Voice needs attention"
+          : "Klaros Voice isn't connected yet",
       route: "/workforce",
       cta: "Review setup",
     });
@@ -181,7 +181,7 @@ export function buildLaunchRows(overview: BuilderOverview, ops: BusinessOperatio
       state: wanted.size === 0 || connected.size === wanted.size ? "READY" : "NOT_CONNECTED",
       detail: wanted.size === 0 ? "Your business doesn't depend on an external integration." : "Connect the tools your business depends on.", route: "/business/integrations", blocking: false,
     },
-    { key: "workforce", group: "AI workforce", value: wf.state === "CONNECTED" ? "Connected" : wf.state === "INTEGRATION_REQUIRED" ? "Requires Halla integration" : "Requires Halla configuration", state: wf.state, detail: "Doesn't block launch — your team handles customers until it is connected.", route: "/workforce", blocking: false },
+    { key: "workforce", group: "AI workforce", value: wf.state === "CONNECTED" ? "Connected" : wf.state === "INTEGRATION_REQUIRED" ? "Requires Klaros Voice integration" : "Requires Klaros Voice configuration", state: wf.state, detail: "Doesn't block launch — your team handles customers until it is connected.", route: "/workforce", blocking: false },
     { key: "workflows", group: "Workflows", value: ops ? (ops.workflows.length === 0 ? "None configured" : `${ops.workflows.length} configured`) : "…", state: ops && ops.workflows.length > 0 ? "READY" : "CONFIGURATION_REQUIRED", detail: ops && ops.workflows.length > 0 ? "Automation is set up." : "Add a workflow so new leads trigger an alert.", route: "/business/workflows", blocking: false },
     { key: "data", group: "Data", value: dataNotReady.length === 0 ? "Ready" : `${dataNotReady.length} to add`, state: dataNotReady.length === 0 ? "READY" : "NOT_READY", detail: dataNotReady[0]?.detail ?? "Your records are in place.", route: dataNotReady[0]?.route ?? "/business/data", blocking: dataNotReady.some((i) => i.required) },
   ];

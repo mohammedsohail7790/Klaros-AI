@@ -253,15 +253,19 @@ class AgentRecoveryService:
         # `tenant_id` is already given (the ordinary per-tenant call
         # shape), behavior is unchanged other than also returning it
         # paired with each id.
-        if tenant_id is None and discovery_session_maker is None:
-            # Fails closed exactly like McpCredentialService's own
-            # documented fallback: no discovery role configured in this
-            # environment means the cross-tenant sweep finds nothing,
-            # which is the same (pre-existing, already-acceptable) outcome
-            # as before this fix — never silently promoted to a dangerous
-            # unscoped query against the restricted role.
-            return []
-
+        # Fallback, matching McpCredentialService.authenticate's own
+        # documented precedent exactly: no discovery role configured in
+        # this environment (dev/test/SQLite, or a Postgres deployment not
+        # yet provisioned with `klaros_discovery`) means fall back to the
+        # ordinary restricted-role session factory with no context — the
+        # exact pre-fix query shape. On SQLite (every unit test) there is
+        # no RLS at all, so this still finds real candidates, exactly as
+        # before. On a real Postgres deployment without `klaros_discovery`
+        # provisioned, this reproduces the same (pre-existing,
+        # already-documented, not newly introduced) gap this whole fix
+        # closes when the role IS provisioned — never a regression from
+        # this fix, just not newly fixed in that one specific
+        # unconfigured-environment case.
         session_factory = (
             discovery_session_maker if tenant_id is None and discovery_session_maker is not None
             else self._session_factory

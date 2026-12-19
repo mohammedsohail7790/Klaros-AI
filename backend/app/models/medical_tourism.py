@@ -217,6 +217,28 @@ class PatientLead(TenantScopedMixin, Base):
     procedure_text: Mapped[str | None] = mapped_column(String(80), nullable=True)  # the treatment as the caller said it; kept only with store_medical_information
     destination_text: Mapped[str | None] = mapped_column(String(80), nullable=True)  # when the destination is not a country we can resolve to an ISO code
 
+    # --- Pilot operational intake (migration 0065). All nullable: records created before the pilot keep working.
+    # None of these is clinical information. `medical_history_summary` above stays the one sensitive free-text field;
+    # it is only stored with explicit consent (`medical_info_consent`) and is never logged, aggregated or forwarded.
+    patient_country: Mapped[str | None] = mapped_column(String(2), nullable=True)
+    preferred_language: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    preferred_contact_time: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    budget_range: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    inquiry_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    urgency_type: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    contact_consent: Mapped[bool | None] = mapped_column(nullable=True)
+    contact_preference: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    medical_info_consent: Mapped[bool | None] = mapped_column(nullable=True)
+    consent_recorded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    consent_wording_version: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    # Category label from the deterministic safety classifier (never the text that produced it).
+    safety_category: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    safety_flagged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # A provider a person (or the patient) chose. The system never fills this by inference.
+    preferred_provider_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("medical_tourism_providers.id"), nullable=True, index=True
+    )
+
     __table_args__ = (
         UniqueConstraint("tenant_id", "lead_id", name="uq_medical_tourism_patient_leads_tenant_lead"),
     )

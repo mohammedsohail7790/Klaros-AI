@@ -123,6 +123,7 @@ class Settings(BaseSettings):
     RATE_LIMIT_PUBLIC_STORE_CHECKOUT_PER_MINUTE: int = 10
     RATE_LIMIT_AUTH_PER_MINUTE: int = 10
     RATE_LIMIT_CONTACT_PER_MINUTE: int = 3
+    RATE_LIMIT_MINI_AUDIT_PER_MINUTE: int = 5
     RATE_LIMIT_WEBHOOK_PER_MINUTE: int = 120
 
     JWT_SECRET: str = "change-me-in-production"

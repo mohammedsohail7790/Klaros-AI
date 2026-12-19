@@ -296,7 +296,7 @@ export default function CustomerDetailPage() {
                   <>
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex min-w-0 items-center gap-5">
-                        <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xl font-semibold text-white">
+                        <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xl font-semibold text-accent-foreground">
                           {customer.name.trim().charAt(0).toUpperCase()}
                         </span>
                         <div className="min-w-0">

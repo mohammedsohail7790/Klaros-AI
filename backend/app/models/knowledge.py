@@ -46,6 +46,9 @@ class KnowledgeFile(TenantScopedMixin, Base):
     # least once, and is never backdated to fake a real indexing run.
     content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     indexed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Where the content came from: VERIFIED_BUSINESS | PATIENT_PROVIDED | AI_GENERATED (see app/services/knowledge_provenance.py).
+    # NULL means "not stated" and is NEVER treated as verified.
+    provenance: Mapped[str | None] = mapped_column(String(24), nullable=True)
 
 
 class KnowledgeChunk(TenantScopedMixin, Base):

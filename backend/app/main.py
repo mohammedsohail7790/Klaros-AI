@@ -7,6 +7,7 @@ import structlog
 from app.services.consent_gate import ConsentRequiredError
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from app.core import webhook_observability
 from app.core.public_cors import PublicCORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -88,11 +89,12 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
         # (EVENT_TRANSPORT=redis) this task is NOT started; a separate
         # `event-worker` Docker Compose service consumes the same Redis
         # Streams the API publishes to, genuinely out-of-process.
-        from app.api.tool_deps import get_automation_service, get_morning_brief_service
+        from app.api.tool_deps import get_automation_service, get_morning_brief_service, get_weekly_digest_service
         from app.api.tool_deps_agents import get_agent_recovery_service, get_agent_trigger_service
         from app.events.worker import EventWorker, combine_on_tick
 
         morning_brief_service = get_morning_brief_service(tool_registry, bus)
+        weekly_digest_service = get_weekly_digest_service()
         automation_service = get_automation_service(tool_registry)
         # Phase 6 (Agent Runtime Reliability): same piggyback-on-this-tick
         # mechanism as the Automation Engine/Morning Brief above — see
@@ -105,6 +107,7 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
             housekeeping_interval_seconds=settings.EVENT_WORKER_HOUSEKEEPING_SECONDS,
             on_tick=combine_on_tick(
                 morning_brief_service.check_and_generate_scheduled,
+                weekly_digest_service.check_and_send_scheduled,
                 automation_service.check_and_dispatch_scheduled,
                 agent_trigger_service.check_and_dispatch_scheduled,
                 agent_recovery_service.sweep_once,
@@ -247,6 +250,7 @@ async def _request_id_middleware(request: Request, call_next):
     structlog.contextvars.bind_contextvars(request_id=request_id)
     try:
         response = await call_next(request)
+        webhook_observability.record(request, response)  # non-2xx Halla webhook responses only; metadata, never payloads
     finally:
         structlog.contextvars.unbind_contextvars("request_id")
     response.headers["X-Request-Id"] = request_id

@@ -523,7 +523,7 @@ class AgentReasoningService:
             # steps, slow tool calls) from being preempted by a recovery
             # sweep mid-flight, without needing a separate background
             # heartbeat task.
-            await self._renew_lease(execution_id)
+            await self._renew_lease(tenant_id, execution_id)
 
             history = state.get("history", [])
             prompt = _build_prompt(
@@ -725,7 +725,7 @@ class AgentReasoningService:
 
     # -------------------------------------------------------- Phase 6: lease
 
-    async def _renew_lease(self, execution_id: uuid.UUID) -> None:
+    async def _renew_lease(self, tenant_id: uuid.UUID, execution_id: uuid.UUID) -> None:
         """Conditional UPDATE, guarded on `execution_owner_id ==
         self._worker_id` — the mechanism that makes "a process can never
         extend a lease it does not currently own" hold. If this instance is
@@ -735,18 +735,25 @@ class AgentReasoningService:
         the next durable step exactly as it always would (a stolen lease
         would already have meant a recovery worker won the race and this
         process's own continued execution is a bug elsewhere, not something
-        this method should paper over by silently reclaiming)."""
+        this method should paper over by silently reclaiming).
+
+        Real-RLS-enforcement fix (found via live staging validation, round
+        9 of the staging-readiness task — same bug class as
+        agent_recovery_service.py's `_claim`, already fixed): this used to
+        look up the owning tenant itself via `session.scalar(select(
+        AgentExecution.tenant_id).where(...))` with no tenant context set —
+        under real RLS that SELECT is just as invisible as any other
+        (confirmed directly against real Postgres for this exact query
+        shape), so `owner_tenant_id` was always `None` and the UPDATE below
+        always matched zero rows — meaning a REASONING-mode execution's
+        lease heartbeat silently never renewed, making it look stale to the
+        crash-recovery sweep even while genuinely still running, exactly
+        the race this method's own docstring says it exists to prevent.
+        `tenant_id` is now a real parameter — this method's only caller
+        (`_run_loop`) already has it."""
         now = datetime.now(timezone.utc)
         async with self._session_factory() as session:
-            # No tenant_id parameter on this method (a pure lease-renewal
-            # heartbeat keyed by execution_id + owner_id) — look up the
-            # owning tenant first so this same transaction's UPDATE below
-            # runs with tenant context set, per this phase's tenant-context
-            # propagation contract.
-            owner_tenant_id = await session.scalar(
-                select(AgentExecution.tenant_id).where(AgentExecution.id == execution_id)
-            )
-            await set_tenant_context(session, owner_tenant_id)
+            await set_tenant_context(session, tenant_id)
             await session.execute(
                 update(AgentExecution)
                 .where(

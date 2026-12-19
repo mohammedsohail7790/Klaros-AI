@@ -12,7 +12,7 @@ from app.models.audit_log import AuditLog
 from app.models.clinic_outreach import ClinicOutreach, ClinicOutreachCampaign, ClinicOutreachMessage, OutreachMessageStatus, OutreachMode, OutreachStage
 from app.models.notification import Notification
 from app.services.clinic_outreach_service import OutreachError
-from tests.test_clinic_outreach_engine import ENGINE, _campaign
+from tests.test_clinic_outreach_engine import ENGINE, NOW as ENGINE_NOW, _campaign
 from tests.test_clinic_outreach_service import USER, _svc
 
 pytestmark = pytest.mark.asyncio
@@ -62,8 +62,7 @@ async def _campaign_not_ready():
 
 async def test_go_live_archives_shadow_drafts_restarts_clinics_and_audits(provider) -> None:
     tid, cid, ids = await _ready_for_golive()
-    now = datetime.now(UTC)
-    await ENGINE.run(tid, now=now)  # shadow drafts exist and the clinics sit in INTRO_SENT
+    await ENGINE.run(tid, now=ENGINE_NOW)  # shadow drafts exist and the clinics sit in INTRO_SENT
     out = await _svc().go_live(tid, USER, cid, confirm=True)
     assert out["mode"] == "LIVE" and out["clinics_restarted"] == 2
     async with async_session_maker() as s:
@@ -80,7 +79,7 @@ async def test_go_live_archives_shadow_drafts_restarts_clinics_and_audits(provid
     with pytest.raises(OutreachError):  # already live
         await _svc().go_live(tid, USER, cid, confirm=True)
     # the engine now drafts real introductions, not stale shadow ones
-    await ENGINE.run(tid, now=datetime.now(UTC))
+    await ENGINE.run(tid, now=ENGINE_NOW)
     async with async_session_maker() as s:
         live = list((await s.execute(select(ClinicOutreachMessage).where(ClinicOutreachMessage.tenant_id == tid, ClinicOutreachMessage.status == OutreachMessageStatus.QUEUED_LIVE))).scalars())
     assert len(live) >= 1 and all(m.kind == "intro" for m in live)
@@ -99,7 +98,7 @@ async def test_go_live_is_tenant_scoped_and_a_paused_campaign_cannot_go_live(pro
 async def test_stop_cancels_everything_still_waiting_to_be_sent_and_resume_keeps_a_live_campaign_live(provider) -> None:
     tid, cid, ids = await _ready_for_golive()
     await _svc().go_live(tid, USER, cid, confirm=True)
-    await ENGINE.run(tid, now=datetime.now(UTC))
+    await ENGINE.run(tid, now=ENGINE_NOW)
     await _svc().pause(tid, USER, cid)
     await _svc().start_shadow(tid, USER, cid)  # the Resume button
     assert (await _svc().get(tid, cid))["mode"] == "LIVE"

@@ -31,9 +31,9 @@ def _no_sends(monkeypatch):
     assert calls == []
 
 
-async def _setup(names=("Alpha Clinic",)):
+async def _setup(names=("Alpha Clinic",), **campaign_kwargs):
     tid = uuid.uuid4()
-    cid, ids = await _campaign(tid, names)
+    cid, ids = await _campaign(tid, names, **campaign_kwargs)
     async with async_session_maker() as s:
         pids = {n: (await s.execute(select(ClinicOutreach.provider_id).where(ClinicOutreach.id == oid))).scalar_one() for n, oid in ids.items()}
     return tid, cid, ids, pids
@@ -84,7 +84,8 @@ async def test_try_reply_for_a_clinic_uses_its_name_and_refuses_unknown_clinics_
 
 
 async def test_golive_checks_follow_the_reply_tests_and_review_counts() -> None:
-    tid, cid, ids, pids = await _setup()
+    # The shadow period is measured against the real clock, so start it now; the shared fixed NOW ages past 7 days and would make the check pass on its own.
+    tid, cid, ids, pids = await _setup(shadow_started=datetime.now(UTC))
     checks = (await _svc().shadow_progress(tid, cid))["golive_checks"]
     assert checks["all_ok"] is False and checks["reply_tests"]["covered"] == [] and checks["settings"]["ok"] is True
     for text in ("We are interested", "What commission do you pay?", "unsubscribe", "Our lawyer will write", "ok"):

@@ -268,7 +268,7 @@ async def test_heartbeat_never_extends_a_lease_owned_by_a_different_worker(tool_
 
     owner_b_reasoning = _reasoning(tool_registry, [])
     owner_b_reasoning._worker_id = uuid.uuid4()  # deliberately NOT owner_a
-    await owner_b_reasoning._renew_lease(execution_id)
+    await owner_b_reasoning._renew_lease(tenant_id, execution_id)
 
     async with async_session_maker() as session:
         execution = await session.get(AgentExecution, execution_id)

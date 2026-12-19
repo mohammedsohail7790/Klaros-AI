@@ -26,7 +26,7 @@ const groupLabel = (g: string) => GROUP_LABEL[g] ?? g;
 
 // What each empty category means today — said plainly, with where to look instead.
 const EMPTY_GROUP: Record<string, { text: string; href: string; link: string }> = {
-  Communication: { text: "No email or messaging provider is catalogued yet. Calls and conversations arrive with the AI workforce once Halla is integrated.", href: "/workforce", link: "AI workforce" },
+  Communication: { text: "No email or messaging provider is catalogued yet. Calls and conversations arrive with the AI workforce once Klaros Voice is integrated.", href: "/workforce", link: "AI workforce" },
   Analytics: { text: "No analytics integration yet — Klaros reports on your own leads and operations.", href: "/business/analytics", link: "Analytics" },
   Ecommerce: { text: "No storefront or supplier integration exists yet.", href: "/business/map", link: "Business map" },
 };

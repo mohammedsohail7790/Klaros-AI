@@ -20,7 +20,21 @@ from app.models.event import Event, EventType
 from app.models.notification import NotificationPriority, NotificationType
 from app.models.crm import Lead
 from app.models.operations import OperationsException
+from app.models.voice import CallSession
 from app.services.notification_service import NotificationService
+
+_OUTCOME_LABELS = {
+    "NEW_LEAD_CREATED": "captured a new lead",
+    "APPOINTMENT_BOOKED": "booked an appointment",
+    "EMERGENCY_ESCALATED": "escalated an emergency",
+    "EXISTING_CUSTOMER_ASSISTED": "helped an existing customer",
+    "HUMAN_HANDOFF": "handed off to a person",
+    "CALLBACK_REQUESTED": "took a callback request",
+    "INFORMATION_PROVIDED": "answered a question",
+    "UNRESOLVED": "didn't resolve the call",
+    "PROVIDER_FAILURE": "hit a provider failure",
+    "AI_FAILURE": "hit an AI failure",
+}
 
 logger = structlog.get_logger(__name__)
 
@@ -176,6 +190,34 @@ def register_notification_handlers(bus: EventBus, session_factory: async_session
             dedupe_key=f"lead.created:{event.entity_id}",
         )
 
+    async def on_call_completed(event: Event) -> None:
+        """The per-call "report card": a short, immediate line the owner gets right after the AI receptionist
+        finishes a call — what happened, not the transcript — distinct from (and ahead of) the weekly digest,
+        which is about trust-building in the first days rather than a periodic summary."""
+        async with session_factory() as session:
+            await set_tenant_context(session, event.tenant_id)
+            call = await session.get(CallSession, event.entity_id)
+        caller = call.caller_number if call is not None and call.caller_number else "an unknown number"
+        outcome = str(event.payload.get("outcome") or "")
+        headline = _OUTCOME_LABELS.get(outcome, "finished")
+        body = f"Call from {caller}: the AI {headline}."
+        if event.payload.get("handoff_requested"):
+            body += " A person was asked to take over."
+        failure_reason = event.payload.get("failure_reason")
+        if failure_reason:
+            body += f" ({failure_reason})"
+        escalated = outcome in ("EMERGENCY_ESCALATED", "PROVIDER_FAILURE", "AI_FAILURE") or bool(event.payload.get("handoff_requested"))
+        await notifications.notify(
+            event.tenant_id,
+            NotificationType.CALL_COMPLETED,
+            title="Call completed",
+            body=body,
+            priority=NotificationPriority.HIGH if escalated else NotificationPriority.LOW,
+            entity_type="call_session",
+            entity_id=event.entity_id,
+            dedupe_key=f"call.completed:{event.entity_id}",
+        )
+
     async def on_morning_brief_generated(event: Event) -> None:
         rec_count = event.payload.get("recommendation_count", 0)
         high_count = event.payload.get("high_priority_insight_count", 0)
@@ -209,6 +251,7 @@ def register_notification_handlers(bus: EventBus, session_factory: async_session
     bus.subscribe(EventType.EXCEPTION_CREATED, "notification_exception_handler", on_exception_created)
     bus.subscribe(EventType.PAYMENT_RECEIVED, "notification_payment_handler", on_payment_received)
     bus.subscribe(EventType.LEAD_CREATED, "notification_lead_handler", on_lead_created)
+    bus.subscribe(EventType.CALL_COMPLETED, "notification_call_completed_handler", on_call_completed)
     bus.subscribe(
         EventType.MORNING_BRIEF_GENERATED, "notification_morning_brief_handler", on_morning_brief_generated
     )

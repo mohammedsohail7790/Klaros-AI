@@ -68,7 +68,7 @@ function LoginForm() {
 
   return (
     <AuthLayout
-      headline="Build and operate your business with AI."
+      headline="Run your business with AI."
       points={TRUST_POINTS}
       title="Welcome back"
       subtitle="Sign in to your Klaros AI workspace."

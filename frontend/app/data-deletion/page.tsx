@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/data-deletion" },
   title: "Delete your data",
   description: "How to remove the data Klaros holds about you, including the access you gave through Facebook, Instagram or Google.",
 };

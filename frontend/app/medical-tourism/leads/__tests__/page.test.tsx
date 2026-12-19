@@ -44,3 +44,27 @@ describe("Medical Tourism patient leads", () => {
     expect(await screen.findByText("No Medical Tourism patient leads yet.")).toBeInTheDocument();
   });
 });
+
+describe("Medical Tourism patient leads — pilot stage and safety", () => {
+  it("shows the derived stage, a 'Needs a person' flag for a safety-flagged lead, and never any health text", async () => {
+    const flagged = {
+      ...pl, id: "pl2", safety_flagged: true, has_medical_history: true,
+      pilot: { stage: "HUMAN_REVIEW", stage_label: "Human review", escalated: false, needs_provider_assignment: true, safety_flagged: true },
+    };
+    listPatientLeads.mockResolvedValue({ patient_leads: [flagged], total: 1 });
+    searchLeads.mockResolvedValue({ leads: [{ id: LEAD_ID, name: "Pat Ient" }], total: 1 });
+    render(<Page />);
+    const cell = await screen.findByTestId("stage-pl2");
+    expect(cell).toHaveTextContent("Human review");
+    expect(cell).toHaveTextContent("Needs a person");
+    expect(cell).toHaveTextContent("Provider to be assigned");
+    expect(document.body.textContent).not.toContain("medical_history");
+  });
+
+  it("defaults an enquiry without a derived stage to New", async () => {
+    listPatientLeads.mockResolvedValue({ patient_leads: [pl], total: 1 });
+    searchLeads.mockResolvedValue({ leads: [], total: 0 });
+    render(<Page />);
+    expect(await screen.findByTestId("stage-pl1")).toHaveTextContent("New");
+  });
+});

@@ -1,0 +1,7 @@
+[    3129ms] [LOG] > longCodeInit @ https://memorialhospitalsgroup.com/assets/js/getbutton-init.js:1
+[    3129ms] [LOG] > try @ https://memorialhospitalsgroup.com/assets/js/getbutton-init.js:1
+[    3129ms] [LOG] config loading.. 10 @ https://memorialhospitalsgroup.com/assets/js/getbutton-init.js:1
+[    3130ms] [LOG] validation... false @ https://memorialhospitalsgroup.com/assets/js/getbutton-init.js:1
+[    3643ms] [LOG] config loading.. 500 @ https://memorialhospitalsgroup.com/assets/js/getbutton-init.js:1
+[   11418ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://mdd.yandex.net/:0
+[   11418ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://hdrc.yandex.net/:0

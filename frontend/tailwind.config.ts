@@ -28,6 +28,7 @@ const config: Config = {
           soft: rgbVar("--color-accent-soft"),
           2: rgbVar("--color-accent-2"),
         },
+        focus: rgbVar("--color-focus"),
         success: rgbVar("--color-success"),
         warning: rgbVar("--color-warning"),
         danger: rgbVar("--color-danger"),

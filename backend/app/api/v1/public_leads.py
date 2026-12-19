@@ -39,7 +39,7 @@ from datetime import date
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 
 from app.api.tool_deps import get_wired_event_bus
@@ -49,7 +49,9 @@ from app.events.bus import EventBus
 from app.models.organization import Organization
 from app.services.consent_gate import ALL_SCOPES, SOURCE_WEB, STORE_MEDICAL, ConsentClaim, ConsentRequiredError, approved_wording_versions, tenant_requires_consent
 from app.services.lead_service import CreateLeadInput, LeadService
-from app.services.medical_tourism_service import InvalidRelationshipError, MedicalTourismService, NotFoundError
+from app.services import medical_tourism_pilot
+from app.services.medical_tourism_qualification import CONTACT_PREFERENCES, INQUIRY_TYPES, URGENCY_TYPES, requalify
+from app.services.medical_tourism_service import InvalidIntakeError, InvalidRelationshipError, MedicalTourismService, NotFoundError
 from app.services.vertical_extension_service import VerticalExtensionService
 
 router = APIRouter(prefix="/public/leads", tags=["public-leads"])
@@ -86,8 +88,39 @@ class PublicLeadRequest(BaseModel):
     travel_end_date: date | None = None
     has_insurance: bool | None = None
     insurance_notes: str | None = Field(default=None, max_length=2000)
+    # Pilot intake (all optional). Consent is explicit: health information is stored ONLY with `medical_info_consent` true.
+    patient_country: str | None = Field(default=None, max_length=2)
+    preferred_language: str | None = Field(default=None, max_length=16)
+    preferred_contact_time: str | None = Field(default=None, max_length=64)
+    budget_range: str | None = Field(default=None, max_length=64)
+    inquiry_type: str | None = Field(default=None, max_length=32)
+    urgency_type: str | None = Field(default=None, max_length=24)
+    contact_consent: bool | None = None
+    contact_preference: str | None = Field(default=None, max_length=16)
+    medical_info_consent: bool | None = None
     # Required (and enforced) for tenants whose business requires consent evidence; ignored for every other tenant.
     consent: "PublicConsent | None" = None
+
+    @field_validator("inquiry_type")
+    @classmethod
+    def _inquiry(cls, v: str | None) -> str | None:
+        if v is not None and v.strip().upper() not in INQUIRY_TYPES:
+            raise ValueError(f"inquiry_type must be one of: {', '.join(INQUIRY_TYPES)}")
+        return v
+
+    @field_validator("urgency_type")
+    @classmethod
+    def _urgency(cls, v: str | None) -> str | None:
+        if v is not None and v.strip().upper() not in URGENCY_TYPES:
+            raise ValueError(f"urgency_type must be one of: {', '.join(URGENCY_TYPES)}")
+        return v
+
+    @field_validator("contact_preference")
+    @classmethod
+    def _preference(cls, v: str | None) -> str | None:
+        if v is not None and v.strip().upper() not in CONTACT_PREFERENCES:
+            raise ValueError(f"contact_preference must be one of: {', '.join(CONTACT_PREFERENCES)}")
+        return v
 
 
 class PublicConsent(BaseModel):
@@ -143,6 +176,12 @@ async def submit_public_lead(
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="phone or email is required"
         )
+    # Checked BEFORE anything is created, so a refusal never leaves a half-created lead. The message names the field only.
+    if body.medical_history_summary and body.medical_info_consent is not True:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="medical_info_consent must be true to store health information",
+        )
 
     claim: ConsentClaim | None = None
     if await tenant_requires_consent(async_session_maker, tenant_id):
@@ -165,7 +204,7 @@ async def submit_public_lead(
         lead, deduplicated = await _create(service, tenant_id, body, claim)
     except ConsentRequiredError as exc:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail={"error": exc.reason, "missing_scopes": exc.missing}) from exc
-    return await _finish(tenant_id, body, lead, deduplicated)
+    return await _finish(tenant_id, body, lead, deduplicated, bus)
 
 
 async def _create(service: LeadService, tenant_id: uuid.UUID, body: PublicLeadRequest, claim: ConsentClaim | None):
@@ -186,7 +225,7 @@ async def _create(service: LeadService, tenant_id: uuid.UUID, body: PublicLeadRe
     )
 
 
-async def _finish(tenant_id: uuid.UUID, body: PublicLeadRequest, lead, deduplicated: bool) -> PublicLeadResponse:
+async def _finish(tenant_id: uuid.UUID, body: PublicLeadRequest, lead, deduplicated: bool, bus: EventBus) -> PublicLeadResponse:
     patient_lead_id: str | None = None
     vertical_service = VerticalExtensionService(async_session_maker)
     try:
@@ -218,8 +257,19 @@ async def _finish(tenant_id: uuid.UUID, body: PublicLeadRequest, lead, deduplica
                 travel_end_date=body.travel_end_date,
                 has_insurance=body.has_insurance,
                 insurance_notes=body.insurance_notes,
+                patient_country=body.patient_country,
+                preferred_language=body.preferred_language,
+                preferred_contact_time=body.preferred_contact_time,
+                budget_range=body.budget_range,
+                inquiry_type=body.inquiry_type,
+                urgency_type=body.urgency_type,
+                contact_consent=body.contact_consent,
+                contact_preference=body.contact_preference,
+                medical_info_consent=body.medical_info_consent,
             )
             patient_lead_id = str(patient_lead.id)
+            # The Medical Tourism qualification policy needs the patient record: run it now that the record exists.
+            await requalify(bus, tenant_id, lead.id)
         except NotFoundError:
             # e.g. an invalid/unknown procedure_id was submitted -- the
             # generic Lead is still a valid, useful record; don't fail the
@@ -227,5 +277,19 @@ async def _finish(tenant_id: uuid.UUID, body: PublicLeadRequest, lead, deduplica
             patient_lead_id = None
         except InvalidRelationshipError:
             patient_lead_id = None
+        except InvalidIntakeError:
+            # An optional pilot field was not an accepted option: the generic Lead is kept, the patient record is not created.
+            patient_lead_id = None
 
     return PublicLeadResponse(received=True, lead_id=str(lead.id), patient_lead_id=patient_lead_id)
+
+
+@router.get("/{tenant_id}/medical-consent")
+async def medical_consent_wording(tenant_id: uuid.UUID) -> dict[str, Any]:
+    """The consent wording a public form should show, and its version (recorded with the patient's consent). Wording only —
+    no tenant data; unknown tenants get the same answer so this cannot be used to probe for them."""
+    return {
+        "version": medical_tourism_pilot.CONSENT_WORDING_VERSION,
+        "contact": medical_tourism_pilot.CONSENT_WORDING["contact"],
+        "medical_info": medical_tourism_pilot.CONSENT_WORDING["medical_info"],
+    }

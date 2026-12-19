@@ -30,6 +30,11 @@ class EventType(StrEnum):
     LEAD_CONVERTED = "lead.converted"
     LEAD_SAFETY_ESCALATED = "lead.safety_escalated"  # a Medical Tourism safety category needs a person; payload carries the CATEGORY only
     MT_REFERRAL_APPROVED = "mt.referral.approved"  # a patient's approval to share with ONE clinic was recorded; payload carries ids only, never patient data
+    # A vertical policy (e.g. a safety rule) decided a person must look at this lead before anything else happens.
+    # Payload carries a category/severity only — never personal or medical text.
+    LEAD_REVIEW_REQUIRED = "lead.review_required"
+
+    CALL_COMPLETED = "call.completed"
 
     QUOTE_CREATED = "quote.created"
     QUOTE_SENT = "quote.sent"

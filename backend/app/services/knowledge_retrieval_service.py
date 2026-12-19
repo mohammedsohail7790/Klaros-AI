@@ -39,6 +39,7 @@ from app.db.session import set_tenant_context
 from app.models.knowledge import KnowledgeChunk, KnowledgeFile
 from app.services.ai_boundary import bound_ai_provider, bound_embedding_provider
 from app.services.embedding_provider import EmbeddingProvider, get_embedding_provider
+from app.services.knowledge_provenance import PLACEHOLDER_MARKER, VERIFIED_BUSINESS
 from app.services.knowledge_service import KnowledgeService
 
 logger = structlog.get_logger(__name__)
@@ -110,6 +111,7 @@ class SearchResult:
     content: str
     score: float
     updated_at: datetime
+    provenance: str | None = None  # where the source file's content came from (None = not stated, never "verified")
 
 
 @dataclass
@@ -210,7 +212,10 @@ class KnowledgeRetrievalService:
         top_k: int | None = None,
         score_threshold: float | None = None,
         path_prefix: str | None = None,
+        verified_only: bool = False,
     ) -> list[SearchResult]:
+        """`verified_only=True` returns chunks only from files whose provenance is VERIFIED_BUSINESS and that no longer
+        contain a template placeholder — use it whenever the answer will be presented as a fact about the business."""
         settings = get_settings()
         top_k = top_k if top_k is not None else settings.KNOWLEDGE_SEARCH_TOP_K
         # Rule 12: server-side bound, regardless of what a caller/frontend
@@ -238,12 +243,12 @@ class KnowledgeRetrievalService:
             if is_postgres:
                 results = await self._search_postgres_vector(
                     session, tenant_id, query_vector, top_k=top_k, score_threshold=score_threshold,
-                    path_prefix=path_prefix,
+                    path_prefix=path_prefix, verified_only=verified_only,
                 )
             else:
                 results = await self._search_python_cosine(
                     session, tenant_id, query_vector, top_k=top_k, score_threshold=score_threshold,
-                    path_prefix=path_prefix,
+                    path_prefix=path_prefix, verified_only=verified_only,
                 )
 
         logger.info(
@@ -254,7 +259,7 @@ class KnowledgeRetrievalService:
 
     async def _search_postgres_vector(
         self, session, tenant_id: uuid.UUID, query_vector: list[float], *, top_k: int,
-        score_threshold: float, path_prefix: str | None,
+        score_threshold: float, path_prefix: str | None, verified_only: bool = False,
     ) -> list[SearchResult]:
         """Real database-side ANN similarity search — PostgreSQL performs
         the ranking (`ORDER BY embedding <=> :query_vector`, HNSW-indexed,
@@ -269,26 +274,28 @@ class KnowledgeRetrievalService:
         # 1.0 = identical) unchanged for every caller.
         distance_threshold = 1.0 - score_threshold
         stmt = (
-            select(KnowledgeChunk, KnowledgeFile.path, KnowledgeFile.updated_at, distance.label("distance"))
+            select(KnowledgeChunk, KnowledgeFile.path, KnowledgeFile.updated_at, distance.label("distance"), KnowledgeFile.provenance)
             .join(KnowledgeFile, KnowledgeChunk.file_id == KnowledgeFile.id)
             .where(KnowledgeChunk.tenant_id == tenant_id, distance <= distance_threshold)
         )
         if path_prefix:
             stmt = stmt.where(KnowledgeFile.path.like(f"{path_prefix}%"))
+        if verified_only:
+            stmt = stmt.where(KnowledgeFile.provenance == VERIFIED_BUSINESS, ~KnowledgeFile.content.contains(PLACEHOLDER_MARKER))
         stmt = stmt.order_by(distance.asc(), KnowledgeFile.path.asc(), KnowledgeChunk.chunk_index.asc()).limit(top_k)
 
         rows = (await session.execute(stmt)).all()
         return [
             SearchResult(
                 file_path=path, chunk_index=chunk.chunk_index, content=chunk.content,
-                score=1.0 - float(dist), updated_at=updated_at,
+                score=1.0 - float(dist), updated_at=updated_at, provenance=provenance,
             )
-            for chunk, path, updated_at, dist in rows
+            for chunk, path, updated_at, dist, provenance in rows
         ]
 
     async def _search_python_cosine(
         self, session, tenant_id: uuid.UUID, query_vector: list[float], *, top_k: int,
-        score_threshold: float, path_prefix: str | None,
+        score_threshold: float, path_prefix: str | None, verified_only: bool = False,
     ) -> list[SearchResult]:
         """The original Python-side ranking — kept as the SQLite code
         path (pgvector cannot exist there), unchanged in behavior from
@@ -297,20 +304,22 @@ class KnowledgeRetrievalService:
         ever return already belongs to tenant_id before any Python code
         runs."""
         stmt = (
-            select(KnowledgeChunk, KnowledgeFile.path, KnowledgeFile.updated_at)
+            select(KnowledgeChunk, KnowledgeFile.path, KnowledgeFile.updated_at, KnowledgeFile.provenance)
             .join(KnowledgeFile, KnowledgeChunk.file_id == KnowledgeFile.id)
             .where(KnowledgeChunk.tenant_id == tenant_id)
         )
         if path_prefix:
             stmt = stmt.where(KnowledgeFile.path.like(f"{path_prefix}%"))
+        if verified_only:
+            stmt = stmt.where(KnowledgeFile.provenance == VERIFIED_BUSINESS, ~KnowledgeFile.content.contains(PLACEHOLDER_MARKER))
         rows = (await session.execute(stmt)).all()
 
         scored = [
             SearchResult(
                 file_path=path, chunk_index=chunk.chunk_index, content=chunk.content,
-                score=_cosine_similarity(query_vector, chunk.embedding), updated_at=updated_at,
+                score=_cosine_similarity(query_vector, chunk.embedding), updated_at=updated_at, provenance=provenance,
             )
-            for chunk, path, updated_at in rows
+            for chunk, path, updated_at, provenance in rows
             if len(chunk.embedding) == len(query_vector)  # skip chunks embedded by an incompatible model/dim
         ]
         scored.sort(key=lambda r: (-r.score, r.file_path, r.chunk_index))

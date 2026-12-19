@@ -855,7 +855,28 @@ class BusinessBuilderService:
         self._verticals = verticals
 
     async def get_overview(self, tenant_id: uuid.UUID, *, journey: dict[str, Any] | None) -> dict[str, Any]:
-        return derive_overview(await self.load_inputs(tenant_id, journey=journey))
+        overview = derive_overview(await self.load_inputs(tenant_id, journey=journey))
+        await self._attach_pilots(tenant_id, overview)
+        return overview
+
+    @staticmethod
+    async def _attach_pilots(tenant_id: uuid.UUID, overview: dict[str, Any]) -> None:
+        """Each enabled module that has a registered pilot carries its readiness summary and its business chain (generic: looked up by module key)."""
+        from app.services import pilot_activation
+
+        for module in overview.get("modules", []):
+            if not module.get("enabled"):
+                continue
+            try:
+                adapter = pilot_activation.get_pilot(module["key"])
+            except pilot_activation.PilotNotFound:
+                continue
+            try:
+                report = await pilot_activation.evaluate(tenant_id, adapter.key)
+            except Exception:  # the Builder overview must never fail because a pilot probe did
+                continue
+            module["pilot"] = {"status": report["status"], "mode": report["mode"], "demo_label": report["demo_label"],
+                               "dimensions": {k: v["status"] for k, v in report["dimensions"].items()}, "chain": report["chain"], "route": "/pilots"}
 
     async def get_business_summary(self, tenant_id: uuid.UUID) -> dict[str, Any]:
         """Just the overview's `business` block. Callers that only need to know

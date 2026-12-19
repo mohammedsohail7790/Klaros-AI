@@ -13,7 +13,9 @@ const getLeadBoardMock = vi.fn();
 const getMyWebsiteMock = vi.fn();
 const listVersionsMock = vi.fn();
 const publishMock = vi.fn();
+const getModulesMock = vi.fn();
 vi.mock("@/lib/api", () => ({
+  getTenantModules: (...a: unknown[]) => getModulesMock(...a),
   getOperatingCrew: vi.fn().mockRejectedValue(new Error("not under test")),
   ApiError: class ApiError extends Error {
     status: number;
@@ -41,6 +43,12 @@ vi.mock("@/lib/useAuth", () => ({
 
 import BusinessHomePage from "@/app/business/home/page";
 
+beforeEach(() => {
+  getModulesMock.mockReset();
+  getModulesMock.mockResolvedValue({ modules: [] });
+  sessionStorage.clear();
+});
+
 const live = { website: { exists: true, published: true, has_draft: false, pages: ["home"] } };
 const launched = (over: Record<string, unknown> = {}) => overviewFixture({ ...live, ...over });
 // Not launched: a draft website exists, nothing else outstanding except what the test adds.
@@ -59,7 +67,7 @@ const draftOverview = (over: Record<string, unknown> = {}) => {
     ...over,
   });
 };
-const board = (rows: unknown[] = [{ id: "l1", name: "Layla Hassan", status: "QUALIFIED", source: "WEB", created_at: new Date().toISOString(), priority: "MEDIUM", assigned_to: null, country: "IN", service: "Dental implants", next_action: { text: "Review provider matches", route: "/leads/l1" }, ai_state: "NOT_CONNECTED", ai_label: "Halla not connected" }]) => ({ leads: rows, total: rows.length, limit: 20, offset: 0 });
+const board = (rows: unknown[] = [{ id: "l1", name: "Layla Hassan", status: "QUALIFIED", source: "WEB", created_at: new Date().toISOString(), priority: "MEDIUM", assigned_to: null, country: "IN", service: "Dental implants", next_action: { text: "Review provider matches", route: "/leads/l1" }, ai_state: "NOT_CONNECTED", ai_label: "Klaros Voice not connected" }]) => ({ leads: rows, total: rows.length, limit: 20, offset: 0 });
 
 describe("Business Home — the command center", () => {
   beforeEach(() => {
@@ -101,7 +109,7 @@ describe("Business Home — the command center", () => {
     const rows = within(list).getAllByRole("listitem").map((li) => li.textContent);
     expect(rows[0]).toMatch(/1 workflow run failed/);
     expect(rows[1]).toMatch(/2 new leads waiting/);
-    expect(rows.join(" ")).toMatch(/Halla needs to be integrated/);
+    expect(rows.join(" ")).toMatch(/Klaros Voice needs to be integrated/);
     expect(rows.join(" ")).toMatch(/Google Calendar isn.t connected/);
     expect(within(list).getAllByRole("link").every((a) => a.getAttribute("href"))).toBe(true);
   });
@@ -160,11 +168,11 @@ describe("Business Home — the command center", () => {
   it("recent activity is a timeline of what actually happened", async () => {
     getBuilderOverviewMock.mockResolvedValue(launched());
     getBusinessOperationsMock.mockResolvedValue(
-      opsFixture({ activity: [{ at: new Date().toISOString(), kind: "ai", text: "Halla qualified the lead: Omar (simulated)", route: "/leads/l1" }, { at: new Date().toISOString(), kind: "lead", text: "Lead received: Omar", route: "/leads/l1" }] })
+      opsFixture({ activity: [{ at: new Date().toISOString(), kind: "ai", text: "Klaros Voice qualified the lead: Omar (simulated)", route: "/leads/l1" }, { at: new Date().toISOString(), kind: "lead", text: "Lead received: Omar", route: "/leads/l1" }] })
     );
     render(<BusinessHomePage />);
     const tl = await screen.findByRole("list", { name: "Recent activity" });
-    expect(tl).toHaveTextContent("Halla qualified the lead: Omar (simulated)");
+    expect(tl).toHaveTextContent("Klaros Voice qualified the lead: Omar (simulated)");
     expect(tl).toHaveTextContent("Lead received: Omar");
   });
 
@@ -216,7 +224,7 @@ describe("Business Home — launch readiness and the controlled Launch action", 
     for (const g of ["Business", "Architecture", "Website", "Integrations", "AI workforce", "Workflows", "Data"]) {
       expect(within(panel).getByText(g)).toBeInTheDocument();
     }
-    expect(within(panel).getByText("Requires Halla integration")).toBeInTheDocument();
+    expect(within(panel).getByText("Requires Klaros Voice integration")).toBeInTheDocument();
     expect(screen.getByText(/Setting up|Not launched yet/)).toBeInTheDocument();
     expect(screen.queryByText("Your business is live.")).not.toBeInTheDocument();
   });
@@ -276,5 +284,14 @@ describe("Business Home — launch readiness and the controlled Launch action", 
     expect(a).toHaveAttribute("target", "_blank");
     expect(screen.queryByRole("button", { name: /Launch Business/ })).not.toBeInTheDocument();
     expect(screen.getByText("Live — launch checklist incomplete")).toBeInTheDocument(); // a data item is still outstanding
+  });
+
+  it("sends a referral business to its Today page instead of the generic setup console, and leaves everyone else here", async () => {
+    getBuilderOverviewMock.mockResolvedValue(launched());
+    getBusinessOperationsMock.mockResolvedValue(opsFixture());
+    getLeadBoardMock.mockResolvedValue({ leads: [] });
+    getModulesMock.mockResolvedValue({ modules: ["medical_tourism"] });
+    render(<BusinessHomePage />);
+    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/medical-tourism/overview"));
   });
 });

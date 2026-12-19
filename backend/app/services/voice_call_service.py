@@ -10,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.db.session import set_tenant_context
+from app.models.event import EventType
 from app.models.voice import CallSession, CallStatus, VoiceReceptionistSettings
 
 
@@ -18,8 +19,12 @@ class CallSessionNotFoundError(Exception):
 
 
 class VoiceCallService:
-    def __init__(self, session_factory: async_sessionmaker) -> None:
+    def __init__(self, session_factory: async_sessionmaker, bus=None) -> None:
         self._session_factory = session_factory
+        # Optional, like NotificationService's own communication_provider: every one of this class'
+        # many existing single-argument call sites (tests included) keeps working unchanged, and the
+        # per-call owner report card below is simply skipped — not fabricated — when no bus is wired.
+        self._bus = bus
 
     async def get_settings(self, tenant_id: uuid.UUID) -> VoiceReceptionistSettings:
         async with self._session_factory() as session:
@@ -165,7 +170,17 @@ class VoiceCallService:
     async def end_call(
         self, tenant_id: uuid.UUID, call_id: uuid.UUID, *, outcome: str, failure_reason: str | None = None,
     ) -> CallSession:
-        return await self.update_call(
+        call = await self.update_call(
             tenant_id, call_id, status=CallStatus.COMPLETED, outcome=outcome,
             ended_at=datetime.now(timezone.utc), failure_reason=failure_reason,
         )
+        if self._bus is not None:
+            # Payload carries ids/outcome only, never transcript text — the handler (register_notification_handlers)
+            # reads the call row itself under the same tenant context for anything it needs to show the owner.
+            await self._bus.publish(
+                tenant_id=tenant_id, event_type=EventType.CALL_COMPLETED, source="voice.call_service",
+                entity_type="call_session", entity_id=call_id,
+                payload={"outcome": outcome, "handoff_requested": call.handoff_requested, "failure_reason": failure_reason},
+                idempotency_key=f"call.completed:{call_id}",
+            )
+        return call

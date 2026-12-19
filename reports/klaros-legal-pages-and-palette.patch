@@ -1,0 +1,734 @@
+diff --git a/frontend/app/about/__tests__/legal-pages.test.tsx b/frontend/app/about/__tests__/legal-pages.test.tsx
+new file mode 100644
+index 0000000..452fd84
+--- /dev/null
++++ b/frontend/app/about/__tests__/legal-pages.test.tsx
+@@ -0,0 +1,50 @@
++import { render, screen } from "@testing-library/react";
++import { describe, expect, it, vi } from "vitest";
++
++vi.mock("@/components/MarketingHeader", () => ({ default: () => <header /> }));
++vi.mock("@/components/MarketingFooter", () => ({ default: () => <footer /> }));
++vi.mock("@/components/GradientBackdrop", () => ({ default: () => null }));
++import AboutPage from "@/app/about/page";
++import SecurityPage from "@/app/security/page";
++import PrivacyPage from "@/app/privacy/page";
++import TermsPage from "@/app/terms/page";
++
++const PAGES = [
++  ["About", AboutPage, "About Klaros AI"],
++  ["Security", SecurityPage, "Security"],
++  ["Privacy", PrivacyPage, "Privacy Policy"],
++  ["Terms", TermsPage, "Terms of Use"],
++] as const;
++
++describe("Klaros company pages (US market)", () => {
++  it.each(PAGES)("%s has its heading", (_n, Page, heading) => {
++    render(<Page />);
++    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
++  });
++
++  it.each(PAGES)("%s names Klaros, never Halla as the company, and has nothing about the UAE or GCC", (_n, Page) => {
++    const { container } = render(<Page />);
++    const text = container.textContent ?? "";
++    expect(text).toMatch(/Klaros/);
++    expect(text).not.toMatch(/\b(UAE|GCC|Emirates|Dubai|Middle East|dirham|AED|VAT)\b/i);
++    expect(text).not.toMatch(/Halla AI is the brand|Halla AI was founded|Halla AI Partner|hallaai\.com/i);
++  });
++
++  it("the security page shows the data-protection table with the US data location", () => {
++    render(<SecurityPage />);
++    expect(screen.getByRole("columnheader", { name: "Safeguard" })).toBeInTheDocument();
++    expect(screen.getByRole("rowheader", { name: "Data location" })).toBeInTheDocument();
++    expect(screen.getByText(/in the United States/)).toBeInTheDocument();
++  });
++
++  it("the privacy policy keeps Klaros's own consent rule for patient information", () => {
++    render(<PrivacyPage />);
++    expect(screen.getByText(/never sends a person's identifiable details to a clinic/i)).toBeInTheDocument();
++  });
++
++  it("the terms keep the not-a-healthcare-provider notice and name North Carolina law", () => {
++    render(<TermsPage />);
++    expect(screen.getByText(/not a healthcare provider/i)).toBeInTheDocument();
++    expect(screen.getByText(/State of North Carolina, USA\. The parties/)).toBeInTheDocument();
++  });
++});
+diff --git a/frontend/app/about/page.tsx b/frontend/app/about/page.tsx
+new file mode 100644
+index 0000000..ace0fde
+--- /dev/null
++++ b/frontend/app/about/page.tsx
+@@ -0,0 +1,62 @@
++import type { Metadata } from "next";
++import LegalPage, { LegalSection } from "@/components/LegalPage";
++
++export const metadata: Metadata = {
++  title: "About Klaros AI",
++  description: "Klaros AI is a lean team of business owners and AI engineers building AI consultancy, business automation and an AI receptionist for growing US businesses.",
++};
++
++const SECTIONS: LegalSection[] = [
++  {
++    heading: "Our story",
++    body: [
++      "Klaros AI was founded in 2025 by former business owners and AI engineers. We kept seeing the same pattern: capable teams losing hours and revenue to work that never needed a human in the first place. Missed calls, manual follow-ups, disconnected systems, leads that went cold. Not from lack of effort, but because the people running the business were busy running it. AI can close that gap, if it is chosen well, built properly, and running inside live operations.",
++      "That is why Klaros AI is three things working together: an AI Consultancy that finds what is worth building, an AI Business Automation layer that connects your CRM, scheduling, quoting and invoicing, and an AI Receptionist that makes sure every call and message gets answered. Same team, same AI stack, one point of contact.",
++    ],
++  },
++  {
++    heading: "Proven tools, not theory",
++    body: [
++      "Our AI Receptionist and AI Business Automation are working products you can test today. Our consultancy advice comes from what already works.",
++    ],
++  },
++  {
++    heading: "An AI engineer, not just software",
++    body: [
++      "Every engagement is built by an AI engineer who maps your actual operations, then configures the receptionist, automation or roadmap to fit. Not a self-serve tool you are left to configure alone.",
++    ],
++  },
++  {
++    heading: "Transparency by choice",
++    body: [
++      "We recommend clear AI disclosure on every call, chat and message. It builds trust and keeps you compliant.",
++    ],
++  },
++  {
++    heading: "One point of contact",
++    body: [
++      "Receptionist, automation, consultancy, or all three: one team, one AI stack. You are never bounced between departments to get an answer.",
++    ],
++  },
++  {
++    heading: "Our commitments",
++    body: [
++    ],
++    bullets: [
++      "14-day free trial: no credit card, no questions asked.",
++      "No-pressure diagnostic call: a clear look at what we would build first, whether that is a receptionist, an automation or a full roadmap. No obligation.",
++      "No hidden fees: every service is quoted upfront. What you see is what you pay.",
++      "US-based support: live chat 9am to 5pm Eastern Time, email 24/7.",
++    ],
++  },
++];
++
++export default function AboutPage() {
++  return (
++    <LegalPage
++      title="About Klaros AI"
++      intro="A lean team of business owners and AI engineers, building the AI systems that growing businesses across the United States need and putting them to work from day one."
++      sections={SECTIONS}
++    />
++  );
++}
+diff --git a/frontend/app/contact/__tests__/page.test.tsx b/frontend/app/contact/__tests__/page.test.tsx
+index b3913ef..a6daf20 100644
+--- a/frontend/app/contact/__tests__/page.test.tsx
++++ b/frontend/app/contact/__tests__/page.test.tsx
+@@ -50,12 +50,12 @@ describe("Legal pages", () => {
+     render(<PrivacyPage />);
+     expect(screen.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeInTheDocument();
+     expect(screen.getByText(/never sends a person's identifiable details to a clinic/i)).toBeInTheDocument();
+-    expect(screen.getByText(/OpenAI/)).toBeInTheDocument();
++    expect(screen.getAllByText(/OpenAI/).length).toBeGreaterThan(0);
+   });
+ 
+   it("the terms say Klaros is not a healthcare provider and is not for emergencies", () => {
+     render(<TermsPage />);
+-    expect(screen.getByRole("heading", { level: 1, name: "Terms of Service" })).toBeInTheDocument();
++    expect(screen.getByRole("heading", { level: 1, name: "Terms of Use" })).toBeInTheDocument();
+     expect(screen.getByText(/not a healthcare provider/i)).toBeInTheDocument();
+   });
+ });
+diff --git a/frontend/app/globals.css b/frontend/app/globals.css
+index 6982196..38b4ef5 100644
+--- a/frontend/app/globals.css
++++ b/frontend/app/globals.css
+@@ -2,25 +2,31 @@
+ @tailwind components;
+ @tailwind utilities;
+ 
++/* Gold is for fills, rules and icons. As text on the paper it is too light (about 2.3:1), so text uses the darker gold,
++   which is what MedLuxe does with --gold-text. Inside .klaros-dark both tokens are the bright gold. */
++.text-accent { color: rgb(var(--color-accent-hover)); }
++
+ :root {
+   /* Type: the system UI face first (San Francisco on Apple devices, the platform UI font elsewhere), Geist as the web fallback. */
+   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+   --font-mono: ui-monospace, "SF Mono", var(--font-geist-mono), Menlo, monospace;
+   /* Klaros design tokens (space-separated RGB so Tailwind opacity modifiers keep working).
+-     Quiet, high-contrast neutrals, one clear blue accent, generous whitespace. */
+-  --color-background: 255 255 255;
+-  --color-surface: 255 255 255;
+-  --color-surface-muted: 245 245 247;
+-  --color-border: 229 229 234;
+-  --color-border-strong: 210 210 215;
+-  --color-foreground: 29 29 31;
+-  --color-muted: 99 99 104;
+-  --color-muted-foreground: 110 110 115;
+-  --color-accent: 0 102 204;
+-  --color-accent-hover: 0 85 170;
+-  --color-accent-foreground: 255 255 255;
+-  --color-accent-soft: 235 244 253;
+-  --color-accent-2: 29 29 31;
++     Colors are MedLuxe Travel's editorial palette (css/styles.css): cream paper #FAF9F6, ink #121417, one gold
++     accent #C5A059 with a darker gold for text #8A6A22, hairline rules at 14% ink. Same values, one brand look. */
++  --color-background: 250 249 246;       /* --bg  #FAF9F6 */
++  --color-surface: 255 255 255;          /* --panel #FFFFFF */
++  --color-surface-muted: 241 240 237;    /* ink at 4% on the paper */
++  --color-border: 218 217 215;           /* --line rgba(18,20,23,.14) on the paper */
++  --color-border-strong: 185 185 184;    /* the same rule at 28% */
++  --color-foreground: 18 20 23;          /* --ink #121417 */
++  --color-muted: 61 61 58;               /* --ink-2 #3D3D3A */
++  --color-muted-foreground: 107 106 102; /* --ink-3 #6B6A66 */
++  --color-accent: 197 160 89;            /* --accent #C5A059 */
++  --color-accent-hover: 138 106 34;      /* --gold-text #8A6A22 (gold that is safe for text) */
++  --color-accent-foreground: 18 20 23;   /* --accent-ink #121417 */
++  --color-accent-soft: 243 237 224;      /* the gold at 14% on the paper */
++  --color-accent-2: 18 20 23;            /* ink */
++  --color-focus: 31 79 209;              /* --focus #1F4FD1 */
+   --color-success: 21 128 84;
+   --color-warning: 180 98 8;
+   --color-danger: 200 48 48;
+@@ -29,17 +35,18 @@
+ 
+ /* A dark band: re-points the tokens for everything inside it, so any component reads correctly on black. */
+ .klaros-dark {
+-  --color-background: 0 0 0;
+-  --color-surface: 28 28 30;
+-  --color-surface-muted: 44 44 46;
+-  --color-border: 58 58 60;
+-  --color-border-strong: 72 72 74;
+-  --color-foreground: 245 245 247;
+-  --color-muted: 174 174 178;
+-  --color-muted-foreground: 152 152 157;
+-  --color-accent: 41 151 255;
+-  --color-accent-hover: 94 178 255;
+-  --color-accent-soft: 16 40 66;
++  /* MedLuxe's dark band: --dark-bg #121417, --dark-ink #FAF9F6, bright gold #EBCB85. */
++  --color-background: 18 20 23;
++  --color-surface: 29 32 36;
++  --color-surface-muted: 38 41 45;
++  --color-border: 50 52 55;
++  --color-border-strong: 83 85 87;
++  --color-foreground: 250 249 246;
++  --color-muted: 185 185 184;
++  --color-muted-foreground: 150 149 145;
++  --color-accent: 235 203 133;
++  --color-accent-hover: 235 203 133;
++  --color-accent-soft: 43 40 32;
+   background-color: rgb(var(--color-background));
+   color: rgb(var(--color-foreground));
+ }
+@@ -47,7 +54,7 @@
+ 
+ /* Keyboard users always get a visible focus indicator; pointer users do not. */
+ :where(a, button, summary, [role="button"], input, textarea, select):focus-visible {
+-  outline: 2px solid rgb(var(--color-accent-hover));
++  outline: 2px solid rgb(var(--color-focus));
+   outline-offset: 2px;
+ }
+ 
+@@ -174,7 +181,7 @@ select:not([multiple]):not([size]):disabled {
+   }
+ 
+   .klaros-btn-secondary {
+-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-transparent px-5 py-2 text-sm font-medium text-accent transition-all duration-200 ease-out hover:bg-accent-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
++    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-transparent px-5 py-2 text-sm font-medium text-accent-hover transition-all duration-200 ease-out hover:bg-accent-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+   }
+ 
+   .klaros-table-wrap {
+diff --git a/frontend/app/privacy/page.tsx b/frontend/app/privacy/page.tsx
+index 59b1d57..3e2d116 100644
+--- a/frontend/app/privacy/page.tsx
++++ b/frontend/app/privacy/page.tsx
+@@ -8,30 +8,37 @@ export const metadata: Metadata = {
+ 
+ const SECTIONS: LegalSection[] = [
+   {
+-    heading: "Who this covers",
++    heading: "Who we are and our role",
+     body: [
+-      "Klaros AI (\"Klaros\", \"we\") is a business operating system. This policy covers two groups of people: the owners and team members who sign in to Klaros, and the people whose details those businesses record in Klaros, such as customers, leads and patients.",
++      "Klaros AI is the brand of Clean Room LLC, doing business as Vertex Connect, a company registered in the State of North Carolina, USA (\"Klaros AI\", \"we\", \"us\"). For website visitors, enquiries and our customers' account details, we are the controller. For data we process on behalf of clients (such as callers' details, customer messages, leads, patient enquiries and CRM records), the client is the controller and we act as processor, on their instructions.",
+       "Halla AI is a separate voice and conversation platform that can send enquiries to Klaros. Halla publishes its own policy for the calls it handles.",
+     ],
+   },
+   {
+     heading: "What we collect",
+-    body: ["We collect only what is needed to run the service:"],
++    body: [
++      "We collect only what each service needs:",
++    ],
+     bullets: [
+-      "Account details: your name, email address and a one-way hash of your password (we never store the password itself).",
+-      "Workspace data you or your team enter or import: for example customers, leads, patient enquiries, providers, tasks, quotes, invoices and notes.",
+-      "Enquiries that arrive from connected channels such as a website form or Halla AI, including the consent choices the person made.",
++      "Website: name, work email, phone, company, role, form and fit-check answers, plus technical data such as IP address and device.",
++      "Account and workspace: your name, email address and a one-way hash of your password, plus the customers, leads, tasks, quotes, invoices and notes you or your team enter or import.",
++      "AI Receptionist: caller numbers, call audio, transcripts and summaries, chat messages, and details callers provide.",
++      "AI Business Automation: data from systems you connect (CRM, calendar, email, spreadsheets), limited to what the workflow needs, and workflow logs.",
++      "AI Consultancy: information shared in diagnostic calls, the audit questionnaire and workshops, plus documents and system access you grant.",
+       "Activity and audit records: what was done, by whom and when, so that every automated or AI action can be reviewed.",
+-      "Messages you send us through the contact form.",
+-      "Billing details are handled by our payment provider; we do not store card numbers.",
+-      "Basic technical data such as IP address and browser type, used for security and abuse prevention.",
++      "Billing: billing contact and transaction details. Payments are handled by Stripe; we do not store full card numbers.",
++    ],
++  },
++  {
++    heading: "How we use data",
++    body: [
++      "To deliver, support and improve the services; respond to enquiries and run audits and engagements; bill and prevent fraud; protect our systems; and meet legal obligations. We send service updates and, where permitted, marketing you can opt out of. We do not sell personal data.",
+     ],
+   },
+   {
+-    heading: "Our role: processor for your business data",
++    heading: "AI processing",
+     body: [
+-      "For the customer, lead and patient information a business puts into Klaros, that business decides why and how it is used. Klaros processes it on the business's behalf and only to provide the service. For account and billing data about the people who sign in, Klaros decides the purpose.",
+-      "If you are a person whose details a business holds in Klaros and you want to see, correct or delete them, please contact that business first. We will help it respond.",
++      "Our services use AI models to transcribe speech, understand requests and generate responses. Callers and message senders are told they are dealing with an AI assistant, and requests needing human judgment can be handed to a person you nominate. We log interactions so you can review and correct them.",
+     ],
+   },
+   {
+@@ -45,44 +52,45 @@ const SECTIONS: LegalSection[] = [
+   {
+     heading: "Who we share data with",
+     body: [
+-      "We do not sell personal data. We use a small number of service providers to run Klaros, each bound to protect the data and use it only for that purpose:",
++      "We do not sell personal data. We share it only with providers needed to run the services, each bound by confidentiality and data protection commitments and allowed to use it only for that purpose:",
+     ],
+     bullets: [
+       "Hosting and infrastructure: Vercel (web app), Render (application servers) and our managed database provider.",
+-      "AI processing: OpenAI, for features such as drafting, summarising and the voice assistant, only when those features are used.",
+-      "Payments: Stripe, for subscriptions.",
++      "AI processing: OpenAI, for features such as drafting, summarizing, speech and the voice assistant, only when those features are used.",
++      "Payments: Stripe, for subscriptions and invoices.",
+       "Email and messaging: SendGrid for email and Twilio for voice and text, when enabled.",
+       "Professional advisers or authorities when the law requires it.",
+     ],
+   },
+   {
+-    heading: "How long we keep data",
++    heading: "Where data is stored and processed",
+     body: [
+-      "Workspace data is kept while the workspace is active so that the business can use it. When a workspace is closed we delete or anonymise its data within a reasonable period, except where the law requires us to keep a record. A person's personal data in a patient enquiry can be erased on request; a minimal, non-identifying history is kept so that consent and audit records stay intact.",
++      "By default, your data is stored and processed on standard cloud infrastructure and by OpenAI, in the United States. Where a provider we use processes data elsewhere, we rely on contractual safeguards and the transfer mechanisms allowed by applicable law. A sub-processor list is available on request.",
+     ],
+   },
+   {
+-    heading: "How we protect it",
++    heading: "Retention and call recording",
+     body: [
+-      "Data is encrypted in transit. Passwords are hashed. Each workspace's data is separated from every other workspace's at the database level. Access is limited by role, sign-in sessions can be revoked, and actions taken by people and by AI are recorded in an audit log. No system is perfectly secure, and we will tell affected customers promptly if a breach affects their data.",
++      "We keep data only as long as needed for its purpose, the term of your agreement, or as the law requires. Workspace data is kept while the workspace is active; when a workspace is closed we delete or anonymize its data within a reasonable period, except where the law requires us to keep a record. Recordings, transcripts and messages follow the retention period configured for your account.",
++      "Clients decide whether calls are recorded and are responsible for giving callers any notice and obtaining any consent required in their state or country; we can configure opening announcements to help. A person's personal data in a patient enquiry can be erased on request; a minimal, non-identifying history is kept so that consent and audit records stay intact.",
+     ],
+   },
+   {
+-    heading: "Your choices and rights",
++    heading: "Your rights",
+     body: [
+-      "Depending on where you live, you may have the right to access, correct, delete or export your personal data, to object to or restrict some uses, and to complain to your local data-protection authority. To exercise a right over your own account data, contact us using the contact page. You can change your password at any time and sign out of every device by changing it.",
++      "Depending on where you live, including under US state privacy laws such as California's, you may access, correct, delete or export your personal data, object to or restrict certain processing, and withdraw consent. Contact us through our contact page for data we hold as controller; if your data sits in a client's systems, we will refer your request to that client. We aim to respond within 30 days.",
+     ],
+   },
+   {
+-    heading: "Cookies and local storage",
++    heading: "Cookies, children and security",
+     body: [
+-      "Klaros uses browser storage only to keep you signed in and to remember interface preferences. We do not use advertising cookies.",
++      "Klaros uses browser storage only to keep you signed in and to remember interface preferences. We do not use advertising cookies. Our services are not directed to anyone under 18. We protect data with the measures described on our Security page.",
+     ],
+   },
+   {
+     heading: "Changes and contact",
+     body: [
+-      "We will post any change to this policy on this page and update the date above. Questions or requests can be sent through our contact page.",
++      "We will post updates here with a new date. Privacy requests and questions can be sent through our contact page. Klaros AI is operated by Clean Room LLC, doing business as Vertex Connect.",
+     ],
+   },
+ ];
+@@ -91,8 +99,8 @@ export default function PrivacyPage() {
+   return (
+     <LegalPage
+       title="Privacy Policy"
+-      updated="12 October 2026"
+-      intro="This policy explains in plain language what Klaros AI does with information, who sees it, and the controls you have."
++      updated="December 2, 2026"
++      intro="The short version: we collect only what each service needs, tell callers they are speaking with an AI, and never sell your data. By default your data is processed in the United States."
+       sections={SECTIONS}
+     />
+   );
+diff --git a/frontend/app/register/__tests__/page.test.tsx b/frontend/app/register/__tests__/page.test.tsx
+index 75df617..2555ce4 100644
+--- a/frontend/app/register/__tests__/page.test.tsx
++++ b/frontend/app/register/__tests__/page.test.tsx
+@@ -60,7 +60,7 @@ describe("Create account", () => {
+ 
+   it("links to the terms and privacy policy before the person agrees", () => {
+     render(<RegisterPage />);
+-    expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
++    expect(screen.getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/terms");
+     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+   });
+ });
+diff --git a/frontend/app/register/page.tsx b/frontend/app/register/page.tsx
+index 3af69d9..c49ffac 100644
+--- a/frontend/app/register/page.tsx
++++ b/frontend/app/register/page.tsx
+@@ -102,7 +102,7 @@ export default function RegisterPage() {
+         <p className="text-xs text-muted-foreground">
+           By creating an account you agree to the{" "}
+           <Link href="/terms" className="underline">
+-            Terms of Service
++            Terms of Use
+           </Link>{" "}
+           and the{" "}
+           <Link href="/privacy" className="underline">
+diff --git a/frontend/app/security/page.tsx b/frontend/app/security/page.tsx
+new file mode 100644
+index 0000000..057322b
+--- /dev/null
++++ b/frontend/app/security/page.tsx
+@@ -0,0 +1,66 @@
++import type { Metadata } from "next";
++import LegalPage, { LegalSection } from "@/components/LegalPage";
++
++export const metadata: Metadata = {
++  title: "Security",
++  description: "How Klaros AI protects your data: encryption, access control, workspace separation, logging and incident response.",
++};
++
++const SECTIONS: LegalSection[] = [
++  {
++    heading: "Our commitment",
++    body: [
++      "We handle business conversations, customer records and internal workflows across all Klaros AI services. Our approach is simple: collect only what a service needs, limit who and what can access it, and keep a record of what happened. We state our data location plainly so you can assess it against your own obligations.",
++    ],
++  },
++  {
++    heading: "Data protection at a glance",
++    body: [
++    ],
++    table: {
++      head: ["Safeguard", "How Klaros AI protects you"],
++      rows: [
++        ["Encryption", "Data is encrypted in transit with TLS and at rest on our hosting infrastructure. Passwords are stored as one-way hashes, never as the password itself."],
++        ["Access control", "Only authorised team members who need it can reach client data, with strong authentication. Access is limited by role and sign-in sessions can be revoked."],
++        ["Workspace separation", "Each workspace's data is separated from every other workspace's at the database level."],
++        ["Least privilege", "Integrations and credentials are scoped to the minimum a workflow requires."],
++        ["Data location", "By default, everything runs on standard cloud infrastructure and OpenAI, in the United States."],
++        ["Logging", "Workflow runs and system activity are logged, and actions taken by people and by AI are recorded in an audit log, so issues can be traced and reviewed."],
++        ["Vendors", "Providers are selected for their security practices and bound by contractual commitments."],
++        ["Incident response", "If we confirm an incident affecting your data, we notify you without undue delay and work with you on next steps."],
++      ],
++    },
++  },
++  {
++    heading: "By service",
++    body: [
++    ],
++    bullets: [
++      "AI Receptionist: every call or message starts with AI disclosure; conversations stay within the scope you configure, with handoff to a human; recordings and transcripts follow your retention period.",
++      "AI Business Automation: connections use scoped credentials stored securely; workflows read and write only the fields they are built for; you can revoke access any time and we disable the related workflows.",
++      "AI Consultancy: we request only the documents and access needed, remove access when the engagement ends, and treat what you share as confidential.",
++    ],
++  },
++  {
++    heading: "AI-specific safeguards",
++    body: [
++      "Agents are designed to stay within approved topics and do not make commitments you have not configured, such as pricing or approvals. Interaction logs let you review conversations and refine behavior.",
++    ],
++  },
++  {
++    heading: "Reporting a vulnerability",
++    body: [
++      "If you believe you have found a security issue, tell us through our contact page with enough detail to reproduce it, and allow reasonable time for a fix before public disclosure. We will acknowledge your report and keep you informed.",
++    ],
++  },
++];
++
++export default function SecurityPage() {
++  return (
++    <LegalPage
++      title="Security"
++      intro="Practical safeguards for the Klaros platform, AI Receptionist, Automation and Consultancy."
++      sections={SECTIONS}
++    />
++  );
++}
+diff --git a/frontend/app/sitemap.ts b/frontend/app/sitemap.ts
+index 6c8723a..0945f22 100644
+--- a/frontend/app/sitemap.ts
++++ b/frontend/app/sitemap.ts
+@@ -27,7 +27,9 @@ function marketingSitemap(): MetadataRoute.Sitemap {
+   return [
+     { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+     { url: `${SITE_URL}/pricing`, lastModified, changeFrequency: "monthly", priority: 0.8 },
++    { url: `${SITE_URL}/about`, lastModified: new Date("2026-12-02"), changeFrequency: "yearly", priority: 0.5 },
+     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "yearly", priority: 0.5 },
++    { url: `${SITE_URL}/security`, lastModified: new Date("2026-12-02"), changeFrequency: "yearly", priority: 0.4 },
+     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
+     { url: `${SITE_URL}/terms`, lastModified, changeFrequency: "yearly", priority: 0.3 },
+     { url: `${SITE_URL}/data-deletion`, lastModified, changeFrequency: "yearly", priority: 0.2 },
+diff --git a/frontend/app/store/__tests__/brand.test.ts b/frontend/app/store/__tests__/brand.test.ts
+index 7442e12..cbb5cea 100644
+--- a/frontend/app/store/__tests__/brand.test.ts
++++ b/frontend/app/store/__tests__/brand.test.ts
+@@ -64,7 +64,7 @@ describe("Clean Room palette", () => {
+   });
+ 
+   it("is scoped to the store, so the rest of Klaros keeps its own look", () => {
+-    expect(css.slice(0, css.indexOf(".cleanroom-theme {"))).toContain("--color-accent: 0 102 204;");
++    expect(css.slice(0, css.indexOf(".cleanroom-theme {"))).toContain("--color-accent: 197 160 89;");
+     expect(theme.match(/^\S.*\{$/gm)?.every((sel) => sel.startsWith(".cleanroom-theme") || sel.startsWith("@keyframes") || sel.startsWith("@media"))).toBe(true);
+   });
+ });
+diff --git a/frontend/app/terms/page.tsx b/frontend/app/terms/page.tsx
+index 5c97ece..1b73de6 100644
+--- a/frontend/app/terms/page.tsx
++++ b/frontend/app/terms/page.tsx
+@@ -2,89 +2,103 @@ import type { Metadata } from "next";
+ import LegalPage, { LegalSection } from "@/components/LegalPage";
+ 
+ export const metadata: Metadata = {
+-  title: "Terms of Service",
++  title: "Terms of Use",
+   description: "The agreement that applies when you use Klaros AI.",
+ };
+ 
+ const SECTIONS: LegalSection[] = [
+   {
+-    heading: "Agreement",
++    heading: "Who we are and what these terms cover",
+     body: [
+-      "These terms are an agreement between you (and the business you represent) and Klaros AI (\"Klaros\"). By creating an account or using Klaros you accept them. If you use Klaros on behalf of a business, you confirm you are allowed to bind it.",
++      "Klaros AI is the brand of Clean Room LLC, doing business as Vertex Connect, a company registered in the State of North Carolina, USA (\"Klaros AI\", \"we\", \"us\"). These Terms govern your use of this site and our services. By creating an account or using them, you agree to these Terms on behalf of yourself and your business, and confirm you are allowed to bind it.",
+     ],
+   },
+   {
+-    heading: "The service",
++    heading: "Our services",
+     body: [
+-      "Klaros is software that helps a business plan, set up and operate itself: customer and lead management, provider and referral tracking, consent records, tasks, finance tracking, a website builder, marketing tools and AI assistance. Features marked as planned or not connected are not part of the service until they are available.",
++      "Klaros AI offers:",
++    ],
++    bullets: [
++      "Klaros platform: software that helps a business plan, set up and operate itself, including customer and lead management, consent records, tasks, finance tracking, a website builder, marketing tools and AI assistance. Features marked as planned or not connected are not part of the service until they are available.",
++      "AI Receptionist: voice and chat agents that answer, qualify and route inbound enquiries.",
++      "AI Business Automation: custom workflows and integrations across your CRM, calendar, messaging and internal tools.",
++      "AI Consultancy: audits, roadmaps, fixed-scope implementation, ongoing partnership and team training.",
+     ],
+   },
+   {
+-    heading: "Your account",
++    heading: "Eligibility and accounts",
+     body: [
+-      "Give accurate information, keep your password private, and tell us promptly if you think your account was accessed without permission. You are responsible for what happens under your account, including what people you invite do.",
++      "The services are for businesses and professionals aged 18 or over. You confirm you have authority to bind your company. Give accurate information, keep your password private, and tell us promptly if you think your account was accessed without permission. You are responsible for your credentials and all activity under your account, including what people you invite do.",
+     ],
+   },
+   {
+-    heading: "What you are responsible for",
+-    body: ["Klaros is a tool. The business using it remains responsible for how it runs. In particular you are responsible for:"],
++    heading: "Service-specific terms",
++    body: [
++    ],
+     bullets: [
+-      "Having the legal right and the person's permission to record, use and contact the people whose details you put in Klaros, and honouring withdrawal of that permission.",
+-      "Following the laws and professional rules that apply to your business, including advertising, privacy, consumer and, where relevant, health-related rules in the places you operate.",
+-      "Checking any clinic, provider, price, claim or document before relying on or publishing it. Klaros records the checks you make; it does not certify a provider.",
+-      "Reviewing anything drafted by AI before it is sent, published or relied on.",
++      "AI Receptionist: the agent identifies itself as an AI assistant and must never be presented as human. It is not an emergency line; route emergencies to a person or emergency services. Call handling depends on telephony and messaging networks outside our control.",
++      "AI Business Automation: we build to the scope agreed in writing. You authorize the connections listed in that scope and remain responsible for your own licenses with those providers. Changes by third-party platforms may require extra work or fees.",
++      "AI Consultancy: each engagement has a written scope with deliverables, timeline and price. The Opportunity Audit is a paid diagnostic with no obligation to proceed. Implementation is fixed price and fixed timeline; scope changes are agreed in writing first. Klaros AI Partner is a monthly retainer. Team Training is delivered on agreed dates. Timelines depend on timely access and decisions from your team.",
+     ],
+   },
+   {
+-    heading: "Not medical, legal or financial advice",
++    heading: "AI outputs and advice",
+     body: [
+-      "Klaros is not a healthcare provider, does not give medical advice and must not be used for emergencies. AI output can be wrong or incomplete. Nothing in Klaros is legal, tax or financial advice.",
++      "AI systems can make mistakes. You are responsible for supervising how AI is used in your business and for reviewing anything drafted by AI before it is sent, published or relied on. Klaros is not a healthcare provider, does not give medical advice and must not be used for emergencies. Nothing we provide, including consultancy findings, is legal, medical, tax, financial or regulatory advice.",
+     ],
+   },
+   {
+-    heading: "Acceptable use",
+-    body: ["You agree not to:"],
++    heading: "Your responsibilities",
++    body: [
++    ],
+     bullets: [
+-      "Use Klaros to break the law, to deceive people, or to send unsolicited or deceptive messages.",
+-      "Upload data you have no right to use, or contact people who have not agreed or who have withdrawn agreement.",
+-      "Attempt to access another workspace's data, probe or disrupt the service, or reverse engineer it.",
+-      "Use Klaros to make guarantees about medical outcomes or to impersonate a clinic or professional.",
++      "Use the services lawfully, in line with the data protection, telecom, advertising and consumer laws that apply to you and your customers, including health-related rules where relevant.",
++      "Give all notices and obtain all consents required, including for call recording and messaging, and honor withdrawal of that permission.",
++      "Have the legal right and the person's permission to record, use and contact the people whose details you put into Klaros.",
++      "Check any clinic, provider, price, claim or document before relying on or publishing it. Klaros records the checks you make; it does not certify a provider.",
++      "Do not use the services for fraud, spam, impersonation, unlawful surveillance, deceptive messages or harmful content, do not attempt to access another workspace's data or disrupt the service, and do not reverse engineer or resell them.",
++    ],
++  },
++  {
++    heading: "Fees and payment",
++    body: [
++      "New workspaces start with a 14-day free trial. Displayed prices are in US dollars and exclude applicable sales tax, which is added at checkout where required. Payments are processed by Stripe. Subscriptions renew until cancelled; you can cancel anytime, effective at the end of the billing period, and we may change prices with advance notice before your next renewal. Refunds are handled as described here, including a 7-day refund on your first payment. Consultancy engagements are also subject to the payment terms in their written scope.",
+     ],
+   },
+   {
+-    heading: "Plans, trial and payment",
++    heading: "Ownership and your data",
+     body: [
+-      "New workspaces start with a 14-day free trial. Paid plans are billed through our payment provider at the price shown when you subscribe, and renew until cancelled. You can cancel at any time and the plan then ends at the close of the paid period. Taxes may apply. We may change prices with advance notice before your next renewal.",
++      "You keep all rights to your data and content, and you can export or delete it. You give us permission to host and process it only to provide the services, as described in our Privacy Policy. Once paid in full, you own the custom deliverables we create for you. We keep ownership of our pre-existing products, including the Klaros platform, AI Receptionist and AI Business Automation, and of our general methods and know-how, and license them to you as part of the services you buy.",
+     ],
+   },
+   {
+-    heading: "Your data",
++    heading: "Confidentiality, support and providers",
+     body: [
+-      "You own the data you put into Klaros. You give us permission to host and process it only to provide the service, as described in our Privacy Policy. You can export or delete your data, and on closure we handle it as the Privacy Policy describes.",
++      "Each party will protect the other's non-public business information and use it only for the services. Support is available 9am to 5pm Eastern Time, Monday to Friday. The services rely on third-party providers for telephony, messaging, speech, language models, payments and hosting; we are not responsible for their outages outside our reasonable control.",
+     ],
+   },
+   {
+-    heading: "Availability and changes",
++    heading: "Disclaimers and liability",
+     body: [
+-      "We work to keep Klaros available but do not promise it will be uninterrupted or error free. We may improve, change or retire features, giving reasonable notice when a change materially affects you.",
++      "The services are provided \"as is\" and \"as available\". To the fullest extent permitted by law, we are not liable for indirect or consequential loss, including lost profits or leads, and our total liability for any claim is limited to the fees you paid for the relevant service in the 12 months before the claim. Nothing here limits liability that cannot be limited by law.",
+     ],
+   },
+   {
+-    heading: "Ending the agreement",
++    heading: "Suspension and termination",
+     body: [
+-      "You may stop using Klaros at any time. We may suspend or end access if these terms are broken, if required by law, or if use puts people or the service at risk. Sections that by their nature should continue (for example data, liability and payment) survive ending.",
++      "You may stop using the services at any time. We may suspend or end access for breach of these Terms, security or legal risk, or non-payment. After termination, your data is available for export on request for a reasonable period, then deleted as described in our Privacy Policy. Sections that by their nature should continue (for example data, liability and payment) survive ending.",
+     ],
+   },
+   {
+-    heading: "Disclaimer and liability",
++    heading: "Governing law",
+     body: [
+-      "Klaros is provided \"as is\". To the extent the law allows, we exclude implied warranties, and we are not liable for indirect or consequential loss, lost profits, or decisions made on AI output or on a provider's information. Where liability cannot be excluded, it is limited to the amount you paid for Klaros in the twelve months before the claim. Nothing here limits liability that cannot lawfully be limited.",
++      "These Terms are governed by the laws of the State of North Carolina, USA. The parties will first try to resolve any dispute in good faith; unresolved disputes are subject to the courts of North Carolina unless a written agreement says otherwise.",
+     ],
+   },
+   {
+-    heading: "Changes to these terms and contact",
++    heading: "Changes and contact",
+     body: [
+-      "We will post updated terms on this page and change the date above; continuing to use Klaros after a change means you accept it. Questions can be sent through our contact page.",
++      "We may update these Terms; material changes are posted here with a new date. Continued use means you accept them. Questions can be sent through our contact page.",
+     ],
+   },
+ ];
+@@ -92,9 +106,9 @@ const SECTIONS: LegalSection[] = [
+ export default function TermsPage() {
+   return (
+     <LegalPage
+-      title="Terms of Service"
+-      updated="12 October 2026"
+-      intro="Please read these terms. They are written to be clear about what Klaros does, what it does not do, and what each side is responsible for."
++      title="Terms of Use"
++      updated="December 2, 2026"
++      intro="The short version: these terms cover all Klaros AI services. Cancel anytime, with a 7-day refund on your first payment."
+       sections={SECTIONS}
+     />
+   );
+diff --git a/frontend/components/LegalPage.tsx b/frontend/components/LegalPage.tsx
+index 127cf19..a9c730c 100644
+--- a/frontend/components/LegalPage.tsx
++++ b/frontend/components/LegalPage.tsx
+@@ -6,17 +6,19 @@ export interface LegalSection {
+   heading: string;
+   body: string[];
+   bullets?: string[];
++  /** An optional two-column table shown after the body text (used by the Security page). */
++  table?: { head: [string, string]; rows: [string, string][] };
+ }
+ 
+ /** One layout for every long-form legal/policy page, so they read the same and stay easy to update. */
+-export default function LegalPage({ title, updated, intro, sections }: { title: string; updated: string; intro: string; sections: LegalSection[] }) {
++export default function LegalPage({ title, updated, intro, sections }: { title: string; updated?: string; intro: string; sections: LegalSection[] }) {
+   return (
+     <main className="min-h-screen overflow-x-hidden">
+       <GradientBackdrop />
+       <MarketingHeader />
+       <article className="mx-auto max-w-3xl px-6 pb-24 pt-16 sm:pt-20">
+         <h1 className="text-4xl font-semibold tracking-tight text-foreground">{title}</h1>
+-        <p className="mt-2 text-sm text-muted-foreground">Last updated {updated}</p>
++        {updated && <p className="mt-2 text-sm text-muted-foreground">Last updated {updated}</p>}
+         <p className="mt-6 text-base leading-relaxed text-muted">{intro}</p>
+         <nav aria-label="On this page" className="mt-8 rounded-3xl bg-surface-muted p-4 text-sm">
+           <ol className="list-decimal space-y-1 pl-5 text-muted">
+@@ -46,6 +48,26 @@ export default function LegalPage({ title, updated, intro, sections }: { title:
+                 ))}
+               </ul>
+             )}
++            {s.table && (
++              <div className="mt-4 overflow-x-auto">
++                <table className="w-full border-collapse text-left text-sm">
++                  <thead>
++                    <tr className="border-b border-border-strong">
++                      <th scope="col" className="py-2 pr-4 font-semibold text-foreground">{s.table.head[0]}</th>
++                      <th scope="col" className="py-2 font-semibold text-foreground">{s.table.head[1]}</th>
++                    </tr>
++                  </thead>
++                  <tbody>
++                    {s.table.rows.map(([a, b]) => (
++                      <tr key={a} className="border-b border-border align-top">
++                        <th scope="row" className="py-3 pr-4 font-medium text-foreground">{a}</th>
++                        <td className="py-3 leading-relaxed text-muted">{b}</td>
++                      </tr>
++                    ))}
++                  </tbody>
++                </table>
++              </div>
++            )}
+           </section>
+         ))}
+       </article>
+diff --git a/frontend/components/MarketingFooter.tsx b/frontend/components/MarketingFooter.tsx
+index d5c38a3..2d651e2 100644
+--- a/frontend/components/MarketingFooter.tsx
++++ b/frontend/components/MarketingFooter.tsx
+@@ -29,14 +29,20 @@ export default function MarketingFooter() {
+           <Link href="/#faq" className="transition-colors hover:text-foreground">
+             FAQ
+           </Link>
++          <Link href="/about" className="transition-colors hover:text-foreground">
++            About
++          </Link>
+           <Link href="/contact" className="transition-colors hover:text-foreground">
+             Contact
+           </Link>
++          <Link href="/security" className="transition-colors hover:text-foreground">
++            Security
++          </Link>
+           <Link href="/privacy" className="transition-colors hover:text-foreground">
+             Privacy
+           </Link>
+           <Link href="/terms" className="transition-colors hover:text-foreground">
+-            Terms
++            Terms of Use
+           </Link>
+           <Link href="/login" className="transition-colors hover:text-foreground">
+             Sign in
+diff --git a/frontend/tailwind.config.ts b/frontend/tailwind.config.ts
+index 910f612..967e5ff 100644
+--- a/frontend/tailwind.config.ts
++++ b/frontend/tailwind.config.ts
+@@ -28,6 +28,7 @@ const config: Config = {
+           soft: rgbVar("--color-accent-soft"),
+           2: rgbVar("--color-accent-2"),
+         },
++        focus: rgbVar("--color-focus"),
+         success: rgbVar("--color-success"),
+         warning: rgbVar("--color-warning"),
+         danger: rgbVar("--color-danger"),

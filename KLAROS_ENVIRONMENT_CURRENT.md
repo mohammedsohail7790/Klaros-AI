@@ -31,6 +31,7 @@ Source: `.env.example` (93 assignment lines, full file scanned for structure; co
 - `CORS_ORIGINS` — JSON array of allowed origins.
 - `FRONTEND_BASE_URL` — used to build the browser redirect target after a provider OAuth callback completes.
 - `NEXT_PUBLIC_API_URL` (frontend-side) — base URL the Next.js app's `lib/api.ts` targets; defaults to `http://localhost:8000`.
+- `NEXT_PUBLIC_PUBLIC_FORMS_URL` (frontend-side, build-time) — address of the separate public-forms gateway (`klaros-gateway` on Render, own database) that receives the fit-check and book-a-call forms. No trailing slash. While empty, those forms use the contact endpoint. Production value on Vercel: `https://middle-eastklaros-gateway.onrender.com` (temporary address). Changing it needs a new deployment.
 
 ## Object storage
 - `OBJECT_STORAGE_ENDPOINT` — leave blank to use the real local-disk adapter (`backend/app/storage/local_adapter.py`) for job photos/documents/voice-notes; setting it is meant to switch to an S3-compatible bucket, but that path is **explicitly documented as not implemented yet** ("reports NOT_CONNECTED").

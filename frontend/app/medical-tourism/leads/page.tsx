@@ -95,6 +95,7 @@ export default function MedicalTourismPatientLeadsPage() {
               <thead>
                 <tr>
                   <th className="px-5 py-4">Patient</th>
+                  <th className="px-5 py-4">Stage</th>
                   <th className="px-5 py-4">Destination</th>
                   <th className="px-5 py-4">Travel window</th>
                   <th className="px-5 py-4">Insurance</th>
@@ -108,6 +109,15 @@ export default function MedicalTourismPatientLeadsPage() {
                       <Link href={`/leads/${pl.lead_id}`} className="font-medium underline-offset-2 hover:underline">
                         {leadNames[pl.lead_id] ?? "Patient enquiry"}
                       </Link>
+                    </td>
+                    <td className="px-5 py-4 text-muted" data-testid={`stage-${pl.id}`}>
+                      <div className="font-medium text-foreground">{pl.pilot?.stage_label ?? "New"}</div>
+                      {(pl.pilot?.safety_flagged || pl.pilot?.escalated) && (
+                        <div className="text-xs text-danger">Needs a person</div>
+                      )}
+                      {pl.pilot?.needs_provider_assignment && (
+                        <div className="text-xs text-muted">Provider to be assigned</div>
+                      )}
                     </td>
                     <td className="px-5 py-4 text-muted">{pl.preferred_destination_country || "—"}</td>
                     <td className="px-5 py-4 text-muted">
@@ -151,6 +161,11 @@ function CreatePatientLeadModal({
   const [travelStart, setTravelStart] = useState("");
   const [travelEnd, setTravelEnd] = useState("");
   const [hasInsurance, setHasInsurance] = useState<"" | "yes" | "no">("");
+  const [inquiryType, setInquiryType] = useState("");
+  const [urgencyType, setUrgencyType] = useState("");
+  const [language, setLanguage] = useState("");
+  const [contactPreference, setContactPreference] = useState("");
+  const [contactConsent, setContactConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -189,6 +204,12 @@ function CreatePatientLeadModal({
         travel_start_date: travelStart || undefined,
         travel_end_date: travelEnd || undefined,
         has_insurance: hasInsurance === "" ? undefined : hasInsurance === "yes",
+        inquiry_type: inquiryType || undefined,
+        urgency_type: urgencyType || undefined,
+        preferred_language: language || undefined,
+        contact_preference: contactPreference || undefined,
+        // Recorded only when the box is ticked: consent is never assumed.
+        contact_consent: contactConsent ? true : undefined,
       });
       onCreated();
       onClose();
@@ -256,6 +277,36 @@ function CreatePatientLeadModal({
           <option value="yes">Has insurance</option>
           <option value="no">No insurance</option>
         </select>
+        <div className="grid grid-cols-2 gap-2">
+          <select value={inquiryType} onChange={(e) => setInquiryType(e.target.value)} className="klaros-input" aria-label="Enquiry type">
+            <option value="">Enquiry type...</option>
+            <option value="TREATMENT_ENQUIRY">Treatment enquiry</option>
+            <option value="QUOTE_REQUEST">Quote request</option>
+            <option value="APPOINTMENT_REQUEST">Appointment request</option>
+            <option value="TRAVEL_LOGISTICS">Travel logistics</option>
+            <option value="GENERAL_INFORMATION">General information</option>
+            <option value="OTHER">Other</option>
+          </select>
+          <select value={urgencyType} onChange={(e) => setUrgencyType(e.target.value)} className="klaros-input" aria-label="Urgency">
+            <option value="">Urgency...</option>
+            <option value="ROUTINE">Routine</option>
+            <option value="PLANNED">Planned</option>
+            <option value="URGENT">Urgent</option>
+            <option value="EMERGENCY">Emergency</option>
+          </select>
+          <input placeholder="Preferred language (e.g. en)" value={language} maxLength={16} onChange={(e) => setLanguage(e.target.value)} className="klaros-input" />
+          <select value={contactPreference} onChange={(e) => setContactPreference(e.target.value)} className="klaros-input" aria-label="Contact preference">
+            <option value="">Contact preference...</option>
+            <option value="PHONE">Phone</option>
+            <option value="EMAIL">Email</option>
+            <option value="MESSAGING">Messaging</option>
+            <option value="ANY">Any</option>
+          </select>
+        </div>
+        <label className="flex items-center gap-2 text-sm text-muted">
+          <input type="checkbox" checked={contactConsent} onChange={(e) => setContactConsent(e.target.checked)} />
+          The patient has agreed to be contacted about this enquiry
+        </label>
         {error && <p className="text-sm text-danger">{error}</p>}
         <div className="flex justify-end gap-2 pt-2">
           <button type="button" onClick={onClose} className="klaros-btn-secondary">
