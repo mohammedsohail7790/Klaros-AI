@@ -377,7 +377,25 @@ function Block({ block }: { block: ServiceBlock }) {
             title={block.title}
             intro={block.intro}
           />
-          <div className="mt-10 overflow-x-auto rounded-3xl bg-surface p-2 shadow-card">
+          {/* Below sm: one card per row, every column stacked and labelled -- fits the screen with no
+              side-to-side scroll (the table below needs min-w-[640px] to stay readable, which is exactly
+              what forced horizontal scrolling on mobile). sm and up: the real table, unchanged. */}
+          <div className="mt-10 space-y-3 sm:hidden">
+            {block.rows.map((r) => (
+              <div key={r[0]} className="rounded-3xl bg-surface p-5 shadow-card">
+                <p className="font-display text-lg font-semibold text-foreground">{r[0]}</p>
+                {r.slice(1).map((c, i) => (
+                  <div key={i} className="mt-3 border-t border-border pt-3 first:mt-3 first:border-0 first:pt-0">
+                    <p className={`text-xs font-semibold uppercase tracking-wide ${i === 0 ? "text-accent-hover" : "text-muted-foreground"}`}>
+                      {block.head[i + 1]}
+                    </p>
+                    <p className="mt-1 text-[15px] text-muted">{c}</p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 hidden overflow-x-auto rounded-3xl bg-surface p-2 shadow-card sm:block">
             <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
               <thead>
                 <tr>
