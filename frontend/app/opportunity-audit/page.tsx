@@ -23,7 +23,6 @@ const PAGE: ServicePageProps = {
   blocks: [
     {
       kind: "cards",
-      columns: 2,
       eyebrow: "At a glance",
       title: "Time, what you get and how it starts.",
       items: [
