@@ -28,6 +28,27 @@ type Props = {
 
 const MAX = 4000;
 
+/** Idea #9: tie the pricing the lead just saw on-site to the one real signal they just gave us about
+ * their own budget — the "budget" field fit-check/consult-signup already collect. No audit score to
+ * personalize against yet (the Opportunity Audit is still human-delivered, see lib/auditApi.ts), so
+ * this maps their own stated range to Klaros' own published prices (app/page.tsx's pricing table),
+ * never a number we made up for them. Returns null (renders nothing extra) for every other lead form
+ * and for "Not sure yet" or a blank answer. */
+function pricingNoteForBudget(budget: string): string | null {
+  switch (budget) {
+    case "Under $1,500":
+      return "Most businesses in this range start with a conversation, not the paid audit — book a call and we'll tell you honestly whether it's worth $1,500 yet.";
+    case "$1,500 to $5,000":
+      return "That comfortably covers the $1,500 Opportunity Audit, which is usually the right first step at this budget.";
+    case "$5,000 to $20,000":
+      return "That covers the $1,500 Opportunity Audit plus a first automation build (typically $3,000–$20,000 depending on scope).";
+    case "Over $20,000":
+      return "At that budget, most owners run the Opportunity Audit first, then build out several automations from the resulting roadmap.";
+    default:
+      return null;
+  }
+}
+
 /** A multi-question form for the lead pages. With a gateway route and address configured it sends the structured answers there;
  * otherwise it uses the same public contact endpoint as /contact, with the answers written into the message, one "Question: answer" line each. */
 export default function LeadForm({ subject, sections, submitLabel, consent, successTitle, successBody, gateway }: Props) {
@@ -85,10 +106,16 @@ export default function LeadForm({ subject, sections, submitLabel, consent, succ
   }
 
   if (sent) {
+    const pricingNote = pricingNoteForBudget(str("budget"));
     return (
       <div role="status" className="klaros-card p-6 text-sm text-muted">
         <p className="text-foreground">{successTitle}</p>
         <p className="mt-1">{successBody.replace("{email}", str("email").trim())}</p>
+        {pricingNote && (
+          <p className="mt-4 rounded-2xl bg-accent-soft p-4 text-foreground">
+            Based on what you told us: {pricingNote}
+          </p>
+        )}
       </div>
     );
   }
