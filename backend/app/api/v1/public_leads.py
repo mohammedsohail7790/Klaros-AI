@@ -204,7 +204,7 @@ async def submit_public_lead(
         lead, deduplicated = await _create(service, tenant_id, body, claim)
     except ConsentRequiredError as exc:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail={"error": exc.reason, "missing_scopes": exc.missing}) from exc
-    return await _finish(tenant_id, body, lead, deduplicated)
+    return await _finish(tenant_id, body, lead, deduplicated, bus)
 
 
 async def _create(service: LeadService, tenant_id: uuid.UUID, body: PublicLeadRequest, claim: ConsentClaim | None):
@@ -225,7 +225,7 @@ async def _create(service: LeadService, tenant_id: uuid.UUID, body: PublicLeadRe
     )
 
 
-async def _finish(tenant_id: uuid.UUID, body: PublicLeadRequest, lead, deduplicated: bool) -> PublicLeadResponse:
+async def _finish(tenant_id: uuid.UUID, body: PublicLeadRequest, lead, deduplicated: bool, bus: EventBus) -> PublicLeadResponse:
     patient_lead_id: str | None = None
     vertical_service = VerticalExtensionService(async_session_maker)
     try:

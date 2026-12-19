@@ -195,7 +195,7 @@ class EventBus:
                     message_tenant = uuid.UUID(message.fields["tenant_id"]) if message.fields.get("tenant_id") else None
                 except ValueError:
                     message_tenant = None
-                result = await self._handle_one(event_id, sub, tenant_id=message_tenant)
+                result = await self._handle_one(message_tenant, event_id, sub)
                 if result == LEASE_HELD:
                     stats.duplicates_skipped += 1
                     if self.transport.keeps_unacked_messages:
@@ -212,7 +212,7 @@ class EventBus:
 
         return stats
 
-    async def _handle_one(self, event_id: uuid.UUID, sub: _Subscription, *, tenant_id: uuid.UUID | None = None) -> str | None:
+    async def _handle_one(self, tenant_id: uuid.UUID | None, event_id: uuid.UUID, sub: _Subscription) -> str | None:
         async with self.session_factory() as session:
             # Under real row-level security the event row is invisible until a tenant is set, so a worker that read it by primary key alone found
             # "no such event" for every message. The stream message carries the tenant; stamp it BEFORE the first read. A wrong tenant can only make
@@ -369,14 +369,17 @@ class EventBus:
             )
             return ProcessingStatus.DEAD_LETTER
 
-    async def replay(self, event_id: uuid.UUID, handler_name: str) -> str:
+    async def replay(self, tenant_id: uuid.UUID, event_id: uuid.UUID, handler_name: str) -> str:
         """Reset the processing record for (event_id, handler_name) and run the
         handler again immediately. Used to recover a dead-lettered event once
-        its underlying cause (e.g. a downstream outage) is fixed.
+        its underlying cause (e.g. a downstream outage) is fixed. `tenant_id` is the
+        caller's own tenant, checked against the event's: a replay can never cross tenants.
         """
         async with self.session_factory() as session:
             event = await session.get(Event, event_id)
             if event is None:
+                raise ValueError(f"Unknown event_id: {event_id}")
+            if event.tenant_id != tenant_id:
                 raise ValueError(f"Unknown event_id: {event_id}")
             await set_tenant_context(session, event.tenant_id)
 
@@ -402,7 +405,7 @@ class EventBus:
             raise ValueError(f"No handler '{handler_name}' subscribed to {event.event_type}")
 
         logger.info("event_replay_started", event_id=str(event_id), handler=handler_name)
-        return await self._handle_one(event_id, sub)
+        return await self._handle_one(tenant_id, event_id, sub)
 
     async def reconcile_stuck_events(self, *, grace_seconds: float = 30.0, limit: int = 100) -> int:
         """Outbox-relay pass (Phase 12 production hardening): `publish()`

@@ -108,10 +108,18 @@ async def _tenant_tables(conn) -> list[str]:
     return [r["table_name"] for r in rows]
 
 
+# Each of these has a `tenant_id` column (so `_tenant_tables` sweeps it in) but is documented, in the migration that
+# creates it, as deliberately exempt: a request must be able to look up the row BEFORE any tenant is known (sign-in by
+# email alone, a password reset token, a hostname -> tenant lookup, an inbound-email reply route by its token). None
+# holds business or patient data. See 0068_account_lifecycle.py (account_directory, password_reset_tokens),
+# 0074_site_hosting.py (tenant_domains) and 0076_inbound_email.py (email_reply_routes) for each one's own reasoning.
+_RLS_EXEMPT_TABLES = frozenset({"account_directory", "password_reset_tokens", "tenant_domains", "email_reply_routes"})
+
+
 # ------------------------------------------------------------------------------------------------ the checks (each returns violations)
 async def structural_violations(admin) -> list[str]:
     out: list[str] = []
-    tables = await _tenant_tables(admin)
+    tables = [t for t in await _tenant_tables(admin) if t not in _RLS_EXEMPT_TABLES]
     if len(tables) < 100:
         out.append(f"only {len(tables)} tenant tables found: the migrated schema is incomplete")
     no_rls = await admin.fetch("SELECT relname FROM pg_class WHERE relkind='r' AND relname = ANY($1::text[]) AND NOT relrowsecurity", tables)
