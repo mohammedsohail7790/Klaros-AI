@@ -32,6 +32,12 @@ const PAGE: ServicePageProps = {
       "href": "/receptionist"
     }
   ],
+  "heroAside": [
+    { "label": "Who is it for", "value": "Owner-led service businesses with 10+ staff" },
+    { "label": "What it does", "value": "One workflow, built around how you work" },
+    { "label": "What it connects", "value": "Your CRM, invoicing, scheduling and reporting tools" },
+    { "label": "What you keep", "value": "The workflow, documented and handed over" }
+  ],
   "blocks": [
     {
       "kind": "stats",
