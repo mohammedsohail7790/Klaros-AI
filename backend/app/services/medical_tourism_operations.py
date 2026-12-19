@@ -321,7 +321,23 @@ async def _operations(tenant_id: uuid.UUID) -> dict[str, Any]:
                 .limit(4)
             )
         ).all()
+    # Pilot stages (derived, never stored) and the figures a coordinator operates from. Only ids, statuses, countries and
+    # labels are read here -- never `medical_history_summary` or any patient text.
+    async with async_session_maker() as session:
+        await set_tenant_context(session, tenant_id)
+        pilot_states = list((await load_pilot_states(session, tenant_id)).values())
+    by_stage = stage_counts(pilot_states)
+    follow_up = follow_up_status(pilot_states)
+    escalations = sum(1 for st in pilot_states if st.escalated or st.safety_category)
+    conversion_rate = round(100.0 * by_stage["CONVERTED"] / patients, 1) if patients else 0.0
+
     attention = []
+    if by_stage["HUMAN_REVIEW"]:
+        attention.append({"id": "mt-human-review", "text": f"{by_stage['HUMAN_REVIEW']} patient lead{'s need' if by_stage['HUMAN_REVIEW'] != 1 else ' needs'} a person's review", "route": "/medical-tourism/leads", "count": by_stage["HUMAN_REVIEW"]})
+    if follow_up["awaiting_provider_assignment"]:
+        attention.append({"id": "mt-provider-assignment", "text": f"{follow_up['awaiting_provider_assignment']} appointment{'s are' if follow_up['awaiting_provider_assignment'] != 1 else ' is'} waiting for a provider to be assigned", "route": "/medical-tourism/consultations", "count": follow_up["awaiting_provider_assignment"]})
+    if follow_up["first_contact_overdue"]:
+        attention.append({"id": "mt-first-contact-overdue", "text": f"{follow_up['first_contact_overdue']} patient enquir{'ies have' if follow_up['first_contact_overdue'] != 1 else 'y has'} waited over 24 hours for a first contact", "route": "/medical-tourism/leads", "count": follow_up["first_contact_overdue"]})
     awaiting = max(0, patients - patients_with_consult)
     if awaiting:
         attention.append({"id": "mt-awaiting-consultation", "text": f"{awaiting} patient enquir{'ies have' if awaiting != 1 else 'y has'} no consultation yet", "route": "/medical-tourism/leads", "count": awaiting})
