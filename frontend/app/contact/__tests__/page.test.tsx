@@ -11,6 +11,8 @@ vi.mock("@/lib/api", () => ({
     }
   },
   sendContactMessage: (...a: unknown[]) => send(...a),
+  KLAROS_OWN_TENANT_ID: "",
+  submitPublicWebsiteLead: () => Promise.resolve(),
 }));
 vi.mock("@/components/MarketingHeader", () => ({ default: () => <header /> }));
 vi.mock("@/components/MarketingFooter", () => ({ default: () => <footer /> }));
