@@ -110,6 +110,8 @@ export interface ServicePageProps {
   ctas: ServiceCta[];
   /** Home page only: a self-serve second path ("What are you building?") under the Book a Call CTAs. */
   showIdeaForm?: boolean;
+  /** An "at a glance" ledger shown beside the hero text on desktop (stacked below it on mobile). */
+  heroAside?: { label: string; value: string }[];
   blocks: ServiceBlock[];
   /** This page's own offering for structured data, e.g. the AI Receptionist or the Opportunity Audit. Omit on pages that aren't a specific service (home still gets Organization/WebSite/FAQ). */
   service?: { name: string; description: string; offers?: { name: string; description: string; price?: string }[] };
@@ -525,6 +527,7 @@ export default function ServicePage({
   chips,
   ctas,
   showIdeaForm,
+  heroAside,
   blocks,
   service,
   closing,
@@ -540,45 +543,65 @@ export default function ServicePage({
       />
       <MarketingHeader solid />
       <section className="klaros-dark bg-background px-6 pb-16 pt-16 text-foreground sm:pb-24 sm:pt-24">
-        <div className="mx-auto max-w-5xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
-            {eyebrow}
-          </p>
-          <h1 className="mt-3 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-          <p className="mt-6 max-w-2xl text-balance text-lg leading-snug text-muted sm:text-xl">
-            {lead}
-          </p>
-          {chips && chips.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-muted">
-              {chips.map((c) => (
-                <li key={c} className="flex items-center gap-1.5">
-                  <Check
-                    className="h-4 w-4 text-accent"
-                    strokeWidth={2.25}
-                    aria-hidden="true"
-                  />
-                  {c}
-                </li>
+        <div
+          className={`mx-auto max-w-5xl ${heroAside ? "md:grid md:grid-cols-[7fr_5fr] md:items-end md:gap-14" : ""}`}
+        >
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+              {eyebrow}
+            </p>
+            <h1 className="mt-3 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
+              {title}
+            </h1>
+            <p className="mt-6 max-w-2xl text-balance text-lg leading-snug text-muted sm:text-xl">
+              {lead}
+            </p>
+            {chips && chips.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-muted">
+                {chips.map((c) => (
+                  <li key={c} className="flex items-center gap-1.5">
+                    <Check
+                      className="h-4 w-4 text-accent"
+                      strokeWidth={2.25}
+                      aria-hidden="true"
+                    />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              {ctas.map((c, i) => (
+                <Link
+                  key={c.href + c.label}
+                  href={c.href}
+                  className={i === 0 ? buttonPrimary : buttonSecondary}
+                >
+                  {c.label}
+                  {i === 0 && (
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </Link>
               ))}
-            </ul>
-          )}
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            {ctas.map((c, i) => (
-              <Link
-                key={c.href + c.label}
-                href={c.href}
-                className={i === 0 ? buttonPrimary : buttonSecondary}
-              >
-                {c.label}
-                {i === 0 && (
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                )}
-              </Link>
-            ))}
+            </div>
+            {showIdeaForm && <HeroIdeaForm />}
           </div>
-          {showIdeaForm && <HeroIdeaForm />}
+          {heroAside && (
+            <aside aria-label="At a glance" className="mt-10 md:mt-0">
+              <dl className="border-t border-border">
+                {heroAside.map((row) => (
+                  <div key={row.label} className="border-b border-border py-5">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+                      {row.label}
+                    </dt>
+                    <dd className="mt-2 text-[17px] leading-snug text-foreground">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          )}
         </div>
       </section>
       {blocks.map((b, i) => (
