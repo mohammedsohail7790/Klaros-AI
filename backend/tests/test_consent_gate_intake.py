@@ -260,7 +260,7 @@ async def test_erasure_scrubs_every_traced_copy_keeps_referenced_customers_and_a
     await _enable_vertical(tid)
     lead = (await client.post("/api/v1/leads", json=_body(consent={"scopes": ALL}), headers=_h(token))).json()["lead"]["id"]
     lid = uuid.UUID(lead)
-    assert (await client.post("/api/v1/medical-tourism/patient-leads", json={"lead_id": lead, "medical_history_summary": HEALTH, "insurance_notes": "ZXQ-ins"}, headers=_h(token))).status_code == 200
+    assert (await client.post("/api/v1/medical-tourism/patient-leads", json={"lead_id": lead, "medical_history_summary": HEALTH, "insurance_notes": "ZXQ-ins", "medical_info_consent": True}, headers=_h(token))).status_code == 200
     async with async_session_maker() as s:
         await set_tenant_context(s, tid)
         cust = Customer(tenant_id=tid, name=PII_NAME, email=PII_EMAIL, phone=PII_PHONE, phone_normalized=PII_PHONE, status="ACTIVE", notes="ZXQ-note")
@@ -329,7 +329,7 @@ async def test_public_form_with_approved_wording_and_medical_consent_creates_lea
     token, tid = await _gated(client, "Gate Pub3", "gatepub3@example.com")
     await _enable_vertical(tid)
     url = f"/api/v1/public/leads/{tid}"
-    payload = {"name": PII_NAME, "source": "WEB", "email": PII_EMAIL, "preferred_destination_country": "tr", "medical_history_summary": HEALTH}
+    payload = {"name": PII_NAME, "source": "WEB", "email": PII_EMAIL, "preferred_destination_country": "tr", "medical_history_summary": HEALTH, "medical_info_consent": True}
     consent = {"scopes": ["store_personal_data", "store_medical_information"], "wording_version": "owner-label-v1"}
     assert (await client.post(url, json={**payload, "consent": {"scopes": ["store_personal_data"], "wording_version": "owner-label-v1"}})).status_code == 422
     ok = await client.post(url, json={**payload, "consent": consent})
