@@ -11,6 +11,10 @@ vi.mock("@/lib/api", () => ({
     }
   },
   sendContactMessage: (...a: unknown[]) => send(...a),
+  // Unset, as in a deployment without dogfooding configured (lib/api.ts's own default): ContactPage reads this
+  // directly, and an unlisted export here throws from Vitest's mock proxy rather than reading as undefined.
+  KLAROS_OWN_TENANT_ID: "",
+  submitPublicWebsiteLead: () => Promise.resolve(),
 }));
 vi.mock("@/components/MarketingHeader", () => ({ default: () => <header /> }));
 vi.mock("@/components/MarketingFooter", () => ({ default: () => <footer /> }));
