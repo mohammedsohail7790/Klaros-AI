@@ -143,6 +143,29 @@ const PAGE: ServicePageProps = {
           "body": "An HVAC company was re-entering the same job details three separate times — once in their CRM, once in their invoicing tool, once in a spreadsheet for weekly reporting. We built a connected workflow that captures the job once and pushes it everywhere automatically, saving the office manager roughly 12 hours a week — time now spent following up with customers instead of paperwork."
         }
       ]
+    },
+    {
+      "kind": "table",
+      "id": "pricing",
+      "eyebrow": "Pricing",
+      "title": "Fixed price. Fixed timeline. In writing.",
+      "intro": "The exact price is set before any work begins, so there's no second negotiation once the build starts.",
+      "head": ["Service", "What you get", "Timeline", "Price"],
+      "rows": [
+        ["Automation build", "A workflow built on our proven core, customised to how you run, connected to your tools and handed over.", "About 10 days and up", "$3,000 to $20,000 per build, by scope"],
+        ["Klaros Partner", "Ongoing maintenance and small automations as your tools and volume change, with priority response.", "Monthly · cancel anytime", "From $1,500 per month"]
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions owners ask before they start.",
+      "items": [
+        { "q": "How is the price set?", "a": "On the diagnostic call we scope the workflow you need. The fixed price for your build is confirmed in writing before any work starts." },
+        { "q": "How long does a build take?", "a": "About 10 days for a ready-made automation, longer for a custom build around your own systems. You get a timeline up front, not an open-ended estimate." },
+        { "q": "What if we already use several tools?", "a": "That's the usual case. We connect your existing CRM, invoicing, scheduling and reporting tools rather than asking you to replace them." },
+        { "q": "Do you maintain it afterwards?", "a": "Yes, through the Klaros Partner plan: ongoing tuning, small automations and priority support as your business changes." },
+        { "q": "What do I need to prepare?", "a": "Nothing beyond a short call about how your operations run today. We map the process; you don't need to document it yourself." }
+      ]
     }
   ],
   "closing": {
